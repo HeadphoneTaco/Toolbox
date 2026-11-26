@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="house-rules-page" content="review">
+<title>CoreUtils Walkthrough</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1f23; --muted:#5c6370; --line:#dcd9d0;
+  --accent:#2f6fb0; --accent-soft:#e3edf8; --warn:#a8551b; --warn-soft:#fbeadc;
+  --code:#eeece6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --card:#1f2228; --ink:#e6e6e3; --muted:#9aa1ad; --line:#343842;
+    --accent:#6aa5e6; --accent-soft:#1d2d40; --warn:#e39a62; --warn-soft:#3a2618;
+    --code:#2a2e36;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --card:#1f2228; --ink:#e6e6e3; --muted:#9aa1ad; --line:#343842;
+  --accent:#6aa5e6; --accent-soft:#1d2d40; --warn:#e39a62; --warn-soft:#3a2618;
+  --code:#2a2e36;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 140px}
+h1{font-size:1.7rem;margin:0 0 8px}
+h2{font-size:1.25rem;margin:40px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0 0 10px}
+.lede{font-size:1.08rem;color:var(--muted)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em;word-break:break-word}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid .card{margin:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 9px;margin-bottom:6px}
+.clever{border-left:4px solid var(--accent)}
+.flaw{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.where{font-size:.82rem;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+svg .box{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+svg .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .arrow{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+svg .small{font-size:11px;fill:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.next{position:sticky;bottom:12px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin-top:32px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.next h2{margin:0 0 6px;border:0;padding:0;font-size:1rem}
+.next ul{margin:0;padding-left:0;list-style:none}
+.next li{margin:4px 0}
+.where,code{overflow-wrap:anywhere}
+@media (max-width:480px){
+  th:nth-child(3),td:nth-child(3){display:none}
+  .next{padding:8px 12px;font-size:.85rem;bottom:8px}
+  .next h2{font-size:.9rem}
+  .next li{margin:2px 0}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header data-basic="summary">
+<h1>How CoreUtils works</h1>
+<p class="lede">CoreUtils is about 17,000 lines of the author's own Unity code (plus about 5,800 lines of borrowed libraries), and almost everything clever in it hangs off one idea: a single file-import listener that tells every other tool when assets change.</p>
+<p class="where">Every path below is relative to <code>coreutils-COPY/Packages/CoreUtils/</code>. Line numbers come from that copy, read on 26 November 2026. The package targets Unity 2019.4 (package version 1.1.1).</p>
+</header>
+
+<h2>1. What is in the box</h2>
+<div class="card">
+<p>The package is split into two code libraries, which Unity calls assemblies. <b>CoreUtils</b> (the <code>Runtime/</code> folder) ships inside your game. <b>CoreUtils Editor</b> (the <code>Editor/</code> folder) only runs inside the Unity editor.</p>
+<table>
+<tr><th>Part</th><th>Lines</th><th>Note</th></tr>
+<tr><td>Runtime folder, 142 C# files</td><td>11,493</td><td>Events, variables, buckets, delays, state machine, 81 small helper scripts</td></tr>
+<tr><td>Editor folder, 57 C# files</td><td>11,316</td><td>Windows, menu commands, inspector drawers</td></tr>
+<tr><td>Borrowed: <code>SQLite.cs</code> (inside Editor)</td><td>3,182</td><td>sqlite-net by Krueger Systems (MIT licence)</td></tr>
+<tr><td>Borrowed: <code>Runtime/Promise/</code></td><td>2,660</td><td>RSG C# Promise library, a port of JavaScript promises</td></tr>
+<tr><td><code>Runtime/Utils/Colors.cs</code></td><td>1,336</td><td>A table of named colours, not logic</td></tr>
+</table>
+</div>
+
+<h2>2. The hub: one import listener feeds everything</h2>
+<div class="card clever" data-basic="picture">
+<svg viewBox="0 0 720 300" role="img" aria-label="Unity's import callback feeds AssetImportTracker, which batches changes and notifies the Asset Bucket watcher and the GUID database; the AutoFillAsset drawer and Asset Usages window read the database.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor" style="fill:var(--muted)"/></marker></defs>
+<rect class="box" x="10" y="120" width="150" height="56" rx="8"/><text x="85" y="144" text-anchor="middle">Unity imports,</text><text x="85" y="162" text-anchor="middle">moves or deletes files</text>
+<path class="arrow" d="M160,148 H215"/>
+<rect class="hub" x="218" y="104" width="190" height="88" rx="10"/><text x="313" y="134" text-anchor="middle" font-weight="600">AssetImportTracker</text><text x="313" y="154" text-anchor="middle" class="small">merges every change this frame,</text><text x="313" y="170" text-anchor="middle" class="small">fires once on the next editor tick</text>
+<path class="arrow" d="M408,130 L470,70"/><path class="arrow" d="M408,166 L470,226"/>
+<rect class="box" x="472" y="40" width="230" height="56" rx="8"/><text x="587" y="64" text-anchor="middle">AssetBucketWatcher</text><text x="587" y="82" text-anchor="middle" class="small">refills buckets whose folders changed</text>
+<rect class="box" x="472" y="200" width="230" height="56" rx="8"/><text x="587" y="224" text-anchor="middle">GuidDataService</text><text x="587" y="242" text-anchor="middle" class="small">SQLite table of "who uses whom"</text>
+<path class="arrow" d="M540,256 L470,288"/><path class="arrow" d="M640,256 L690,288"/>
+<text x="400" y="296" class="small">AutoFillAsset drawer</text><text x="600" y="296" class="small">Asset Usages window</text>
+</svg>
+<p><b>How it works.</b> Unity calls <code>OnPostprocessAllAssets</code> after every import. <code>AssetImportTracker</code> merges each call's file lists into one batch and fires <code>DelayedAssetsChanged</code> on the next editor tick, so a 500-file import triggers one refresh, not 500.</p>
+<p><b>The subtle part.</b> When a <code>.cs</code> file is in the batch it fires straight away, because a script change reloads the code and the "next tick" callback would be lost.</p>
+<p class="where">Editor/Utils/AssetImportTracker.cs:22-62, script shortcut at :56</p>
+</div>
+
+<h2>3. Runtime systems</h2>
+
+<div class="card clever" data-basic="picture">
+<span class="tag">Events and variables</span>
+<h3>GameEvents and GameVariables</h3>
+<svg viewBox="0 0 720 150" role="img" aria-label="BaseGameEvent is the parent of typed events and of BaseGameVariable; a variable is an event that also holds a value.">
+<rect class="hub" x="250" y="8" width="220" height="40" rx="8"/><text x="360" y="33" text-anchor="middle" font-weight="600">BaseGameEvent (asset)</text>
+<path class="arrow" d="M300,48 L160,95"/><path class="arrow" d="M420,48 L560,95"/>
+<rect class="box" x="30" y="98" width="260" height="44" rx="8"/><text x="160" y="118" text-anchor="middle">GameEventInt, Bool, String…</text><text x="160" y="134" text-anchor="middle" class="small">Raise(value) tells listeners</text>
+<rect class="box" x="430" y="98" width="260" height="44" rx="8"/><text x="560" y="118" text-anchor="middle">GameVariableFloat, Int…</text><text x="560" y="134" text-anchor="middle" class="small">setting Value raises the event</text>
+</svg>
+<p>An event is a ScriptableObject, which is a data file saved in the project. Two prefabs that never reference each other can both point at the same event file, so one raises it and the other hears it.</p>
+<p>The neat move is that a variable <i>is</i> an event: setting <code>Value</code> skips the call when nothing changed, stores the value, then raises. Float variables compare with a small tolerance so tiny rounding changes stay quiet.</p>
+<p>Values reset to their starting value once per play session, because the "already set up" flag is marked <code>[NonSerialized]</code> and Unity clears it whenever it reloads code.</p>
+<p class="where">Runtime/GameEvents/BaseGameEvent.cs:10-25, Runtime/GameVariables/BaseGameVariable.cs:16-29 and :56-59, Runtime/GameVariables/GameVariableFloat.cs:17-19</p>
+</div>
+
+<div class="card clever">
+<span class="tag">Asset Buckets</span>
+<h3>Asset Buckets: folders that list themselves</h3>
+<p>A bucket is a data file holding a list of assets. You give it source folders, and the bucket watcher keeps the list in step whenever files in those folders change. Game code can then ask a bucket for "the prefab called Goblin" without using Unity's <code>Resources</code> folder.</p>
+<p>The watcher avoids work in three cheap checks: it skips buckets set to manual, buckets whose folders were not touched, and small imports where every file is already listed. To answer "was this folder touched?" it adds every parent folder of each changed file to one set.</p>
+<p>The newer "reference" buckets use <code>LazyLoadReference</code>, which stores an asset's ID without loading the asset, and keep an ignore list so rejected files are not checked again.</p>
+<p class="where">Editor/AssetBuckets/AssetBucketWatcher.cs:93-117 (skip checks), :223-230 (parent folders); Runtime/AssetBuckets/BaseAssetReferenceBucket.cs:18 and :291</p>
+</div>
+
+<div class="card clever" data-basic="picture">
+<span class="tag">Timing</span>
+<h3>Delay sequences</h3>
+<svg viewBox="0 0 720 90" role="img" aria-label="Delay.For(3) then wait until a test passes then run an action; each step is a promise chained onto the previous one, ticked by a hidden Delay object every frame.">
+<rect class="box" x="10" y="20" width="150" height="44" rx="8"/><text x="85" y="47" text-anchor="middle">Wait 3 seconds</text>
+<path class="arrow" d="M160,42 H215"/>
+<rect class="box" x="218" y="20" width="190" height="44" rx="8"/><text x="313" y="47" text-anchor="middle">Wait until test is true</text>
+<path class="arrow" d="M408,42 H463"/>
+<rect class="box" x="466" y="20" width="110" height="44" rx="8"/><text x="521" y="47" text-anchor="middle">Run action</text>
+<text x="590" y="38" class="small">each box is a promise;</text><text x="590" y="54" class="small">one hidden object ticks all</text>
+</svg>
+<p><code>Delay.For(3, this).Then(DoThing)</code> reads like a sentence. Each wait (seconds, frames, a test, or another sequence) is a promise, which is an object that completes later. Each new wait is only created when the previous one finishes.</p>
+<p>One hidden singleton object ticks every active sequence each frame and drops the finished ones. Sequences can use real time instead of game time, so they keep running while the game is paused.</p>
+<p class="where">Runtime/Delay/DelaySequence.cs:93-101 (chaining), :103-111 (real time), :150-168 (wait types); Runtime/Delay/Delay.cs:115-139</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<span class="tag">Globals</span>
+<h3>Singleton and AppTracker</h3>
+<p><code>Singleton&lt;T&gt;</code> finds the existing instance, or loads a prefab from <code>Resources</code> with the same name, or makes an empty object. It refuses to create anything while the game is quitting, which stops the common "object left behind after exiting Play mode" error.</p>
+<p class="where">Runtime/Utils/Singleton.cs:19-58, Runtime/Utils/AppTracker.cs:25-61</p>
+</div>
+<div class="card">
+<span class="tag">Flow</span>
+<h3>StateMachine</h3>
+<p>Each child object is a state, and only one child is switched on at a time. The inspector draws a button per child, and those buttons also work outside Play mode, so you can preview each state while editing.</p>
+<p class="where">Runtime/StateMachine/StateMachine.cs:52-71 and :163-169, Editor/StateMachine/StateMachineEditor.cs:24-86</p>
+</div>
+<div class="card">
+<span class="tag">Inspector</span>
+<h3>AutoFill attributes</h3>
+<p>Tag a field <code>[AutoFill]</code> and the inspector fills it the first time it draws the field. The search is hand-written so it finds components on switched-off objects, searches children nearest-first, and never rewrites an equal value, which would mark prefab variants as changed.</p>
+<p class="where">Editor/AutoFill/AutoFillDrawer.cs:14-22, :213-244</p>
+</div>
+<div class="card clever">
+<span class="tag">Inspector</span>
+<h3>AutoFillAsset</h3>
+<p>This attribute adds a searchable drop-down of matching project assets. To find prefabs that carry a given component, it looks up the component's script ID in the usage database, so it never has to open every prefab.</p>
+<p class="where">Editor/AutoFill/AutoFillAssetDrawer.cs:96-126</p>
+</div>
+</div>
+
+<h2>4. Editor tools</h2>
+
+<div class="card clever">
+<span class="tag">Asset Usages</span>
+<h3>"Find All Uses in Project"</h3>
+<p>Unity can tell you what an asset <i>uses</i>, but not what uses <i>it</i>. This tool builds that reverse list once, stores it in <code>Library/GuidRefs.db</code> (an SQLite database), and updates only changed files after each import.</p>
+<p>Each file's direct dependencies come from <code>AssetDatabase.GetDependencies(path, false)</code>. A full rebuild runs if the database is missing or more than seven days old. Lookups are split into groups of 900 IDs to stay under SQLite's limit on query size.</p>
+<p class="where">Editor/EditorTools/AssetUsages/GuidDataService.cs:12, :62-75, :81-98, :197-201, :272-297</p>
+</div>
+
+<div class="card">
+<span class="tag">Asset Dragnet</span>
+<h3>Batch rename and move by pattern</h3>
+<p>You write ordered find-and-replace rules using regular expressions (text patterns). Each file path runs through every rule in turn, and a rule can be limited to paths an earlier rule already changed. The window previews the result as a folder tree before anything moves.</p>
+<p>The Unity mode moves files with <code>AssetDatabase.MoveAsset</code>, which keeps each asset's ID, so nothing referencing it breaks. A second mode renames plain files outside the project.</p>
+<p class="where">Editor/EditorTools/AssetDragnet/Scripts/DragnetChange.cs:26-59, BaseDragnetConfig.cs:316-356, UnityDragnetConfig.cs:15</p>
+</div>
+
+<div class="card">
+<span class="tag">Transcribe Components</span>
+<h3>Copy components between two hierarchies</h3>
+<p>It pairs children of the source and target, first by name and then by position, creating missing objects if you ask. It copies each component with Unity's own copy-and-paste. It then rewrites any reference that pointed inside the source so it points at the matching object in the target.</p>
+<p class="where">Editor/EditorTools/TranscribeComponentsWizard.cs:116-140, :283, :303-330</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Find Missing Scripts</h3>
+<p>Walks every object in the open scenes or in every prefab and counts components that come back null, which is what Unity returns when a script is missing. "Clear" uses Unity's built-in removal call.</p>
+<p class="where">Editor/EditorTools/FindMissingScriptsWindow.cs:254-279, :301</p>
+</div>
+<div class="card">
+<h3>Object Bookmarks</h3>
+<p>Assets are saved by ID, so a bookmark survives a rename. Scene objects are saved by their hierarchy path, so renaming a parent breaks them. Bookmarks live in your editor preferences, keyed per project.</p>
+<p class="where">Editor/EditorTools/ObjectBookmarkWindow.cs:23-36, :91-149</p>
+</div>
+<div class="card">
+<h3>Replace Prefab Instance</h3>
+<p>Select scene objects plus one prefab, press Ctrl+Alt+R, and each object is swapped for the prefab with the same position, rotation, scale and order. It is all one undo step.</p>
+<p class="where">Editor/EditorTools/ReplacePrefabInstance.cs:22-75</p>
+</div>
+<div class="card">
+<h3>Group, Ungroup, Zero</h3>
+<p>Group puts the selection under a new parent at their centre. Zero resets a parent's transform by detaching its children, resetting, then re-attaching them, so the children do not move.</p>
+<p class="where">Editor/Utils/EditorUtils.cs:105-160, :369-400</p>
+</div>
+<div class="card">
+<h3>Instant Screenshot</h3>
+<p>Renders a chosen camera into an off-screen image at any size multiplier and saves it as a PNG, in Play mode or not.</p>
+<p class="where">Editor/EditorTools/Instant Screenshot/ScreenshotTaker.cs:118-131</p>
+</div>
+<div class="card">
+<h3>Delete Empty Folders</h3>
+<p>Sorts folders longest-path first, so a parent left empty after its child is deleted is caught in the same pass.</p>
+<p class="where">Editor/EditorTools/DeleteEmptyFolders.cs:8-46</p>
+</div>
+<div class="card">
+<h3>Editor title changer</h3>
+<p>Calls the Windows window API directly to add version-control details to the Unity title bar. This only works on Windows.</p>
+<p class="where">Editor/Utils/UnityEditorTitleChanger.cs:39-49, :121-130</p>
+</div>
+<div class="card">
+<h3>Smaller tools</h3>
+<p>Resave Assets (forces files to re-save, with Perforce handling), Copy and Paste Lighting Settings between scenes, Create C# Editor Script, an import logger, and a CoreUtils page in Project Settings.</p>
+<p class="where">Editor/Utils/AssetResaver*.cs, CopyLightingSettings.cs, CoreUtilsSettings.cs:14; Editor/EditorTools/CreateEditorScriptContextMenu.cs</p>
+</div>
+</div>
+
+<h2>5. Weak spots I found while reading</h2>
+<p>These are places to improve on. Each was found by reading the code; none has been run in Unity yet.</p>
+
+<div class="card flaw">
+<h3>"Apply Selected" does not apply anything</h3>
+<p>The menu command raises two events and saves, but never calls Unity's apply function. A search of the whole package found nothing that listens to those events, so pressing Ctrl+Shift+A changes nothing.</p>
+<p class="where">Editor/Utils/EditorUtils.cs:179-207</p>
+</div>
+<div class="card flaw">
+<h3><code>GetOrCreate</code> returns nothing when the instance exists</h3>
+<p>In prefab instance buckets, if the instance is already there the method falls through to <code>return null</code> instead of returning it.</p>
+<p class="where">Runtime/AssetBuckets/PrefabInstanceBucket.cs:83-98</p>
+</div>
+<div class="card flaw">
+<h3>Range variables miss their limit events</h3>
+<p><code>MinReached</code> and <code>MaxReached</code> test the value before it is clamped. Setting 5 on a 0-to-1 range stores 1 but never reports the maximum.</p>
+<p class="where">Runtime/GameVariables/GameVariableFloatRange.cs:18-25</p>
+</div>
+<div class="card flaw">
+<h3>Save files depend on list order and a read-only folder</h3>
+<p><code>Storage</code> matches saved values by list position, so reordering the list loads values into the wrong variables. It also writes inside <code>Application.dataPath</code>, which is read-only in builds on several platforms.</p>
+<p class="where">Runtime/GameVariables/Storage.cs:36, :59-68</p>
+</div>
+<div class="card flaw">
+<h3>Smaller points</h3>
+<p>The database queries paste file paths straight into the SQL text, so a path containing a quote mark breaks the query. The docs say Zero resets position and rotation, but it also resets scale. The title changer is Windows-only.</p>
+<p class="where">GuidDataService.cs:204-218; EditorUtils.cs:369-375; Documentation~/CoreUtils.md</p>
+</div>
+
+<section class="next" data-basic="next-step">
+<h2>Your next step: pick where to start improving</h2>
+<ul data-basic="checklist">
+<li>☐ <b>Fix the five weak spots</b> first, so the base you build on is sound. (My suggestion.)</li>
+<li>☐ Go deeper on one system before changing anything.</li>
+<li>☐ Plan a modern rebuild for Unity 6 (new Input System, Search API, UI Toolkit).</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
