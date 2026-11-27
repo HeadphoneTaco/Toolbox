@@ -47,3 +47,4 @@
 - Owner confirmed the test bar filled and closed; closed #17. Owner asked to commit the docs/5-today notes; removed docs/5-today/ from the local ignore list and committed them on the plan branch.
 - Owner asked to commit the decisions log; removed docs/6-decisions/ from the local ignore list and committed it on the plan branch.
 - Fixed the decisions log header to describe its real entry order (1b50e07). Refreshed this branch's handoff note.
+- #15 verified (feb00d3: EditMode 190/191 twice after a first run with 9 real failures that were fixed, PlayMode 32/32 twice; Colors table 1,227 entries identical to CoreUtils). 8 CoreUtils bugs fixed, listed in the PR. Logged K3 (string helpers keep CoreUtils names; later ports call them by class name). PR #45 opened, mergeable; #15 needs review.
