@@ -36,6 +36,23 @@ Run in batch mode on a separate checkout with the `unity` command-line tool, Uni
 
 ## Manual check
 
-1. Create > Toolbox > Game Variable > Float, select it, and press Play.
-2. Change "Current Value" in the Inspector. Any listener (for example an `OnGameEventDoAction` on the variable) runs once per change.
-3. Stop and press Play again. The value is back to the initial value.
+First open the project with this branch checked out (`AjsAgent/foundation-step3-events-variables`); `master` does not have this code until it merges.
+
+Set up (Edit mode):
+
+1. In the Project window, right-click > Create > Toolbox > Game Variable > Float. Name it `Test Float`.
+2. Select `Test Float`. In the Inspector, tick **Debug Log** and set **Initial Value** to `1`.
+3. In the Hierarchy, add a Cube (GameObject > 3D Object > Cube) and an empty GameObject named `Listener`.
+4. On `Listener`, Add Component > On Game Event Do Action. Drag `Test Float` into **Game Event**.
+5. In its **Action** list, press **+**, drag the Cube into the object slot, choose **GameObject > SetActive (bool)** and leave the tick box empty (meaning "hide").
+
+Check (Play mode):
+
+6. Press Play, then select `Test Float`. **Current Value** shows `1`.
+7. Change **Current Value** to `5` and press Enter. You should see:
+   - the Console shows one line `Raise Test Float(5)`, and
+   - the Cube disappears from the Game and Scene views.
+8. Type `5` again and press Enter. Nothing new appears in the Console, because an equal value is ignored.
+9. Stop Play. The Cube comes back (Play-mode changes are undone).
+10. Press Play again and select `Test Float`. **Current Value** is back to `1`, because values reset on every Play.
+11. In Edit mode, changing **Initial Value** writes nothing to the Console.
