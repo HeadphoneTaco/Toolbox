@@ -25,8 +25,7 @@ namespace Toolbox.Core.Editor
             AdvancedDropdownItem root = new AdvancedDropdownItem("Assets");
             for (int i = 0; i < _items.Count; i++)
             {
-                AdvancedDropdownItem entry = new AdvancedDropdownItem(_items[i].Name) { id = i };
-                root.AddChild(entry);
+                root.AddChild(new AssetDropdownEntry(_items[i]));
             }
 
             return root;
@@ -34,9 +33,11 @@ namespace Toolbox.Core.Editor
 
         protected override void ItemSelected(AdvancedDropdownItem item)
         {
-            if (item.id >= 0 && item.id < _items.Count)
+            // Unity replaces AdvancedDropdownItem.id once the window opens, so the chosen
+            // asset is read from the row itself instead of being looked up by id.
+            if (item is AssetDropdownEntry entry)
             {
-                _onSelected(_items[item.id]);
+                _onSelected(entry.Asset);
             }
         }
     }
