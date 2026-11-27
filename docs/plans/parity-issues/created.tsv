@@ -29,3 +29,4 @@ resaver	40	Rebuild the Asset Resaver
 lighting-copy	41	Rebuild Copy and Paste Lighting Settings
 delete-empty-folders	42	Rebuild Delete Empty Folders
 editor-script-menu	43	Rebuild the Create C# Editor Script menu
+name-clash	46	Resolve name clashes between CoreUtils string helpers and .NET's built-in string methods

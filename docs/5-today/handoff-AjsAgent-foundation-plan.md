@@ -14,4 +14,4 @@ The owner reviews and merges #45; then close #15 and ask the owner for the round
 - Whether the x64 and ARM64 SQLite libraries load (#31, round 3) and Unity's title hook shows the details (#39, round 2).
 
 ## The issue numbers
-Parity parent #12. Done: #17 (closed), #30 (not planned). In review: #15 (pull request #45). Waiting: #13, #14, #16, #18 to #29, #31 to #43. Foundation #1 to #6, all closed.
+Parity parent #12. Done: #17 (closed), #30 (not planned). In review: #15 (pull request #45). New: #46 (string helper name clashes, round 2; #39 now waits for it and moved to round 3). Waiting: #13, #14, #16, #18 to #29, #31 to #43. Foundation #1 to #6, all closed.

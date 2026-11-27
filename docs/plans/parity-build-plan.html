@@ -64,9 +64,9 @@ th{color:var(--muted);font-weight:600}
 
 <header>
 <h1>CoreUtils parity plan</h1>
-<p class="lede" data-basic="summary">Rebuild the remaining 30 CoreUtils pieces in four rounds ordered by what each one needs, one pull request each, tested here automatically and on your x64 VM by hand.</p>
+<p class="lede" data-basic="summary">Rebuild the remaining 31 CoreUtils pieces in four rounds ordered by what each one needs, one pull request each, tested here automatically and on your x64 VM by hand.</p>
 </header>
-<p class="where">Goal you set on 27 November 2026: every CoreUtils feature working as it did, with its bugs fixed. Parent issue #12; child issues #13 to #43.</p>
+<p class="where">Goal you set on 27 November 2026: every CoreUtils feature working as it did, with its bugs fixed. Parent issue #12; child issues #13 to #43 and #46.</p>
 
 <h2>1. What already exists</h2>
 <div class="card">
@@ -80,7 +80,7 @@ th{color:var(--muted);font-weight:600}
 
 <h2>2. Four rounds</h2>
 <div class="card" data-basic="picture">
-<svg class="shape" viewBox="0 0 300 420" role="img" aria-label="Round 1 has 2 issues with no dependencies. Round 2 has 16 issues that need round 1. Round 3 has 10 issues that also need round 2. Round 4 has 2 issues that need Asset Buckets from round 3.">
+<svg class="shape" viewBox="0 0 300 420" role="img" aria-label="Round 1 has 2 issues with no dependencies. Round 2 has 16 issues that need round 1. Round 3 has 11 issues that also need round 2. Round 4 has 2 issues that need Asset Buckets from round 3.">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>
 <rect class="hub" x="6" y="6" width="288" height="78" rx="10"/>
 <text x="150" y="34" text-anchor="middle" font-weight="600">Round 1: 2 issues</text>
@@ -91,7 +91,7 @@ th{color:var(--muted);font-weight:600}
 <text x="150" y="166" text-anchor="middle" class="small">attributes, Singleton, editor tools</text>
 <path class="arrow" d="M150,192 V214"/>
 <rect class="hub" x="6" y="218" width="288" height="78" rx="10"/>
-<text x="150" y="246" text-anchor="middle" font-weight="600">Round 3: 10 issues</text>
+<text x="150" y="246" text-anchor="middle" font-weight="600">Round 3: 11 issues</text>
 <text x="150" y="272" text-anchor="middle" class="small">buckets, usages, components</text>
 <path class="arrow" d="M150,298 V320"/>
 <rect class="hub" x="6" y="324" width="288" height="78" rx="10"/>
@@ -118,10 +118,11 @@ th{color:var(--muted);font-weight:600}
 <li><b>2a. Import events and value-to-text</b>#13, #14.<span class="done">Done when: the five import events and the unbatched change event fire in editor tests, and every variable type converts to and from text using invariant culture for numbers.</span></li>
 <li><b>2b. Attributes and Singleton</b>#16, #19.<span class="done">Done when: the drawers, <code>Editor&lt;T&gt;</code>, styles, reorderable list and selection tracker work; Singleton never creates during quit and resets with code reloading on and off; AppTracker reports playing and quitting.</span></li>
 <li><b>2c. Searchable popup</b>#18.<span class="done">Done when: enum fields, tree menus, the create-new-item entry and the popup window work in tests and a manual check.</span></li>
-<li><b>2d. Small editor tools</b>#36, #38, #39, #41, #42.<span class="done">Done when: each works in a manual check; the lighting copy's Unity internals still exist in Unity 6; the title change shows on this PC and on the VM.</span></li>
+<li><b>2d. Small editor tools</b>#36, #38, #41, #42.<span class="done">Done when: each works in a manual check, and the lighting copy's Unity internals still exist in Unity 6.</span></li>
 <li><b>2e. Editor windows</b>#32, #33, #35, #40.<span class="done">Done when: Dragnet, Transcribe, Bookmarks and the Resaver each pass tests and a manual check.</span></li>
 <li><b>2f. Scene editing commands</b>#37.<span class="done">Done when: each command works with undo, Apply Selected really applies prefab changes, and the Zero commands' scale reset is documented.</span></li>
 <li><b>2g. Animator helpers</b>#29.<span class="done">Done when: each helper passes play-mode tests, with no Delay calls left.</span></li>
+<li><b>2h. String helper name clashes</b>#46.<span class="done">Done when: the chosen fix is in the decisions log, no Toolbox code runs a built-in string method where CoreUtils behaviour was meant, and tests show Split dropping empty entries.</span></li>
 </ul>
 </div>
 
@@ -133,7 +134,8 @@ th{color:var(--muted);font-weight:600}
 <li><b>3c. Remaining editor windows</b>#34, #43.<span class="done">Done when: Missing Scripts and the Create Editor Script menu work, with generated editors in house style. (#30, the waits viewer, is dropped by choice E.)</span></li>
 <li><b>3d. UI bindings, motion and lifecycle components</b>#25, #27, #28.<span class="done">Done when: each component passes play-mode tests, with no Delay calls left.</span></li>
 <li><b>3e. Listeners and input</b>#23, #24.<span class="done">Done when: every listener passes play-mode tests, and key bindings use the new Input System.</span></li>
-<li><b>3f. State machine</b>#26.<span class="done">Done when: state changes pass play-mode tests, and the inspector's per-state buttons work outside Play mode.</span></li>
+<li><b>3f. Editor title changer</b>#39.<span class="done">Done when: Unity's title hook shows the version-control details on this PC and on the VM.</span></li>
+<li><b>3g. State machine</b>#26.<span class="done">Done when: state changes pass play-mode tests, and the inspector's per-state buttons work outside Play mode.</span></li>
 </ul>
 </div>
 
@@ -142,7 +144,7 @@ th{color:var(--muted);font-weight:600}
 <ul class="prs" data-basic="done-when">
 <li><b>4a. Saving and the option stack</b>#21, #22.<span class="done">Done when: saved values load back after reordering the list, saving works outside the Assets folder, OptionStackBool keeps the latest pushed value, and InitGameVariables sets up a bucket on Awake.</span></li>
 </ul>
-<p class="where">#12 closes when all 31 children are closed (#30 as not planned) and every test passes on a clean checkout of master on both machines.</p>
+<p class="where">#12 closes when all 32 children (#13 to #43 and #46) are closed (#30 as not planned) and every test passes on a clean checkout of master on both machines.</p>
 </div>
 
 <h2>4. Testing on two machines</h2>
@@ -160,7 +162,7 @@ th{color:var(--muted);font-weight:600}
 <li>Open Window &gt; General &gt; Test Runner. Select EditMode and press Run All; then PlayMode and Run All.</li>
 <li>Reply in this chat with the passed and failed counts for each, the names of any failed tests, and the results of that round's VM-only steps below.</li>
 </ol>
-<p><b>VM-only steps</b>, named by pull request: after 2d, the window title shows the version-control details; after 3b, right-clicking any asset &gt; Find All Uses in Project shows a list; after 4a, saving a variable writes a save file outside the Assets folder. The first round has none.</p>
+<p><b>VM-only steps</b>, named by pull request: after 3f, the window title shows the version-control details; after 3b, right-clicking any asset &gt; Find All Uses in Project shows a list; after 4a, saving a variable writes a save file outside the Assets folder. The first round has none.</p>
 </div>
 
 <h2>5. Your choices</h2>

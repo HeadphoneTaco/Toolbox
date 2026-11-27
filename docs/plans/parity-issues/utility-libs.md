@@ -62,6 +62,7 @@ The shared helpers most other CoreUtils code relies on: collection, string, math
 - #40 Rebuild the Asset Resaver
 - #42 Rebuild Delete Empty Folders
 - #43 Rebuild the Create C# Editor Script menu
+- #46 Resolve name clashes between CoreUtils string helpers and .NET's built-in string methods
 
 ## Done when
 

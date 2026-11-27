@@ -12,6 +12,7 @@ Adds version-control details to the Unity editor's window title.
 ## Depends on
 
 - #15 Rebuild the utility and extension libraries
+- #46 Resolve name clashes between CoreUtils string helpers and .NET's built-in string methods
 
 ## Depended on by
 
