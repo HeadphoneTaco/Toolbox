@@ -7,15 +7,15 @@ namespace Toolbox.Core
     /// <summary>Invokes a UnityEvent whenever the assigned game event is raised. Listens from Awake to OnDestroy, as the original did.</summary>
     public class OnGameEventDoAction : MonoBehaviour
     {
-        [SerializeField] private BaseGameEvent? m_GameEvent;
+        [SerializeField] private BaseGameEvent? _gameEvent;
 
         public UnityEvent Action = new UnityEvent();
 
         private void Awake()
         {
-            if (m_GameEvent != null)
+            if (_gameEvent != null)
             {
-                m_GameEvent.GenericEvent += OnEvent;
+                _gameEvent.GenericEvent += OnEvent;
             }
             else
             {
@@ -25,9 +25,9 @@ namespace Toolbox.Core
 
         private void OnDestroy()
         {
-            if (m_GameEvent != null)
+            if (_gameEvent != null)
             {
-                m_GameEvent.GenericEvent -= OnEvent;
+                _gameEvent.GenericEvent -= OnEvent;
             }
         }
 

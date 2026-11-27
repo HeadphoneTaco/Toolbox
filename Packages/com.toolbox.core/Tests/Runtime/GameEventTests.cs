@@ -35,7 +35,7 @@ namespace Toolbox.Core.Tests.PlayMode
         private GameVariableFloatRange MakeRange(float min, float max, float initial)
         {
             GameVariableFloatRange range = Make<GameVariableFloatRange>(
-                "{\"m_MinValue\":" + min + ",\"m_MaxValue\":" + max + ",\"m_InitialValue\":" + initial + "}");
+                "{\"_minValue\":" + min + ",\"_maxValue\":" + max + ",\"_initialValue\":" + initial + "}");
             range.ResetValue();
             return range;
         }
@@ -80,7 +80,7 @@ namespace Toolbox.Core.Tests.PlayMode
         [Test]
         public void Variable_SettingEqualValue_DoesNothing()
         {
-            GameVariableInt v = Make<GameVariableInt>("{\"m_InitialValue\":3}");
+            GameVariableInt v = Make<GameVariableInt>("{\"_initialValue\":3}");
             v.ResetValue();
             int count = 0;
             v.Changed += _ => count++;
@@ -91,7 +91,7 @@ namespace Toolbox.Core.Tests.PlayMode
         [Test]
         public void FloatVariable_ApproximatelyEqual_DoesNothing()
         {
-            GameVariableFloat v = Make<GameVariableFloat>("{\"m_InitialValue\":1}");
+            GameVariableFloat v = Make<GameVariableFloat>("{\"_initialValue\":1}");
             v.ResetValue();
             int count = 0;
             v.Changed += _ => count++;
@@ -153,7 +153,7 @@ namespace Toolbox.Core.Tests.PlayMode
             _created.Add(go);
             go.SetActive(false);
             GameEventSender sender = go.AddComponent<GameEventSender>();
-            JsonUtility.FromJsonOverwrite("{\"m_On\":1}", sender);
+            JsonUtility.FromJsonOverwrite("{\"_on\":1}", sender);
             SetEvent(sender, e);
             go.SetActive(true);
             yield return null;
@@ -184,7 +184,7 @@ namespace Toolbox.Core.Tests.PlayMode
             _created.Add(go);
             go.SetActive(false);
             OnGameEventDoAction action = go.AddComponent<OnGameEventDoAction>();
-            SetField(action, "m_GameEvent", e);
+            SetField(action, "_gameEvent", e);
             int count = 0;
             action.Action.AddListener(() => count++);
             go.SetActive(true);
@@ -197,9 +197,47 @@ namespace Toolbox.Core.Tests.PlayMode
             Assert.AreEqual(1, count, "listener removed on destroy");
         }
 
+        [Test]
+        public void InspectorEdit_BoxedValue_RaisesChangedOnce()
+        {
+            GameVariableInt v = Make<GameVariableInt>();
+            int count = 0;
+            v.Changed += _ => count++;
+            v.BoxedValue = 8;
+            Assert.AreEqual(1, count);
+            Assert.AreEqual(8, v.Value);
+            v.BoxedValue = 8;
+            Assert.AreEqual(1, count);
+        }
+
+        [Test]
+        public void OnValidate_AfterValueChangedBehindOurBack_RaisesChangedOnce()
+        {
+            GameVariableInt v = Make<GameVariableInt>();
+            int count = 0;
+            v.Changed += _ => count++;
+            SetField(v, "_currentValue", 6);
+            Invoke(v, "OnValidate");
+            Assert.AreEqual(1, count);
+            Assert.AreEqual(6, v.Value);
+            Invoke(v, "OnValidate");
+            Assert.AreEqual(1, count, "second validate with no change must not raise");
+            v.Value = 7;
+            Invoke(v, "OnValidate");
+            Assert.AreEqual(2, count, "a normal set raises once; validate afterwards adds nothing");
+        }
+
+        private static void Invoke(object target, string name)
+        {
+            System.Reflection.MethodInfo? m = target.GetType().GetMethod(
+                name, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(m, name);
+            m!.Invoke(target, null);
+        }
+
         private static void SetEvent(GameEventSender sender, BaseGameEvent e)
         {
-            SetField(sender, "m_Send", e);
+            SetField(sender, "_send", e);
         }
 
         private static void SetField(object target, string name, object value)

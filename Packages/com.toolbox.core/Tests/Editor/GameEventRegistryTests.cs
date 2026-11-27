@@ -26,7 +26,7 @@ namespace Toolbox.Core.Tests.Editor
         private static GameVariableInt MakeVariable(int initial)
         {
             GameVariableInt v = ScriptableObject.CreateInstance<GameVariableInt>();
-            JsonUtility.FromJsonOverwrite("{\"m_InitialValue\":" + initial + "}", v);
+            JsonUtility.FromJsonOverwrite("{\"_initialValue\":" + initial + "}", v);
             v.ResetValue();
             return v;
         }
@@ -69,6 +69,17 @@ namespace Toolbox.Core.Tests.Editor
 
             Assert.AreEqual(4, _variable.Value);
             Assert.AreEqual(before + 1, GameEventRegistry.Count, "found by scanning loaded assets and registered");
+        }
+
+        [Test]
+        public void OnValidate_InEditMode_RaisesNothing()
+        {
+            int count = 0;
+            _variable!.Changed += _ => count++;
+            System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            typeof(BaseGameVariable<int>).GetField("_currentValue", flags)!.SetValue(_variable, 6);
+            typeof(BaseGameVariable<int>).GetMethod("OnValidate", flags)!.Invoke(_variable, null);
+            Assert.AreEqual(0, count);
         }
 
         [Test]

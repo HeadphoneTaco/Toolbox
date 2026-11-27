@@ -17,22 +17,22 @@ namespace Toolbox.Core.Tests.PlayMode
         internal const string AssetName = "ToolboxResetOnPlayVariable";
 
         // Survives into Play only when code is NOT reloaded.
-        internal static bool s_SetupRanInThisDomain;
-        internal static int s_ListenerCalls;
+        internal static bool _setupRanInThisDomain;
+        internal static int _listenerCalls;
 
         private static bool DisableReloadRequested => Environment.GetEnvironmentVariable(EnvVar) == "1";
 
         [Test, PrebuildSetup(typeof(DirtyBeforePlay)), PostBuildCleanup(typeof(DirtyBeforePlay))]
         public void Play_StartsWithInitialValueAndNoOldListeners()
         {
-            Assert.AreEqual(DisableReloadRequested, s_SetupRanInThisDomain,
+            Assert.AreEqual(DisableReloadRequested, _setupRanInThisDomain,
                 "code reloading mode in Play does not match the requested mode (reload requested off=" + DisableReloadRequested + ")");
 
             GameVariableInt? v = Resources.FindObjectsOfTypeAll<GameVariableInt>().FirstOrDefault(x => x.name == AssetName);
             Assert.IsNotNull(v, "variable dirtied before Play should still exist");
             Assert.AreEqual(4, v!.Value, "value must be back to its initial value at Play start");
             v.Value = 5;
-            Assert.AreEqual(0, s_ListenerCalls, "listener added before Play must be gone");
+            Assert.AreEqual(0, _listenerCalls, "listener added before Play must be gone");
             UnityEngine.Object.DestroyImmediate(v);
         }
 
@@ -51,16 +51,16 @@ namespace Toolbox.Core.Tests.PlayMode
                     ? EnterPlayModeOptions.DisableDomainReload
                     : EnterPlayModeOptions.None;
 
-                s_SetupRanInThisDomain = true;
-                s_ListenerCalls = 0;
+                _setupRanInThisDomain = true;
+                _listenerCalls = 0;
                 GameVariableInt v = ScriptableObject.CreateInstance<GameVariableInt>();
-                JsonUtility.FromJsonOverwrite("{\"m_InitialValue\":4}", v);
+                JsonUtility.FromJsonOverwrite("{\"_initialValue\":4}", v);
                 v.ResetValue();
                 v.name = AssetName;
                 v.hideFlags = HideFlags.HideAndDontSave;
-                v.Changed += _ => s_ListenerCalls++;
+                v.Changed += _ => _listenerCalls++;
                 v.Value = 99;
-                s_ListenerCalls = 0;
+                _listenerCalls = 0;
             }
 
             public void Cleanup()

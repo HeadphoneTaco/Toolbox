@@ -8,32 +8,32 @@ namespace Toolbox.Core
     [CreateAssetMenu(menuName = "Toolbox/Game Variable/Float Range", order = (int)MenuOrder.VariableFloatRange)]
     public class GameVariableFloatRange : GameVariableFloat
     {
-        [SerializeField] private float m_MinValue;
-        [SerializeField] private float m_MaxValue = 1;
+        [SerializeField] private float _minValue;
+        [SerializeField] private float _maxValue = 1;
 
         public event Action? MinReached;
         public event Action? MaxReached;
 
         public float Progress
         {
-            get => (Value - m_MinValue) / (m_MaxValue - m_MinValue);
-            set => Value = value * (m_MaxValue - m_MinValue) + m_MinValue;
+            get => (Value - _minValue) / (_maxValue - _minValue);
+            set => Value = value * (_maxValue - _minValue) + _minValue;
         }
 
         protected override float Sanitize(float value)
         {
-            return Mathf.Clamp(value, m_MinValue, m_MaxValue);
+            return Mathf.Clamp(value, _minValue, _maxValue);
         }
 
         protected override void SetValue(float value)
         {
             base.SetValue(value);
             // value is already clamped, so "reached or passed" a limit means it equals the limit.
-            if (value <= m_MinValue)
+            if (value <= _minValue)
             {
                 MinReached?.Invoke();
             }
-            else if (value >= m_MaxValue)
+            else if (value >= _maxValue)
             {
                 MaxReached?.Invoke();
             }
@@ -46,10 +46,11 @@ namespace Toolbox.Core
             base.ResetValueState();
         }
 
-        private void OnValidate()
+        protected override void OnValidate()
         {
-            m_MinValue = Mathf.Min(m_MinValue, m_MaxValue);
-            m_InitialValue = Mathf.Clamp(m_InitialValue, m_MinValue, m_MaxValue);
+            base.OnValidate();
+            _minValue = Mathf.Min(_minValue, _maxValue);
+            _initialValue = Mathf.Clamp(_initialValue, _minValue, _maxValue);
         }
     }
 }
