@@ -14,10 +14,12 @@ Asset lists that keep themselves up to date from source folders, read by game co
 
 - #13 Restore the import events and the unbatched change event
 - #15 Rebuild the utility and extension libraries
+- #16 Rebuild the inspector attributes and editor base helpers
 
 ## Depended on by
 
-- Saving game variables, the option stack and variable initializer
+- #21 Rebuild saving game variables
+- #22 Rebuild the option stack and the variable initializer
 
 ## Done when
 

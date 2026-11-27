@@ -11,11 +11,11 @@ Bring back CoreUtils' public import events on the asset change hub: SceneSaved, 
 
 ## Depends on
 
-- Nothing (the hub is already built).
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Asset Buckets
+- #20 Rebuild Asset Buckets
 
 ## Done when
 

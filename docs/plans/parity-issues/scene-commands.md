@@ -16,7 +16,7 @@ Tools menu commands: Group (Ctrl+G), Ungroup (Ctrl+Shift+G), Zero Selected (Ctrl
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

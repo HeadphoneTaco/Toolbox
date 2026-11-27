@@ -17,7 +17,11 @@ Part of #12
 
 ## Depended on by
 
-- Saving game variables, input components, object lifecycle components
+- #21 Rebuild saving game variables
+- #24 Rebuild the input components on the new Input System
+- #27 Rebuild the motion and visual effect components
+- #28 Rebuild the object lifecycle and scene components
+- #30 Rebuild a live view of running waits
 
 ## Done when
 

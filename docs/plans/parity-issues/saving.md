@@ -13,8 +13,9 @@ Part of #12
 ## Depends on
 
 - #14 Restore converting game variable values to and from text
-- #20 Rebuild Asset Buckets
+- #15 Rebuild the utility and extension libraries
 - #19 Rebuild Singleton and the app lifecycle tracker
+- #20 Rebuild Asset Buckets
 
 ## Depended on by
 

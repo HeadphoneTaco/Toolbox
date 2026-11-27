@@ -12,11 +12,11 @@ The parts of CoreUtils' searchable popup the foundation did not cover: searchabl
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Editor tools that show searchable enum or tree menus
+- Nothing yet.
 
 ## Done when
 

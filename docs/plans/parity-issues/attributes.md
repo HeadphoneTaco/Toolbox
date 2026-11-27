@@ -24,7 +24,13 @@ Part of #12
 
 ## Depended on by
 
-- Components and editor tools that use these attributes or helpers
+- #20 Rebuild Asset Buckets
+- #23 Rebuild the event and variable listener components
+- #26 Rebuild the state machine
+- #27 Rebuild the motion and visual effect components
+- #31 Rebuild Asset Usages and its reference database
+- #34 Rebuild the Find Missing Scripts window
+- #43 Rebuild the Create C# Editor Script menu
 
 ## Done when
 

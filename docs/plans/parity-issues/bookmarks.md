@@ -15,7 +15,7 @@ Bookmarks for assets (by ID) and scene objects (by hierarchy path) to select and
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

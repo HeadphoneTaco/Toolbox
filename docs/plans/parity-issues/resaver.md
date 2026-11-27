@@ -10,11 +10,12 @@ Forces selected or all assets to re-save in the current format, with Perforce ha
 
 ## Depends on
 
+- #15 Rebuild the utility and extension libraries
 - #17 Rebuild the progress bars
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

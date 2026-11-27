@@ -12,11 +12,13 @@ Bring back `Parse` and a settable `ValueString` on every game variable type, usi
 
 ## Depends on
 
-- Nothing (events and variables are built).
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Saving game variables
+- #21 Rebuild saving game variables
+- #25 Rebuild the UI bindings
+- #31 Rebuild Asset Usages and its reference database
 
 ## Done when
 

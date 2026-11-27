@@ -12,7 +12,7 @@ Taken as reversible defaults during the build stage (docs/qa/parity/ledger.md):
 
 ## Steps
 
-One child issue per piece. Their "Depends on" sections set the order: #15, #16, #17 and #19 come first.
+One child issue per piece. The build plan (docs/plans/parity-build-plan.html on the plan branch) orders them into four rounds by their "Depends on" sections: #15 and #17 come first.
 
 - [ ] #13 Restore the import events and the unbatched change event
 - [ ] #14 Restore converting game variable values to and from text
@@ -56,4 +56,4 @@ Nothing yet.
 
 ## Done when
 
-Every child issue is closed, both packages compile in Unity 6000.3.15f1 with no errors, and every EditMode and PlayMode test in both packages passes in a clean checkout of master.
+Every child issue is closed, both packages compile in Unity 6000.3.15f1 with no errors, and every EditMode and PlayMode test in both packages passes on a clean checkout of master, both on the ARM64 PC and on the owner's x64 Windows VM.

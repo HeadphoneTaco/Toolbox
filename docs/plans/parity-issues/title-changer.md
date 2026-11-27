@@ -11,11 +11,11 @@ Adds version-control details to the Unity editor's window title.
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

@@ -12,7 +12,8 @@ CoreUtils' Delay inspector listed every running delay and its name while playing
 
 ## Depends on
 
-- Nothing (the wait helpers are built).
+- #15 Rebuild the utility and extension libraries
+- #19 Rebuild Singleton and the app lifecycle tracker
 
 ## Depended on by
 

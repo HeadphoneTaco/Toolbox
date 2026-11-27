@@ -9,12 +9,12 @@ Finds missing scripts in the open scenes or in every prefab, counts them, and re
 
 ## Depends on
 
-- #17 Rebuild the progress bars
 - #15 Rebuild the utility and extension libraries
+- #16 Rebuild the inspector attributes and editor base helpers
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

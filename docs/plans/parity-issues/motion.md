@@ -25,6 +25,8 @@ Components that move, rotate, pulse, colour, follow, face, or lay out objects.
 ## Depends on
 
 - #15 Rebuild the utility and extension libraries
+- #16 Rebuild the inspector attributes and editor base helpers
+- #19 Rebuild Singleton and the app lifecycle tracker
 
 ## Depended on by
 

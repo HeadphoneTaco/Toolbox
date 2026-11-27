@@ -15,7 +15,7 @@ Copies one scene's lighting and render settings and pastes them into another.
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

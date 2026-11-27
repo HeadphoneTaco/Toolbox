@@ -9,11 +9,11 @@ Renders a chosen camera at any resolution multiplier and saves a PNG, in or out 
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

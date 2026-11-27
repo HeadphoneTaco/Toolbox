@@ -15,6 +15,7 @@ The `Keyboard` key-binding service and the components that raise events or quit 
 
 ## Depends on
 
+- #15 Rebuild the utility and extension libraries
 - #19 Rebuild Singleton and the app lifecycle tracker
 
 ## Depended on by

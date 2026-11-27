@@ -12,6 +12,7 @@ Bindings between UI controls and game variables (button, toggle, slider, dropdow
 
 ## Depends on
 
+- #14 Restore converting game variable values to and from text
 - #15 Rebuild the utility and extension libraries
 
 ## Depended on by

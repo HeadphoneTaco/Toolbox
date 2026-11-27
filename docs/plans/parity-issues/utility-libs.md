@@ -36,7 +36,32 @@ The shared helpers most other CoreUtils code relies on: collection, string, math
 
 ## Depended on by
 
-- Most other parity issues, especially the components, Asset Buckets and the editor tools
+- #13 Restore the import events and the unbatched change event
+- #14 Restore converting game variable values to and from text
+- #16 Rebuild the inspector attributes and editor base helpers
+- #18 Rebuild the rest of the searchable popup
+- #19 Rebuild Singleton and the app lifecycle tracker
+- #20 Rebuild Asset Buckets
+- #21 Rebuild saving game variables
+- #23 Rebuild the event and variable listener components
+- #24 Rebuild the input components on the new Input System
+- #25 Rebuild the UI bindings
+- #26 Rebuild the state machine
+- #27 Rebuild the motion and visual effect components
+- #28 Rebuild the object lifecycle and scene components
+- #30 Rebuild a live view of running waits
+- #31 Rebuild Asset Usages and its reference database
+- #32 Rebuild Asset Dragnet
+- #33 Rebuild the Transcribe Components wizard
+- #34 Rebuild the Find Missing Scripts window
+- #35 Rebuild the Object Bookmarks window
+- #36 Rebuild Replace and Append Prefab Instance
+- #37 Rebuild the scene editing commands
+- #38 Rebuild the Instant Screenshot window
+- #39 Rebuild the editor title changer
+- #40 Rebuild the Asset Resaver
+- #42 Rebuild Delete Empty Folders
+- #43 Rebuild the Create C# Editor Script menu
 
 ## Done when
 

@@ -9,11 +9,11 @@ Deletes empty folders under Assets, deepest first, with their .meta files.
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

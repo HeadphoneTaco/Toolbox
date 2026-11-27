@@ -15,7 +15,7 @@ Components that force or randomise animator states and set animator parameters.
 
 ## Depends on
 
-- #15 Rebuild the utility and extension libraries
+- Nothing.
 
 ## Depended on by
 

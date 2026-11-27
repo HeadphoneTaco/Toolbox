@@ -274,6 +274,18 @@ def bullet_list(items):
     return "\n".join("- " + item for item in items)
 
 
+# Dependencies by issue number, from a scan of each issue's CoreUtils source files for uses of what
+# other issues provide (2026-11-27). Erring toward a dependency only costs waiting time.
+DEPS = {
+    "13": ["15"], "14": ["15"], "15": [], "16": ["15"], "17": [], "18": ["15"], "19": ["15"],
+    "20": ["13", "15", "16"], "21": ["14", "15", "19", "20"], "22": ["20"], "23": ["15", "16"],
+    "24": ["15", "19"], "25": ["14", "15"], "26": ["15", "16"], "27": ["15", "16", "19"],
+    "28": ["15", "19"], "29": [], "30": ["15", "19"], "31": ["14", "15", "16", "17"], "32": ["15"],
+    "33": ["15"], "34": ["15", "16"], "35": ["15"], "36": ["15"], "37": ["15"], "38": ["15"],
+    "39": ["15"], "40": ["15", "17"], "41": [], "42": ["15"], "43": ["15", "16"],
+}
+
+
 def load_numbers():
     """Maps issue titles to numbers from created.tsv, once the issues exist."""
     numbers = {}
@@ -293,8 +305,20 @@ def with_number(text, numbers):
 def main():
     parent = sys.argv[1]
     numbers = load_numbers()
+    by_slug = {}
+    if numbers:
+        with open(os.path.join(HERE, "created.tsv"), encoding="utf-8") as handle:
+            for line in handle:
+                slug, number, title = line.rstrip("\n").split("\t")
+                by_slug[slug] = (number, title)
+    title_of = {number: title for number, title in by_slug.values()}
     manifest = []
     for slug, title, package, sources, what, notes, depends, depended in ISSUES:
+        if slug in by_slug:
+            number = by_slug[slug][0]
+            depends = ["#" + d + " " + title_of[d] for d in DEPS[number]] or ["Nothing."]
+            users = sorted((n for n, ds in DEPS.items() if number in ds), key=int)
+            depended = ["#" + u + " " + title_of[u] for u in users] or ["Nothing yet."]
         lines = [
             "Part of #" + parent,
             "",

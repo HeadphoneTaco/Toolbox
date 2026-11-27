@@ -15,7 +15,8 @@ Cancellable progress bars, including the step-by-step and counted kinds, for lon
 
 ## Depended on by
 
-- Asset Usages, Asset Dragnet, Find Missing Scripts, Asset Resaver
+- #31 Rebuild Asset Usages and its reference database
+- #40 Rebuild the Asset Resaver
 
 ## Done when
 

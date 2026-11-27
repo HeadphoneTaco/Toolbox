@@ -9,12 +9,11 @@ Batch rename and move of assets (and plain files) with ordered regex rules, a fo
 
 ## Depends on
 
-- #17 Rebuild the progress bars
 - #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

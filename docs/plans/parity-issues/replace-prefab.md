@@ -9,11 +9,11 @@ Replaces (Ctrl+Alt+R) or appends (Ctrl+Alt+Shift+R) selected scene objects with 
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

@@ -11,11 +11,12 @@ Right-click a component script > Create > C# Editor Script to make a matching cu
 
 ## Depends on
 
-- Nothing.
+- #15 Rebuild the utility and extension libraries
+- #16 Rebuild the inspector attributes and editor base helpers
 
 ## Depended on by
 
-- Nothing.
+- Nothing yet.
 
 ## Done when
 

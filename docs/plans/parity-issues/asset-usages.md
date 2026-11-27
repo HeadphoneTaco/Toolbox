@@ -12,12 +12,14 @@ Part of #12
 
 ## Depends on
 
-- #17 Rebuild the progress bars
+- #14 Restore converting game variable values to and from text
 - #15 Rebuild the utility and extension libraries
+- #16 Rebuild the inspector attributes and editor base helpers
+- #17 Rebuild the progress bars
 
 ## Depended on by
 
-- `[AutoFillAsset]` fast search
+- Nothing yet.
 
 ## Done when
 
