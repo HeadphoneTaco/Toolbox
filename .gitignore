@@ -49,6 +49,9 @@
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
+!/Packages/com.toolbox.*/
 
 # .NET build artifacts
 artifacts/
@@ -156,6 +159,9 @@ x86/
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
+!/Packages/com.toolbox.*/
 *.nuget.props
 *.nuget.targets
 

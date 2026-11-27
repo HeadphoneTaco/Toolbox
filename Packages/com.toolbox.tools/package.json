@@ -1,0 +1,10 @@
+{
+  "name": "com.toolbox.tools",
+  "displayName": "Toolbox Tools",
+  "version": "0.1.0",
+  "unity": "6000.3",
+  "description": "Toolbox Tools package for the Toolbox project.",
+  "dependencies": {
+    "com.toolbox.core": "0.1.0"
+  }
+}
