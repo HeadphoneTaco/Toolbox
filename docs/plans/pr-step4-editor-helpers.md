@@ -26,8 +26,8 @@ Run in batch mode on a separate checkout with the `unity` command-line tool, Uni
 
 ## Needs a manual check (not covered by tests)
 
-The drawers only run inside an open Inspector, so these need a person:
+The drawers only run inside an open Inspector, so these need a person. First, open the project with this branch checked out (`AjsAgent/foundation-step4-editor-helpers`), because `master` does not have this code until it merges.
 
-1. Add `[AutoFillFromChildren] public Rigidbody body;` to a MonoBehaviour, add a Rigidbody to a child object, then select the parent. The field fills. In Play mode it does not.
-2. Put `[AutoFillAsset]` on a ScriptableObject field. The first matching asset is assigned, and the button opens a searchable list.
+1. Add `using Toolbox.Core;` at the top of a MonoBehaviour script and the field `[AutoFillFromChildren] public Rigidbody body;`, add a Rigidbody to a child object, then select the parent. The field fills. In Play mode it does not.
+2. In the same script, put `[AutoFillAsset]` on a ScriptableObject field. The first matching asset is assigned, and the button opens a searchable list.
 3. Open Edit > Project Settings > Toolbox. Both sections show, and the "Log asset imports" toggle keeps its value after closing and reopening the window.
