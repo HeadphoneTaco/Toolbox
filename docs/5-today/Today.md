@@ -52,3 +52,4 @@
 - #45 merged (4a82514); closed #15. Round 1 complete. Paused at the owner's request to show progress to a colleague; round 1 x64 VM check still due.
 - Removed the feedback questions from the progress page at the owner's request (replaced by a next-step line); republished it and refreshed this handoff note.
 - Progress page: the next-step box was covering text on the web; made it a normal section (no pinning, no box) and republished (version 3).
+- The owner's colleague read the progress page and asked about native libraries (only sqlite3.dll, x86-64; user32 is part of Windows; Unity.exe here is x86-64) and whether the rounds form a dependency chain (yes; saving #21 needs #14, #15, #19, #20). Handed back to the owner for the final decision; still paused.

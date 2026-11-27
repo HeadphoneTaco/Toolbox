@@ -7,7 +7,7 @@ Planning documents for the Toolbox packages: the Foundation plan (#1, done) and 
 This branch holds the plan pages, pull request copies, the parity issue texts and generator scripts (docs/plans/parity-issues/), the build ledgers (docs/qa/), and, at the owner's request, the daily and handoff notes (docs/5-today/) and the decisions log (docs/6-decisions/). The parity plan is approved with choices A to G. Round 1: #17 (progress bars) merged in #44 and closed after the owner's live check; #15 (utility libraries) merged in #45 (4a82514) and closed (8 CoreUtils bugs fixed; ledger K3 logs the string-helper naming default). #30 is closed as not planned. A progress summary page for the owner's colleague is in docs/progress/toolbox-progress.html, also published as a private Artifact (version 3: feedback questions removed, next step shown as plain text). The owner's local master was last pulled at 944c504; this branch is edited through the worktree .claude/worktrees/plan-docs.
 
 ## The next step
-Paused at the owner's request (2026-11-27) while they show the progress to a colleague and gather feedback. Round 1 is merged (#44, #45) and both issues are closed; still due before round 2: the owner's round 1 x64 VM check. Start nothing new until the owner resumes.
+Paused at the owner's request (2026-11-27). The colleague has reviewed the progress page and asked about native libraries and the round order; the owner makes the final decision on resuming. Round 1 is merged (#44, #45) and both issues are closed; still due before round 2: the owner's round 1 x64 VM check. Start nothing new until the owner resumes.
 
 ## What is unverified
 - #15: sound helpers PlayOneShot and StopOneShot have no direct test, and compile warnings could not be listed.
