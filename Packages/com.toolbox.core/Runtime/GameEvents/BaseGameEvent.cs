@@ -17,7 +17,7 @@ namespace Toolbox.Core
         /// <summary>Raised whenever the event is raised, whatever its payload.</summary>
         public event Action? GenericEvent;
 
-        public string Name => string.IsNullOrEmpty(_eventName) ? name : _eventName;
+        public string Name => _eventName.IsNullOrEmpty() ? name : _eventName;
 
         /// <summary>Text for the current value; empty for plain events.</summary>
         public virtual string ValueString => "";
