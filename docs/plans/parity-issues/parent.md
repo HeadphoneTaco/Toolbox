@@ -46,6 +46,7 @@ One child issue per piece. The build plan (docs/plans/parity-build-plan.html on 
 - [ ] #42 Rebuild Delete Empty Folders
 - [ ] #43 Rebuild the Create C# Editor Script menu
 - [ ] #46 Resolve name clashes between CoreUtils string helpers and .NET's built-in string methods
+- [ ] #47 Make the reset-on-Play test editor-only so player test runs pass
 
 ## Depends on
 
