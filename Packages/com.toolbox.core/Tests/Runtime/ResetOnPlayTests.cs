@@ -22,7 +22,10 @@ namespace Toolbox.Core.Tests.PlayMode
 
         private static bool DisableReloadRequested => Environment.GetEnvironmentVariable(EnvVar) == "1";
 
+        // Editor only: the setup creates the variable inside the editor just before Play, and a built
+        // player has no editor. Resetting on Play only matters in the editor anyway (issue #47).
         [Test, PrebuildSetup(typeof(DirtyBeforePlay)), PostBuildCleanup(typeof(DirtyBeforePlay))]
+        [UnityPlatform(RuntimePlatform.WindowsEditor, RuntimePlatform.OSXEditor, RuntimePlatform.LinuxEditor)]
         public void Play_StartsWithInitialValueAndNoOldListeners()
         {
             Assert.AreEqual(DisableReloadRequested, _setupRanInThisDomain,
