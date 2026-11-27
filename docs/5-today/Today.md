@@ -50,3 +50,4 @@
 - #15 verified (feb00d3: EditMode 190/191 twice after a first run with 9 real failures that were fixed, PlayMode 32/32 twice; Colors table 1,227 entries identical to CoreUtils). 8 CoreUtils bugs fixed, listed in the PR. Logged K3 (string helpers keep CoreUtils names; later ports call them by class name). PR #45 opened, mergeable; #15 needs review.
 - Created #46 (string helper name clashes with .NET built-ins: Split drops empty entries in CoreUtils, Contains is null-safe; Replace matches on normal input). #46 in round 2; #39 depends on it and moved to round 3. Updated #12, #15, #39 and the plan page.
 - #45 merged (4a82514); closed #15. Round 1 complete. Paused at the owner's request to show progress to a colleague; round 1 x64 VM check still due.
+- Removed the feedback questions from the progress page at the owner's request (replaced by a next-step line); republished it and refreshed this handoff note.
