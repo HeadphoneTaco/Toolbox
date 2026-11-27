@@ -6,8 +6,8 @@ namespace Toolbox.Core
     /// <summary>Raises a game event on a chosen lifecycle moment, or manually via <see cref="Send"/>.</summary>
     public class GameEventSender : MonoBehaviour
     {
-        [SerializeField] private BaseGameEvent? m_Send;
-        [SerializeField] private SendOn m_On;
+        [SerializeField] private BaseGameEvent? _send;
+        [SerializeField] private SendOn _on;
 
         private enum SendOn
         {
@@ -21,7 +21,7 @@ namespace Toolbox.Core
 
         private void Awake()
         {
-            if (m_On == SendOn.Awake)
+            if (_on == SendOn.Awake)
             {
                 Send();
             }
@@ -29,7 +29,7 @@ namespace Toolbox.Core
 
         private void Start()
         {
-            if (m_On == SendOn.Start)
+            if (_on == SendOn.Start)
             {
                 Send();
             }
@@ -37,7 +37,7 @@ namespace Toolbox.Core
 
         private void OnEnable()
         {
-            if (m_On == SendOn.Enable)
+            if (_on == SendOn.Enable)
             {
                 Send();
             }
@@ -45,7 +45,7 @@ namespace Toolbox.Core
 
         private void OnDisable()
         {
-            if (m_On == SendOn.Disable)
+            if (_on == SendOn.Disable)
             {
                 Send();
             }
@@ -53,7 +53,7 @@ namespace Toolbox.Core
 
         private void OnDestroy()
         {
-            if (m_On == SendOn.Destroy)
+            if (_on == SendOn.Destroy)
             {
                 Send();
             }
@@ -61,9 +61,9 @@ namespace Toolbox.Core
 
         public void Send()
         {
-            if (m_Send != null)
+            if (_send != null)
             {
-                m_Send.Raise();
+                _send.Raise();
             }
         }
     }

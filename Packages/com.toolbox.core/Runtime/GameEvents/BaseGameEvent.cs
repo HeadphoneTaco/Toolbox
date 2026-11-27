@@ -10,14 +10,14 @@ namespace Toolbox.Core
     /// </summary>
     public abstract class BaseGameEvent : ScriptableObject
     {
-        [SerializeField] private string m_EventName = "";
-        [SerializeField, Multiline] protected string m_EventDescription = "";
-        [SerializeField] private bool m_DebugLog;
+        [SerializeField] private string _eventName = "";
+        [SerializeField, Multiline] protected string _eventDescription = "";
+        [SerializeField] private bool _debugLog;
 
         /// <summary>Raised whenever the event is raised, whatever its payload.</summary>
         public event Action? GenericEvent;
 
-        public string Name => string.IsNullOrEmpty(m_EventName) ? name : m_EventName;
+        public string Name => string.IsNullOrEmpty(_eventName) ? name : _eventName;
 
         /// <summary>Text for the current value; empty for plain events.</summary>
         public virtual string ValueString => "";
@@ -51,7 +51,7 @@ namespace Toolbox.Core
 
         protected void RaiseGeneric()
         {
-            if (m_DebugLog)
+            if (_debugLog)
             {
                 Debug.LogFormat(this, "Raise {0}{1}", name, DataInfo);
             }

@@ -14,7 +14,7 @@ namespace Toolbox.Core.Editor
         /// <summary>Raised once per batch of asset changes.</summary>
         public static event Action<AssetChanges>? Changed;
 
-        private static readonly AssetChangeBatcher s_Batcher = new AssetChangeBatcher(Send, Schedule);
+        private static readonly AssetChangeBatcher _batcher = new AssetChangeBatcher(Send, Schedule);
 
         private static void Schedule()
         {
@@ -24,7 +24,7 @@ namespace Toolbox.Core.Editor
         private static void OnDelayCall()
         {
             EditorApplication.delayCall -= OnDelayCall;
-            s_Batcher.Flush();
+            _batcher.Flush();
         }
 
         private static void Send(AssetChanges changes)
@@ -40,7 +40,7 @@ namespace Toolbox.Core.Editor
 
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
         {
-            s_Batcher.Add(importedAssets, deletedAssets, movedFromAssetPaths, movedAssets);
+            _batcher.Add(importedAssets, deletedAssets, movedFromAssetPaths, movedAssets);
         }
     }
 }
