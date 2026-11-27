@@ -46,3 +46,4 @@
 - #44 merged (944c504); owner pulled master. Showed a 50-step test bar in the owner editor via unity script eval: result "cancelled at step 18" (Cancel works). Waiting for the owner to confirm it filled and closed, then close #17.
 - Owner confirmed the test bar filled and closed; closed #17. Owner asked to commit the docs/5-today notes; removed docs/5-today/ from the local ignore list and committed them on the plan branch.
 - Owner asked to commit the decisions log; removed docs/6-decisions/ from the local ignore list and committed it on the plan branch.
+- Fixed the decisions log header to describe its real entry order (1b50e07). Refreshed this branch's handoff note.
