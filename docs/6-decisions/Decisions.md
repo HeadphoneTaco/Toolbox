@@ -1,6 +1,6 @@
 # Decisions
 
-Dated record of design decisions for the Toolbox project. Newest first.
+Dated record of design decisions for the Toolbox project. The first two entries are newest first; every entry after them is added at the end, so read from the third entry down for the order things happened.
 
 ## 2026-11-27: Foundation build plan approved
 
