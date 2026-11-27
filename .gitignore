@@ -181,3 +181,5 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+# Claude Code per-user settings (never shared)
+.claude/settings.local.json
