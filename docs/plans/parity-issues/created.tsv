@@ -1,0 +1,31 @@
+hub-events	13	Restore the import events and the unbatched change event
+value-text	14	Restore converting game variable values to and from text
+utility-libs	15	Rebuild the utility and extension libraries
+attributes	16	Rebuild the inspector attributes and editor base helpers
+progress	17	Rebuild the progress bars
+searchable-popup	18	Rebuild the rest of the searchable popup
+singleton	19	Rebuild Singleton and the app lifecycle tracker
+asset-buckets	20	Rebuild Asset Buckets
+saving	21	Rebuild saving game variables
+option-stack	22	Rebuild the option stack and the variable initializer
+listeners	23	Rebuild the event and variable listener components
+input	24	Rebuild the input components on the new Input System
+ui-bindings	25	Rebuild the UI bindings
+state-machine	26	Rebuild the state machine
+motion	27	Rebuild the motion and visual effect components
+lifecycle	28	Rebuild the object lifecycle and scene components
+animator	29	Rebuild the animator helpers
+waits-viewer	30	Rebuild a live view of running waits
+asset-usages	31	Rebuild Asset Usages and its reference database
+dragnet	32	Rebuild Asset Dragnet
+transcribe	33	Rebuild the Transcribe Components wizard
+missing-scripts	34	Rebuild the Find Missing Scripts window
+bookmarks	35	Rebuild the Object Bookmarks window
+replace-prefab	36	Rebuild Replace and Append Prefab Instance
+scene-commands	37	Rebuild the scene editing commands
+screenshot	38	Rebuild the Instant Screenshot window
+title-changer	39	Rebuild the editor title changer
+resaver	40	Rebuild the Asset Resaver
+lighting-copy	41	Rebuild Copy and Paste Lighting Settings
+delete-empty-folders	42	Rebuild Delete Empty Folders
+editor-script-menu	43	Rebuild the Create C# Editor Script menu
