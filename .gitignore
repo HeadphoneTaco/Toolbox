@@ -49,6 +49,9 @@
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
+!/Packages/com.toolbox.*/
 
 # .NET build artifacts
 artifacts/
@@ -156,6 +159,9 @@ x86/
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
+!/Packages/com.toolbox.*/
 *.nuget.props
 *.nuget.targets
 
@@ -175,3 +181,5 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+# Claude Code per-user settings (never shared)
+.claude/settings.local.json
