@@ -9,7 +9,7 @@ namespace Toolbox.Core
 
         protected override bool AreEqual(float a, float b)
         {
-            return Mathf.Approximately(a, b);
+            return a.Approximately(b);
         }
     }
 }
