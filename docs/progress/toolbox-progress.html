@@ -1,0 +1,145 @@
+<title>Toolbox Progress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="house-rules-page" content="review">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column; a round-by-round track sits at the top as the page's one picture. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#18212b; --muted:#56626f; --line:#d9e0e6;
+  --accent:#1f6f8b; --accent-soft:#e1eff4; --done:#2f7d55; --todo:#c9d3db; --dropped:#b07b2b;
+  --display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171d; --surface:#1a222b; --ink:#e3e9ee; --muted:#9aa8b5; --line:#2c3843;
+    --accent:#5fb3d1; --accent-soft:#1a3442; --done:#5fc18c; --todo:#34414d; --dropped:#d7a457;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#1a222b; --ink:#e3e9ee; --muted:#9aa8b5; --line:#2c3843;
+  --accent:#5fb3d1; --accent-soft:#1a3442; --done:#5fc18c; --todo:#34414d; --dropped:#d7a457;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 140px}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2.2rem;letter-spacing:-.01em}
+h2{font-size:1.3rem;margin-bottom:10px}
+h3{font-size:1rem}
+p{margin:0 0 10px;max-width:65ch}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.1rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:4px}
+.fig{border-top:3px solid var(--accent);padding-top:8px}
+.fig b{display:block;font:700 1.6rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.fig span{font-size:.85rem;color:var(--muted)}
+.track{margin-top:16px;display:grid;gap:8px}
+.track .row{display:grid;grid-template-columns:8.5em 1fr 3.5em;gap:10px;align-items:center}
+.track .label{font-weight:600;font-size:.9rem}
+.track .bar{width:100%;height:12px;display:block}
+.track .count{font:400 .85rem var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin:4px 0}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.pill{font:600 .72rem/1 var(--body);padding:4px 8px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.pill.done{background:var(--done);color:var(--surface)}
+.pill.next{background:var(--accent-soft);color:var(--accent)}
+.item div{min-width:0}
+.ask{position:sticky;bottom:12px;background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ask h2{font-size:1rem;margin-bottom:6px}
+.ask ol{margin:0;padding-left:20px}
+.ask li{margin:2px 0}
+.src{font-size:.8rem;color:var(--muted)}
+@media (max-width:600px){
+  h1{font-size:1.8rem}
+  .figs{grid-template-columns:1fr 1fr}
+  .ask{position:static;box-shadow:none;font-size:.95rem;padding:10px 12px}
+  .track .row{grid-template-columns:7.5em 1fr 3.2em}
+}
+</style>
+
+<main>
+<header>
+<p class="eyebrow">Unity 6 · status on 27 November 2026</p>
+<h1>Toolbox progress</h1>
+<p class="lede" data-basic="summary">A rebuild of the CoreUtils Unity toolkit for Unity 6: the foundation is finished, the first of four parity rounds is merged, and 29 pieces remain.</p>
+</header>
+
+<section>
+<h2>What this is</h2>
+<p>CoreUtils is a friend's MIT-licensed collection of Unity editor tools and runtime systems, written for Unity 2019.4. Toolbox rebuilds it for Unity 6 as two packages: <code>com.toolbox.core</code>, which games can use on their own, and <code>com.toolbox.tools</code> for editor tools.</p>
+<p>The goal is every CoreUtils feature working as it did, with its known bugs fixed, in a cleaner code style and using what Unity 6 now has built in.</p>
+</section>
+
+<section class="panel">
+<h2>Where it stands</h2>
+<div class="figs">
+<div class="fig"><b>7</b><span>pull requests merged</span></div>
+<div class="fig"><b>9 / 39</b><span>issues closed</span></div>
+<div class="fig"><b>223</b><span>automated tests, all passing but 1 expected skip</span></div>
+<div class="fig"><b>199</b><span>CoreUtils source files, every one accounted for</span></div>
+</div>
+<div class="track" data-basic="picture" role="img" aria-label="Progress by stage: Foundation 5 of 5 done; parity round 1, 2 of 2 done; round 2, 0 of 16; round 3, 0 of 11; round 4, 0 of 2.">
+<div class="row"><span class="label">Foundation</span><svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--todo)"/><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--done)"/></svg><span class="count">5 / 5</span></div>
+<div class="row"><span class="label">Parity round 1</span><svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--todo)"/><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--done)"/></svg><span class="count">2 / 2</span></div>
+<div class="row"><span class="label">Round 2</span><svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--todo)"/></svg><span class="count">0 / 16</span></div>
+<div class="row"><span class="label">Round 3</span><svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--todo)"/></svg><span class="count">0 / 11</span></div>
+<div class="row"><span class="label">Round 4</span><svg class="bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="12" rx="6" fill="var(--todo)"/></svg><span class="count">0 / 2</span></div>
+<p class="src">Dropped by choice: 1 (a live list of running waits, which Unity 6's waits cannot support).</p>
+</div>
+<p class="src">Counts from GitHub (HeadphoneTaco/Toolbox) and the last test runs, 27 November 2026.</p>
+</section>
+
+<section>
+<h2>What works today</h2>
+<div class="list">
+<div class="item"><span class="pill done">Built</span><div><h3>Game events and variables</h3><p>Events and variables stored as assets, so separate prefabs and scenes can talk without references. Values reset on every Play, even with Unity's faster "no reload" Play mode.</p></div></div>
+<div class="item"><span class="pill done">Built</span><div><h3>Asset change hub</h3><p>One batched "files changed" notice per editor frame, which later tools such as self-updating asset lists build on.</p></div></div>
+<div class="item"><span class="pill done">Built</span><div><h3>Inspector helpers and settings</h3><p>AutoFill attributes that fill fields from nearby objects, a searchable asset picker, and a Toolbox page in Project Settings.</p></div></div>
+<div class="item"><span class="pill done">Built</span><div><h3>Async waits, progress bars, helper libraries</h3><p>CoreUtils' timer system replaced by Unity 6's built-in async waiting; cancellable progress pop-ups; and the shared helper libraries, including all 1,227 named colours.</p></div></div>
+</div>
+</section>
+
+<section>
+<h2>How each piece is built and checked</h2>
+<ol class="plain" data-basic="steps">
+<li>A plan page is approved first; each step becomes a GitHub issue with what it depends on and when it counts as done.</li>
+<li>Each issue is built on its own branch and merged by pull request after review; nothing lands on <code>master</code> directly.</li>
+<li>Tests run twice in Unity 6000.3.15f1 in batch mode, then hands-on checks happen in the editor. Because daily work runs on Windows on ARM, a school x64 PC will re-check each round; the first of those checks is due now.</li>
+</ol>
+</section>
+
+<section>
+<h2>Found along the way</h2>
+<ul class="plain" data-basic="finding">
+<li>9 bugs from CoreUtils itself fixed so far: 8 in the helper libraries and a range variable that never reported hitting its limits. Two more are scheduled: an "Apply Selected" command that never applied anything, and an asset-list lookup that returned nothing.</li>
+<li>Hands-on testing caught a bug in the rebuild itself: the searchable asset picker ignored every pick. It was fixed with a test that drives Unity's own dropdown window.</li>
+<li>The repo's <code>.gitignore</code> had been hiding the whole package folder, so the package list was never saved.</li>
+<li>Unity 6's .NET now has built-in string methods with the same names as three CoreUtils helpers; a dedicated issue (#46) decides how to resolve it.</li>
+</ul>
+</section>
+
+<section>
+<h2>What comes next</h2>
+<div class="list">
+<div class="item"><span class="pill next">Round 2</span><div><p>16 pieces: inspector attributes, Singleton, import events, the searchable popup and most editor tools.</p></div></div>
+<div class="item"><span class="pill next">Rounds 3–4</span><div><p>13 pieces: Asset Buckets, the asset-usage finder (with an ARM64 build of its SQLite library), runtime components, the state machine, and saving.</p></div></div>
+</div>
+</section>
+
+<section class="ask" data-basic="next">
+<h2>Next step</h2>
+<p>Round 2 starts after the first x64 check, beginning with the inspector attributes and Singleton that later rounds build on.</p>
+</section>
+</main>
