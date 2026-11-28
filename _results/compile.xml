@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.7784787">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.778479" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1254" name="Toolbox.Core.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-ac8fdfba1a9815958/Library/ScriptAssemblies/Toolbox.Core.Tests.Editor.dll" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.726121" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1255" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.715301" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1256" name="Core" fullname="Toolbox.Core" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.709220" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1257" name="Tests" fullname="Toolbox.Core.Tests" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.704710" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1258" name="Editor" fullname="Toolbox.Core.Tests.Editor" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.700413" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1082" name="SmokeTests" fullname="Toolbox.Core.Tests.Editor.SmokeTests" classname="Toolbox.Core.Tests.Editor.SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:25Z" end-time="2026-11-28 01:41:26Z" duration="0.685075" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1083" name="AssembliesUnderTestLoad" fullname="Toolbox.Core.Tests.Editor.SmokeTests.AssembliesUnderTestLoad" methodname="AssembliesUnderTestLoad" classname="Toolbox.Core.Tests.Editor.SmokeTests" runstate="Runnable" seed="806780774" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.047969" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1261" name="Toolbox.Tools.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-ac8fdfba1a9815958/Library/ScriptAssemblies/Toolbox.Tools.Tests.Editor.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.033019" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1262" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.027997" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1263" name="Tools" fullname="Toolbox.Tools" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.024949" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1264" name="Tests" fullname="Toolbox.Tools.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.022265" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1265" name="Editor" fullname="Toolbox.Tools.Tests.Editor" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.019315" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1259" name="SmokeTests" fullname="Toolbox.Tools.Tests.Editor.SmokeTests" classname="Toolbox.Tools.Tests.Editor.SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.018257" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1260" name="AssembliesUnderTestLoad" fullname="Toolbox.Tools.Tests.Editor.SmokeTests.AssembliesUnderTestLoad" methodname="AssembliesUnderTestLoad" classname="Toolbox.Tools.Tests.Editor.SmokeTests" runstate="Runnable" seed="2118603528" result="Passed" start-time="2026-11-28 01:41:26Z" end-time="2026-11-28 01:41:26Z" duration="0.011058" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

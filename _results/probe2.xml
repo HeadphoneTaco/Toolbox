@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-28 01:43:06Z" end-time="2026-11-28 01:43:08Z" duration="2.0722466">
+  <test-suite type="TestSuite" id="1091" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="64" result="Passed" start-time="2026-11-28 01:43:06Z" end-time="2026-11-28 01:43:08Z" duration="2.072247" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1075" name="Toolbox.Core.Tests.PlayMode.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-ac8fdfba1a9815958/Library/ScriptAssemblies/Toolbox.Core.Tests.PlayMode.dll" runstate="Runnable" testcasecount="63" result="Passed" start-time="2026-11-28 01:43:06Z" end-time="2026-11-28 01:43:08Z" duration="2.051841" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="37968" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="TmpManualCheckProbe" fullname="TmpManualCheckProbe" classname="TmpManualCheckProbe" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 01:43:06Z" end-time="2026-11-28 01:43:08Z" duration="2.044024" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="Probe" fullname="TmpManualCheckProbe.Probe" methodname="Probe" classname="TmpManualCheckProbe" runstate="Runnable" seed="1746713487" result="Passed" start-time="2026-11-28 01:43:06Z" end-time="2026-11-28 01:43:08Z" duration="2.018414" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[ForceAnimState x = 0.50
+RandomAnim moved the cube: True
+SetAnimatorBool right after SetTrue: Flag = False
+SetAnimatorBool after the delay: Flag = True
+Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
