@@ -15,14 +15,16 @@ Open and merging cleanly, waiting for the owner's manual check and merge:
 - #54 for #29 animator helpers: EditMode 222/223 twice, PlayMode 63/63 twice; manual check has a compiled script and steps from step 0.
 - #55 for #32 Asset Dragnet: EditMode 269/270 twice, PlayMode 44/44 twice; 13 manual window checks (menu Tools/Toolbox/Asset Dragnet).
 - #56 for #33 Transcribe Components: EditMode 249/250 twice, PlayMode 44/44 twice. Menu kept at Tools/CoreUtils/Transcribe Components Window (Dragnet in #55 moved to Tools/Toolbox: menu naming is inconsistent, owner to decide). Dropped: re-pairing one row by hand (no issue filed yet).
-Building: #35 Object Bookmarks on AjsAgent/parity-35-bookmarks (from 8b7ceb3), #36 Replace Prefab on AjsAgent/parity-36-replace-prefab (from 93e7d17).
+- #57 for #35 Object Bookmarks: EditMode 250/251 twice, PlayMode 44/44 twice; menu Tools/Toolbox/Object Bookmarks; bookmarks stay in EditorPrefs under the CoreUtils keys. AssetChangeHubTests.Create_SendsOneNoticeWithTheFile failed once there on an unrelated Assistant-package log line (possibly flaky).
+Asked the owner: should every rebuilt tool use Tools/Toolbox menus? (No answer yet.)
+Building (from 93e7d17): #36 Replace Prefab on AjsAgent/parity-36-replace-prefab, #37 scene editing commands on AjsAgent/parity-37-scene-commands (menu paths as constants in one place).
 
 The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs. Commit notes there, not on master.
 
 Working rules learned in this project: keep the main folder on master while builders work; for a manual check, switch it to the pull request's branch (release the branch from its builder worktree first with git switch --detach there) and move other checks' scripts out of Assets. Never commit or merge to master directly; the owner merges pull requests. gh is at "C:\Program Files\GitHub CLI\gh.exe". Builders run tests with the unity CLI on their own worktree path, never C:\GitHub\Toolbox. Each touched test suite passes twice before a pull request. Manual checks include the branch to switch to, the complete script, its file path and the exact Console line to expect (owner's request, 2026-11-27). Builder commits end with "Committed by Edens Agent". `unity recompile C:\GitHub\Toolbox --json` checks the open editor's compile state.
 
 ## The next step
-Verify the #35 and #36 builders' results when they report. Get the owner's answer on #53's drops (open the follow-up issue if accepted). Then start the next round 2 issues two at a time: #33, #35, #36, #37, #38, #40, #41, #42 and #46. Close each issue after the owner merges its pull request (#51, #52 and #53 first). At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
+Verify the #36 and #37 builders' results when they report. Get the owner's answer on #53's drops (open the follow-up issue if accepted). Then start the next round 2 issues two at a time: #33, #35, #36, #37, #38, #40, #41, #42 and #46. Close each issue after the owner merges its pull request (#51, #52 and #53 first). At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
 
 ## What is unverified
 - A real .cs import through the asset change hub: it reloads code and ends a test run (#13).
@@ -31,4 +33,4 @@ Verify the #35 and #36 builders' results when they report. Get the owner's answe
 - Whether the x64 and ARM64 SQLite libraries load (#31, round 3); confirm the ARM64 file and source with the owner before any download.
 
 ## The issue numbers
-Parity parent #12. Done: #13, #15, #16, #17, #19, #47; #30 not planned. Round 2 in review: #14 (#52). Round 2 in review: #18 (#53, drops decision pending). Round 2 in review also: #29 (#54), #32 (#55), #33 (#56). Round 2 building: #35, #36. Round 2 to do: #37, #38, #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.
+Parity parent #12. Done: #13, #15, #16, #17, #19, #47; #30 not planned. Round 2 in review: #14 (#52). Round 2 in review: #18 (#53, drops decision pending). Round 2 in review also: #29 (#54), #32 (#55), #33 (#56), #35 (#57). Round 2 building: #36, #37. Round 2 to do: #38, #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.
