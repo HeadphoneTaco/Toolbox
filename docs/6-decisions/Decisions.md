@@ -61,3 +61,7 @@ The owner asked to commit docs/6-decisions/ as well. Nothing from the house-rule
 ## 2026-11-28: All rebuilt tool menus go under Tools > Toolbox
 
 The owner chose one menu home for every rebuilt tool: Tools > Toolbox (CoreUtils used Tools/CoreUtils and others). Item names and shortcuts stay as in CoreUtils; each pull request lists old path → new path. At decision time master already used Toolbox everywhere; #55 (Dragnet) and #57 (Bookmarks) already did; #56 (Transcribe) is being moved; the #36 and #37 builders were told. Deviation: the #56 fix ran alongside two builders, three Unity runs at once instead of the two-builder limit.
+
+## 2026-11-28: "Create new" duplicate check stays as in CoreUtils
+
+In the searchable pop-up (#18, pull request #53), a typed name counts as a duplicate only when it matches a whole entry name, ignoring case and spaces, as CoreUtils did. So `bow` is allowed when the list holds `Weapons/Bow`. The owner chose this over also refusing last-part matches. The #53 manual check (step 5) had wrongly promised `bow` would be refused; it now uses `potion`.
