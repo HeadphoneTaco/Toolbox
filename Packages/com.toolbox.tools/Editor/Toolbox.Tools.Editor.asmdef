@@ -3,6 +3,7 @@
   "rootNamespace": "Toolbox.Tools.Editor",
   "references": [
     "Toolbox.Tools",
+    "Toolbox.Core",
     "Toolbox.Core.Editor"
   ],
   "includePlatforms": [
