@@ -67,3 +67,4 @@
 - Owner's #49 manual check passed; #49 merged (0593dda); closed #19 with evidence. #50 to #53 still merge cleanly.
 - Added four example scripts and steps 0 to 7 to #50's manual check (compiled in the #16 builder copy: EditMode 217/218, no compile errors). Moved the owner's #49 scripts from Assets/Code/ManualChecks to _to_delete/ManualChecks-pr49, switched the main folder to AjsAgent/parity-16-attributes and placed the scripts; open editor recompile: 0 errors.
 - Main folder left on AjsAgent/parity-16-attributes for the owner's #50 check; handoff note docs/5-today/handoff-AjsAgent-parity-16-attributes.md written for it.
+- #50 check step 6: new list rows show an empty Name, not "Item" (the Inspector + does not run C# field initializers). The code is fine; my step text was wrong and is corrected in #50, with typed names A and B for the drag check.
