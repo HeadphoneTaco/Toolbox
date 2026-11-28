@@ -61,3 +61,4 @@
 - Round 2 started. Pull requests opened and verified from the saved test results: #49 (#19 Singleton), #50 (#16 inspector attributes), #51 (#13 import events), #52 (#14 variable values as text; I ran the second passing EditMode run, 214/215). #18 building.
 - #49: the builder added tests for the prefab, duplicate and quit paths, then moved the test prefab out of a shipped Resources folder.
 - Owner asked for the example script in #49's manual check: added two scripts, compiled against the #19 branch (EditMode 195/196, no compile errors), plus exact Console lines. Rule recorded for all later pull requests.
+- #53 (#18 searchable popup) verified: EditMode 220/221 twice, PlayMode 32/32 twice, no compile errors. Asked the owner whether to accept the AdvancedDropdown drops with a follow-up issue or rebuild a custom popup.
