@@ -110,3 +110,4 @@
 - #57 merged (3209ad3) after the owner's check passed; closed #35. #55 was merged too; closed #32. Moved a stale .git/index.lock aside, switched the main folder to master and pulled (3209ad3, editor 0 errors). #58 to #63 merge cleanly.
 - Owner on the #58 check (main folder on AjsAgent/parity-36-replace-prefab, "Continue from: master" typed, loop file left uncommitted). Step 1 reworded: C keeps the default rotation and scale.
 - #58 step 3 reworded: first select only A (both menu items greyed), then A, B and the prefab (both clickable).
+- #58 step 3 failed: menu items enabled without a prefab. Unity 6 only calls a validate function whose path has the same shortcut suffix (proved with a probe). Fixed in 1455c37 with a regression test; owner's editor now refuses both items with only A selected. Full test runs started in .claude/worktrees/check-58. #37 and #41 not affected.
