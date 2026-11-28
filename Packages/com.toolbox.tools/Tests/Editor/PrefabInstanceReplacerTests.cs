@@ -347,5 +347,24 @@ namespace Toolbox.Tools.Tests.Editor
 
             Assert.IsFalse(PrefabInstanceReplacer.TrySplitSelection(new GameObject?[] { instance, a }, out _, out _));
         }
+
+        [TestCase("Tools/Toolbox/Replace Prefab Instance")]
+        [TestCase("Tools/Toolbox/Append Prefab Instance")]
+        public void MenuItem_WithoutPrefabSelected_IsRefusedByItsValidateFunction(string menuPath)
+        {
+            // Unity 6 ignored the validate function while its path lacked the item's shortcut, so the menu stayed enabled.
+            Object[] previous = Selection.objects;
+            try
+            {
+                GameObject a = Make("A");
+                Selection.objects = new Object[] { a };
+
+                Assert.IsFalse(EditorApplication.ExecuteMenuItem(menuPath), "The menu item ran although no prefab was selected.");
+            }
+            finally
+            {
+                Selection.objects = previous;
+            }
+        }
     }
 }

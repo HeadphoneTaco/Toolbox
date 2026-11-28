@@ -10,20 +10,25 @@ namespace Toolbox.Tools.Editor
     {
         private const int GameObjectMenuOrder = 2000;
 
-        [MenuItem("Tools/Toolbox/Replace Prefab Instance", true, GameObjectMenuOrder)]
-        [MenuItem("Tools/Toolbox/Append Prefab Instance", true, GameObjectMenuOrder)]
+        // Unity 6 pairs a validate function with its item only when both paths carry the same shortcut suffix,
+        // so the item and its validate attribute share one constant.
+        public const string ReplacePath = "Tools/Toolbox/Replace Prefab Instance %&r";
+        public const string AppendPath = "Tools/Toolbox/Append Prefab Instance %&#r";
+
+        [MenuItem(ReplacePath, true, GameObjectMenuOrder)]
+        [MenuItem(AppendPath, true, GameObjectMenuOrder)]
         public static bool Validate()
         {
             return TryGetSelection(out _, out _);
         }
 
-        [MenuItem("Tools/Toolbox/Replace Prefab Instance %&r", false, GameObjectMenuOrder)]
+        [MenuItem(ReplacePath, false, GameObjectMenuOrder)]
         public static void ReplaceMenuItem()
         {
             Run(true);
         }
 
-        [MenuItem("Tools/Toolbox/Append Prefab Instance %&#r", false, GameObjectMenuOrder)]
+        [MenuItem(AppendPath, false, GameObjectMenuOrder)]
         public static void AppendMenuItem()
         {
             Run(false);
