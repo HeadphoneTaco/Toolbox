@@ -69,3 +69,6 @@
 - Main folder left on AjsAgent/parity-16-attributes for the owner's #50 check; handoff note docs/5-today/handoff-AjsAgent-parity-16-attributes.md written for it.
 - #50 check step 6: new list rows show an empty Name, not "Item" (the Inspector + does not run C# field initializers). The code is fine; my step text was wrong and is corrected in #50, with typed names A and B for the drag check.
 - Refreshed handoff-AjsAgent-parity-16-attributes.md: owner at #50 step 6; steps 6 (drag) and 7 remain.
+- Owner's #50 check passed; #50 merged (8b7ceb3); closed #16. Main folder back on master at 8b7ceb3 (open editor: 0 compile errors); #50 scripts moved to _to_delete/ManualChecks-pr50.
+- Builders started on #29 (animator helpers) and #32 (Asset Dragnet) from 8b7ceb3, with the manual-check rule in their briefs.
+- Added example scripts and steps to #51 (AssetHubLogger, compiled: EditMode 193/194) and #52 (GameVariableTextCheck, compiled: EditMode 214/215); released both branches from their builder copies.
