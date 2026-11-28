@@ -4,7 +4,7 @@
 CoreUtils parity (parent #12): bring every remaining CoreUtils feature back in the two Unity 6 packages, com.toolbox.core and com.toolbox.tools, working as it did, with its known bugs fixed. The Foundation plan (#1) is done.
 
 ## Where it stands
-The main folder is on AjsAgent/parity-16-attributes (pull request #50, head 645e951) only so the owner can run #50's manual check in the open editor, which compiles with 0 errors there. Nothing is committed on this branch from the main folder. After the check, the owner merges #50 and switches back with `git switch master`, then pulls.
+The main folder is on AjsAgent/parity-16-attributes (pull request #50, head 645e951) only so the owner can run #50's manual check in the open editor, which compiles with 0 errors there. The owner reached step 6: the list rows and the greyed-out field look right; new rows start with an empty Name (Unity does not run C# field initializers for Inspector-added rows), and step 6 in #50 now says so. Steps 6 (drag) and 7 (narrow Inspector) remain. Nothing is committed on this branch from the main folder. After the check, the owner merges #50 and switches back with `git switch master`, then pulls.
 
 ## Round 2 overall
 Round 1 is merged and closed (#15, #17, #47). Round 2 started 2026-11-27. #49 (#19 Singleton) merged as 0593dda after the owner's manual check passed; #19 closed. The open round 2 pull requests all merge cleanly and wait for the owner:
