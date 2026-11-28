@@ -57,3 +57,7 @@ The owner asked to commit the docs/5-today notes (Today.md and the handoff notes
 ## 2026-11-27: Decisions log goes into git
 
 The owner asked to commit docs/6-decisions/ as well. Nothing from the house-rules docs is kept local any more.
+
+## 2026-11-28: All rebuilt tool menus go under Tools > Toolbox
+
+The owner chose one menu home for every rebuilt tool: Tools > Toolbox (CoreUtils used Tools/CoreUtils and others). Item names and shortcuts stay as in CoreUtils; each pull request lists old path → new path. At decision time master already used Toolbox everywhere; #55 (Dragnet) and #57 (Bookmarks) already did; #56 (Transcribe) is being moved; the #36 and #37 builders were told. Deviation: the #56 fix ran alongside two builders, three Unity runs at once instead of the two-builder limit.
