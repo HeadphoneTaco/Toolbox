@@ -4,19 +4,26 @@
 CoreUtils parity (parent #12): bring every remaining CoreUtils feature back in the two Unity 6 packages, com.toolbox.core and com.toolbox.tools, working as it did, with its known bugs fixed. The Foundation plan (#1) is done.
 
 ## Where it stands
-Round 1 of 4 is merged into master (4a82514) and closed: #17 progress bars (PR #44) and #15 helper libraries (PR #45). The owner's round 1 x64 VM check passed in the editor (EditMode 191/191, PlayMode 32/32); a "Run in player" run failed only the reset-on-Play test, fixed by #47 (pull request #48, merged 7f2647c); the VM re-check then passed: EditMode 191/191, PlayMode in editor 32/32, Run in player 31 passed with the reset test skipped. #30 is closed as not planned.
+Round 1 is merged and closed (#15, #17, #47). Round 2 started 2026-11-27; master is still at 7f2647c. Four round 2 pull requests are open and wait for the owner to review and merge:
+- #49 for #19 Singleton and AppTracker: EditMode 195/196 twice (1 known skip), PlayMode 42/42 twice. Its manual check now carries two example scripts, compiled against the branch.
+- #50 for #16 inspector attributes and editor base helpers: EditMode 217/218 twice, PlayMode 34/34 twice. Six manual Inspector checks.
+- #51 for #13 import events: EditMode 193/194 twice, PlayMode 32/32 twice.
+- #52 for #14 game variable values as text: EditMode 214/215 twice (the builder's run, then mine), PlayMode 32/32 twice. Bad text now throws FormatException instead of quietly becoming 0 or false; the save system (#21) must catch it per variable.
+#18 (searchable popup) is being built on branch AjsAgent/parity-18-searchable-popup.
 
-The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs: the plan page docs/plans/parity-build-plan.html (four rounds, one pull request per issue, owner choices A to G), the issue texts and dependency map docs/plans/parity-issues/ (make_issues.py DEPS), the ledgers docs/qa/, these notes docs/5-today/ and the decisions log docs/6-decisions/Decisions.md. Commit notes there, not on master.
+The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs: the plan page docs/plans/parity-build-plan.html, the issue texts docs/plans/parity-issues/, the ledgers docs/qa/, these notes docs/5-today/ and the decisions log docs/6-decisions/Decisions.md. Commit notes there, not on master.
 
-Working rules learned in this project: keep the main folder on master while builders work (the house-rules edit lock follows the main folder's branch; if it closes, the owner types "Continue from: AjsAgent/foundation-plan"; the resulting change to .claude/house-rules-loop.json on master stays uncommitted). Never commit or merge to master directly; the owner merges pull requests and pulls master. gh is at "C:\Program Files\GitHub CLI\gh.exe". Builders run tests with the unity CLI on their own worktree path, never C:\GitHub\Toolbox (the owner's open editor). Each touched test suite passes twice before a pull request; manual checks go in the pull request with exact steps.
+Working rules learned in this project: keep the main folder on master while builders work. Never commit or merge to master directly; the owner merges pull requests. gh is at "C:\Program Files\GitHub CLI\gh.exe". Builders run tests with the unity CLI on their own worktree path, never C:\GitHub\Toolbox. Each touched test suite passes twice before a pull request. Manual checks that need a script include the complete script, its file path and the exact Console line to expect (owner's request, 2026-11-27). Builder commits end with "Committed by Edens Agent" (the hook refuses Co-Authored-By).
 
 ## The next step
-Round 2 starts in a new chat: 16 issues, two builders at a time, one pull request each. Start with #16 (inspector attributes) and #19 (Singleton), which round 3 depends on; the rest of round 2 is #13, #14, #18, #29, #32, #33, #35, #36, #37, #38, #40, #41, #42 and #46. Close each issue after the owner merges its pull request. At the end of round 2 the owner runs the x64 VM check (steps in section 4 of the plan page).
+Wait for the #18 builder, verify its results, then start the next round 2 issues two at a time: #29, #32, #33, #35, #36, #37, #38, #40, #41, #42 and #46. Close each issue after the owner merges its pull request (#49, #50, #51, #52 first). At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
 
 ## What is unverified
-- The immediate send for a real .cs import in the asset change hub (tested only through the batcher).
+- A real .cs import through the asset change hub: it reloads code and ends a test run (#13, #51).
+- #19: a real application quit and the Application.quitting subscription; play with code reloading off is the owner's manual check.
+- #16: how the drawers and reorderable lists look and behave in a real Inspector (manual checks in #50).
 - #15: the sound helpers PlayOneShot and StopOneShot have no direct test.
-- Whether the x64 and ARM64 SQLite libraries load (#31, round 3); the ARM64 file and its source must be confirmed with the owner before any download.
+- Whether the x64 and ARM64 SQLite libraries load (#31, round 3); confirm the ARM64 file and source with the owner before any download.
 
 ## The issue numbers
-Parity parent #12. Done: #15, #17; #30 not planned. Done: #47. Round 2: #13, #14, #16, #18, #19, #29, #32, #33, #35, #36, #37, #38, #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.
+Parity parent #12. Done: #15, #17, #47; #30 not planned. Round 2 in review: #13 (#51), #14 (#52), #16 (#50), #19 (#49). Round 2 building: #18. Round 2 to do: #29, #32, #33, #35, #36, #37, #38, #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.

@@ -56,3 +56,8 @@
 - Round 1 x64 VM check (owner, 2026-11-27): EditMode in editor 191/191 passed (incl. the dropdown real-window test); PlayMode in editor 32/32; PlayMode "Run in player" 31/32 - ResetOnPlayTests failed because its editor-only setup cannot run in a built player. Created #47 (bug) to make that test editor-only.
 - Fixed #47 (b5403a0): reset-on-Play test limited to the editor with UnityPlatform. Editor PlayMode 32/32 twice; a player run here exited without running tests (cause not found), so the VM re-check covers it. Pull request #48. Rewrote handoff-master.md for round 2 in a new chat (owner's request; this chat is near full).
 - #48 merged (7f2647c); owner's VM re-check: EditMode 191/191, PlayMode in editor 32/32, Run in player 31 passed + reset test skipped ("Only supported on WindowsEditor, OSXEditor, LinuxEditor"). Closed #47. Round 1 fully done; round 2 starts in a new chat.
+
+## 2026-11-27 (round 2)
+- Round 2 started. Pull requests opened and verified from the saved test results: #49 (#19 Singleton), #50 (#16 inspector attributes), #51 (#13 import events), #52 (#14 variable values as text; I ran the second passing EditMode run, 214/215). #18 building.
+- #49: the builder added tests for the prefab, duplicate and quit paths, then moved the test prefab out of a shipped Resources folder.
+- Owner asked for the example script in #49's manual check: added two scripts, compiled against the #19 branch (EditMode 195/196, no compile errors), plus exact Console lines. Rule recorded for all later pull requests.
