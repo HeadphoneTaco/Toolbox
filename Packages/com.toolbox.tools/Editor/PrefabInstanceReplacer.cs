@@ -118,11 +118,13 @@ namespace Toolbox.Tools.Editor
                     continue;
                 }
 
-                Undo.RegisterCreatedObjectUndo(instance, "Instantiated replacement prefab");
+                // Place and size the instance before registering it: Undo stores the object as it is at
+                // registration, and Redo recreates it from that state (CoreUtils used this order too).
                 instance.transform.SetSiblingIndex(siblingIndex + 1);
                 instance.transform.localPosition = go.transform.localPosition;
                 instance.transform.localRotation = go.transform.localRotation;
                 instance.transform.localScale = go.transform.localScale;
+                Undo.RegisterCreatedObjectUndo(instance, "Instantiated replacement prefab");
                 created.Add(instance);
                 replaced.Add(go);
             }

@@ -213,6 +213,46 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void Replace_RedoAfterUndo_KeepsSiblingOrder()
+        {
+            GameObject parent = Make("Parent");
+            GameObject a = Make("A", parent.transform);
+            GameObject b = Make("B", parent.transform);
+            Make("C", parent.transform);
+            SetLocal(a, new Vector3(1, 1, 1), Vector3.zero, Vector3.one);
+
+            PrefabInstanceReplacer.Replace(_prefab, new[] { a, b }, true);
+            Undo.PerformUndo();
+            Undo.PerformRedo();
+
+            Assert.AreEqual(3, parent.transform.childCount);
+            Assert.AreEqual("TmpReplacement", parent.transform.GetChild(0).name);
+            Assert.AreEqual("TmpReplacement", parent.transform.GetChild(1).name);
+            Assert.AreEqual("C", parent.transform.GetChild(2).name);
+            Assert.AreEqual(new Vector3(1, 1, 1), parent.transform.GetChild(0).localPosition);
+        }
+
+        [Test]
+        public void Append_RedoAfterUndo_KeepsEachInstanceJustAfterItsOriginal()
+        {
+            GameObject parent = Make("Parent");
+            GameObject a = Make("A", parent.transform);
+            GameObject b = Make("B", parent.transform);
+            Make("C", parent.transform);
+
+            PrefabInstanceReplacer.Replace(_prefab, new[] { a, b }, false);
+            Undo.PerformUndo();
+            Undo.PerformRedo();
+
+            Assert.AreEqual(5, parent.transform.childCount);
+            Assert.AreEqual("A", parent.transform.GetChild(0).name);
+            Assert.AreEqual("TmpReplacement", parent.transform.GetChild(1).name);
+            Assert.AreEqual("B", parent.transform.GetChild(2).name);
+            Assert.AreEqual("TmpReplacement", parent.transform.GetChild(3).name);
+            Assert.AreEqual("C", parent.transform.GetChild(4).name);
+        }
+
+        [Test]
         public void Replace_WithNoPrefab_ChangesNothing()
         {
             GameObject target = Make("Target");
