@@ -111,3 +111,4 @@
 - Owner on the #58 check (main folder on AjsAgent/parity-36-replace-prefab, "Continue from: master" typed, loop file left uncommitted). Step 1 reworded: C keeps the default rotation and scale.
 - #58 step 3 reworded: first select only A (both menu items greyed), then A, B and the prefab (both clickable).
 - #58 step 3 failed: menu items enabled without a prefab. Unity 6 only calls a validate function whose path has the same shortcut suffix (proved with a probe). Fixed in 1455c37 with a regression test; owner's editor now refuses both items with only A selected. Full test runs started in .claude/worktrees/check-58. #37 and #41 not affected.
+- #58 fix verified: EditMode 373/374 twice, PlayMode 63/63 twice, new menu test passes; added to the PR. check-58 worktree left for the owner to approve removing.
