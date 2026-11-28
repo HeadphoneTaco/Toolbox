@@ -18,7 +18,7 @@ Resumed by the owner after a second pause (2026-11-28).
 - #61 for #40 Asset Resaver: EditMode 369/370 twice, PlayMode 63/63 twice; menu Tools/Toolbox/Resave Assets...; settings on Project Settings > Toolbox. Dropped (owner to note): the Perforce-only steps (switching VCS mode around the run, p4 reconcile); with git it only checks read-only files.
 - #62 for #41 Copy and Paste Lighting Settings: EditMode 363/364 twice, PlayMode 63/63 twice; menus moved from Window/Rendering to Tools/Toolbox; public API with two reflected members (both still exist). Dropped: halo texture and spot cookie (no public API), sun reference (as CoreUtils), baked lighting data reference.
 - #63 for #42 Delete Empty Folders: EditMode 363/364 twice, PlayMode 63/63 twice; menu Tools/Toolbox/Delete Empty Folders; no confirmation and no trash, as in CoreUtils; hidden folders are never deleted.
-No builders are running.
+No builders are running. Cleanup (2026-11-28, owner approved): every builder worktree is removed (only .claude/worktrees/plan-docs remains) and the local builder and merged branches are deleted; open pull request branches, master, foundation-plan and coreutils-walkthrough are kept locally, and nothing on GitHub was touched. Drive C went from 7.6 GB to 72.6 GB free. A future builder gets a fresh worktree; to change an open pull request, check its branch out in a new worktree.
 #46 (string name clashes) needs the owner's choice of option 1, 2 or 3 before building; asked 2026-11-28, suggestion option 1.
 
 The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs. Commit notes there, not on master.
