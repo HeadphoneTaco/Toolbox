@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.1018655">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="370" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.101866" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1424" name="Toolbox.Tools.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a9b688394370c76de/Library/ScriptAssemblies/Toolbox.Tools.Tests.Editor.dll" runstate="Runnable" testcasecount="91" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.073660" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1425" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="91" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.070518" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1426" name="Tools" fullname="Toolbox.Tools" runstate="Runnable" testcasecount="91" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.068898" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1427" name="Tests" fullname="Toolbox.Tools.Tests" runstate="Runnable" testcasecount="91" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.066374" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1428" name="Editor" fullname="Toolbox.Tools.Tests.Editor" runstate="Runnable" testcasecount="91" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.063785" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1377" name="ResaveTests" fullname="Toolbox.Tools.Tests.Editor.ResaveTests" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:30Z" duration="10.056003" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1384" name="CollectAll_IncludesProjectAssetsAndLeavesOutFoldersAndPackages" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.CollectAll_IncludesProjectAssetsAndLeavesOutFoldersAndPackages" methodname="CollectAll_IncludesProjectAssetsAndLeavesOutFoldersAndPackages" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="169668854" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:20Z" duration="0.456226" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1382" name="CollectSelection_AFolderAndAFileInsideIt_ListsTheFileOnce" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.CollectSelection_AFolderAndAFileInsideIt_ListsTheFileOnce" methodname="CollectSelection_AFolderAndAFileInsideIt_ListsTheFileOnce" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="239240262" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:20Z" duration="0.346199" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1383" name="CollectSelection_DropsEmptyPathsAndSkippedExtensions" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.CollectSelection_DropsEmptyPathsAndSkippedExtensions" methodname="CollectSelection_DropsEmptyPathsAndSkippedExtensions" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="152961318" result="Passed" start-time="2026-11-28 17:56:20Z" end-time="2026-11-28 17:56:22Z" duration="1.638575" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1381" name="CollectSelection_ExpandsAFolderToTheAssetsInsideIt" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.CollectSelection_ExpandsAFolderToTheAssetsInsideIt" methodname="CollectSelection_ExpandsAFolderToTheAssetsInsideIt" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1333374872" result="Passed" start-time="2026-11-28 17:56:22Z" end-time="2026-11-28 17:56:23Z" duration="1.284605" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1378" name="IsResavable_OnlyAssetsPathsWithoutSkippedExtensions" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.IsResavable_OnlyAssetsPathsWithoutSkippedExtensions" methodname="IsResavable_OnlyAssetsPathsWithoutSkippedExtensions" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="541660862" result="Passed" start-time="2026-11-28 17:56:23Z" end-time="2026-11-28 17:56:24Z" duration="0.240590" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1379" name="IsResavable_PathThatOnlyStartsWithAssets_IsNotInsideAssets" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.IsResavable_PathThatOnlyStartsWithAssets_IsNotInsideAssets" methodname="IsResavable_PathThatOnlyStartsWithAssets_IsNotInsideAssets" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="2053255115" result="Passed" start-time="2026-11-28 17:56:24Z" end-time="2026-11-28 17:56:24Z" duration="0.242096" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1380" name="IsResavable_UsesTheConfiguredSkippedExtensions" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.IsResavable_UsesTheConfiguredSkippedExtensions" methodname="IsResavable_UsesTheConfiguredSkippedExtensions" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1162988269" result="Passed" start-time="2026-11-28 17:56:24Z" end-time="2026-11-28 17:56:24Z" duration="0.276615" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1390" name="Run_AsksTheFileOpsForEveryPath_AndSkipsWhenRefused" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_AsksTheFileOpsForEveryPath_AndSkipsWhenRefused" methodname="Run_AsksTheFileOpsForEveryPath_AndSkipsWhenRefused" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="2121729010" result="Passed" start-time="2026-11-28 17:56:24Z" end-time="2026-11-28 17:56:25Z" duration="0.650564" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1388" name="Run_CancelFromTheProgressBar_StopsEarlyAndSavesWhatWasDone" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_CancelFromTheProgressBar_StopsEarlyAndSavesWhatWasDone" methodname="Run_CancelFromTheProgressBar_StopsEarlyAndSavesWhatWasDone" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1003151660" result="Passed" start-time="2026-11-28 17:56:25Z" end-time="2026-11-28 17:56:25Z" duration="0.633769" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1387" name="Run_PutsTheOriginalSelectionBack" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_PutsTheOriginalSelectionBack" methodname="Run_PutsTheOriginalSelectionBack" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1841793492" result="Passed" start-time="2026-11-28 17:56:25Z" end-time="2026-11-28 17:56:26Z" duration="0.434407" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1389" name="Run_ReadOnlyFileWithNoVersionControl_IsSkippedAndLeftAlone" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_ReadOnlyFileWithNoVersionControl_IsSkippedAndLeftAlone" methodname="Run_ReadOnlyFileWithNoVersionControl_IsSkippedAndLeftAlone" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="2004899106" result="Passed" start-time="2026-11-28 17:56:26Z" end-time="2026-11-28 17:56:27Z" duration="0.834511" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1391" name="Run_ReportsProgressForEachPath" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_ReportsProgressForEachPath" methodname="Run_ReportsProgressForEachPath" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1700508483" result="Passed" start-time="2026-11-28 17:56:27Z" end-time="2026-11-28 17:56:28Z" duration="1.498045" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1392" name="Run_ScriptableObjectWithoutInspectorOrOnValidate_IsNotShown" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_ScriptableObjectWithoutInspectorOrOnValidate_IsNotShown" methodname="Run_ScriptableObjectWithoutInspectorOrOnValidate_IsNotShown" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1980632878" result="Passed" start-time="2026-11-28 17:56:28Z" end-time="2026-11-28 17:56:29Z" duration="0.423724" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[No script asset for ScriptableObject. Check that the definition is in a file of the same name and that it compiles properly.
+]]></output>
+                </test-case>
+                <test-case id="1386" name="Run_ShowsAssetsThatNeedTheInspectorForAFrame" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_ShowsAssetsThatNeedTheInspectorForAFrame" methodname="Run_ShowsAssetsThatNeedTheInspectorForAFrame" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1207342333" result="Passed" start-time="2026-11-28 17:56:29Z" end-time="2026-11-28 17:56:29Z" duration="0.384830" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1385" name="Run_WritesTheFileAgain" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Run_WritesTheFileAgain" methodname="Run_WritesTheFileAgain" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="1768962179" result="Passed" start-time="2026-11-28 17:56:29Z" end-time="2026-11-28 17:56:29Z" duration="0.419611" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1393" name="Settings_DefaultsMatchTheCoreUtilsFilter" fullname="Toolbox.Tools.Tests.Editor.ResaveTests.Settings_DefaultsMatchTheCoreUtilsFilter" methodname="Settings_DefaultsMatchTheCoreUtilsFilter" classname="Toolbox.Tools.Tests.Editor.ResaveTests" runstate="Runnable" seed="721832156" result="Passed" start-time="2026-11-28 17:56:29Z" end-time="2026-11-28 17:56:30Z" duration="0.227122" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Asset changes: 55 imported, 52 deleted, 0 moved
+
+Imported:
+Assets/ResaveTest67f0f4bd
+Assets/ResaveTest67f0f4bd/Sub
+Assets/ResaveTest67f0f4bd/A.mat
+Assets/ResaveTest04d75d1e
+Assets/ResaveTest04d75d1e/Sub
+Assets/ResaveTest04d75d1e/A.mat
+Assets/ResaveTest10f08c07
+Assets/ResaveTest10f08c07/Sub
+Assets/ResaveTest10f08c07/A.mat
+Assets/ResaveTest10f08c07/T.txt
+Assets/ResaveTest21128e9d
+Assets/ResaveTest21128e9d/Sub
+Assets/ResaveTest21128e9d/A.mat
+Assets/ResaveTest21128e9d/Sub/B.mat
+Assets/ResaveTest21128e9d/Sub/C.txt
+Assets/ResaveTestc68062a2
+Assets/ResaveTestc68062a2/Sub
+Assets/ResaveTestb1fcfb65
+Assets/ResaveTestb1fcfb65/Sub
+Assets/ResaveTest84ea8dc1
+Assets/ResaveTest84ea8dc1/Sub
+Assets/ResaveTest753bf2fa
+Assets/ResaveTest753bf2fa/Sub
+Assets/ResaveTest753bf2fa/A.mat
+Assets/ResaveTest753bf2fa/B.mat
+ProjectSettings/ProjectSettings.asset
+ProjectSettings/EditorBuildSettings.asset
+Assets/Settings/Mobile_RPAsset.asset
+Assets/ResaveTesta9cb09b8
+Assets/ResaveTesta9cb09b8/Sub
+Assets/ResaveTesta9cb09b8/A.mat
+Assets/ResaveTesta9cb09b8/B.mat
+Assets/ResaveTesta9cb09b8/C.mat
+Assets/ResaveTest2e678ad5
+Assets/ResaveTest2e678ad5/Sub
+Assets/ResaveTest2e678ad5/A.mat
+Assets/ResaveTestb60eed1b
+Assets/ResaveTestb60eed1b/Sub
+Assets/ResaveTestb60eed1b/Locked.mat
+Assets/ResaveTestb60eed1b/Open.mat
+Assets/ResaveTestef878ef7
+Assets/ResaveTestef878ef7/Sub
+Assets/ResaveTestef878ef7/A.mat
+Assets/ResaveTestef878ef7/B.txt
+Assets/ResaveTest088931b9
+Assets/ResaveTest088931b9/Sub
+Assets/ResaveTest088931b9/So.asset
+Assets/ResaveTest239d9a27
+Assets/ResaveTest239d9a27/Sub
+Assets/ResaveTest239d9a27/A.mat
+Assets/ResaveTest00dd5384
+Assets/ResaveTest00dd5384/Sub
+Assets/ResaveTest00dd5384/A.mat
+Assets/ResaveTest0ae6dfb7
+Assets/ResaveTest0ae6dfb7/Sub
+
+Deleted:
+Assets/ResaveTest67f0f4bd/A.mat
+Assets/ResaveTest67f0f4bd/Sub
+Assets/ResaveTest67f0f4bd
+Assets/ResaveTest04d75d1e/Sub
+Assets/ResaveTest04d75d1e
+Assets/ResaveTest04d75d1e/A.mat
+Assets/ResaveTest10f08c07/A.mat
+Assets/ResaveTest10f08c07/Sub
+Assets/ResaveTest10f08c07
+Assets/ResaveTest10f08c07/T.txt
+Assets/ResaveTest21128e9d/Sub/B.mat
+Assets/ResaveTest21128e9d/Sub/C.txt
+Assets/ResaveTest21128e9d/A.mat
+Assets/ResaveTest21128e9d/Sub
+Assets/ResaveTest21128e9d
+Assets/ResaveTestc68062a2/Sub
+Assets/ResaveTestc68062a2
+Assets/ResaveTestb1fcfb65
+Assets/ResaveTestb1fcfb65/Sub
+Assets/ResaveTest84ea8dc1/Sub
+Assets/ResaveTest84ea8dc1
+Assets/ResaveTest753bf2fa/Sub
+Assets/ResaveTest753bf2fa/A.mat
+Assets/ResaveTest753bf2fa/B.mat
+Assets/ResaveTest753bf2fa
+Assets/ResaveTesta9cb09b8/C.mat
+Assets/ResaveTesta9cb09b8/B.mat
+Assets/ResaveTesta9cb09b8/Sub
+Assets/ResaveTesta9cb09b8/A.mat
+Assets/ResaveTesta9cb09b8
+Assets/ResaveTest2e678ad5/Sub
+Assets/ResaveTest2e678ad5/A.mat
+Assets/ResaveTest2e678ad5
+Assets/ResaveTestb60eed1b/Locked.mat
+Assets/ResaveTestb60eed1b
+Assets/ResaveTestb60eed1b/Sub
+Assets/ResaveTestb60eed1b/Open.mat
+Assets/ResaveTestef878ef7/B.txt
+Assets/ResaveTestef878ef7
+Assets/ResaveTestef878ef7/A.mat
+Assets/ResaveTestef878ef7/Sub
+Assets/ResaveTest088931b9
+Assets/ResaveTest088931b9/So.asset
+Assets/ResaveTest088931b9/Sub
+Assets/ResaveTest239d9a27/A.mat
+Assets/ResaveTest239d9a27
+Assets/ResaveTest239d9a27/Sub
+Assets/ResaveTest00dd5384/Sub
+Assets/ResaveTest00dd5384
+Assets/ResaveTest00dd5384/A.mat
+Assets/ResaveTest0ae6dfb7
+Assets/ResaveTest0ae6dfb7/Sub
+
+Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
