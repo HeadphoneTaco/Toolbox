@@ -19,8 +19,12 @@ namespace Toolbox.Core
 
         public string Name => _eventName.IsNullOrEmpty() ? name : _eventName;
 
-        /// <summary>Text for the current value; empty for plain events.</summary>
-        public virtual string ValueString => "";
+        /// <summary>Text for the current value; empty for plain events. Plain events cannot be set from text.</summary>
+        public virtual string ValueString
+        {
+            get => "";
+            set => throw new NotSupportedException($"{GetType().Name} does not hold a value, so it cannot be set from text.");
+        }
 
         protected string DataInfo { private get; set; } = "";
 
