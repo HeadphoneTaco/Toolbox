@@ -25,6 +25,7 @@ namespace Toolbox.Tools.Editor
     /// <summary>Renders a camera to a PNG. Plain code, no window, so it can be tested.</summary>
     public static class ScreenshotCapture
     {
+        internal const string TempTextureName = "ToolboxScreenshotTemp";
         private const string TimeFormat = "yyyy-MM-dd_HH-mm-ss";
 
         /// <summary>Returns an error message for options that cannot be rendered, or null when they are fine.</summary>
@@ -67,7 +68,7 @@ namespace Toolbox.Tools.Editor
             CameraClearFlags previousFlags = camera.clearFlags;
             Color previousBackground = camera.backgroundColor;
             RenderTexture? previousActive = RenderTexture.active;
-            RenderTexture rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
+            RenderTexture rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { name = TempTextureName };
             try
             {
                 if (options.Transparent)

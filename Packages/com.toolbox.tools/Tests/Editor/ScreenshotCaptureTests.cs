@@ -63,9 +63,10 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual(1f, _camera.backgroundColor.a);
             foreach (RenderTexture rt in Resources.FindObjectsOfTypeAll<RenderTexture>())
             {
-                Assert.IsFalse(rt.width == 37 && rt.height == 23, "the 37x23 temporary render texture must be destroyed");
+                Assert.AreNotEqual(ScreenshotCapture.TempTextureName, rt.name, "the temporary render texture must be destroyed");
             }
 
+            _camera.targetTexture = null;
             own.Release();
             UnityEngine.Object.DestroyImmediate(own);
         }
