@@ -90,3 +90,4 @@
 - Owner's #54 check passed; #54 merged (77c1dc4); closed #29. Main folder back on master at 77c1dc4 (0 compile errors); #54 script moved to _to_delete/ManualChecks-pr54. #55 to #57 merge cleanly.
 - #56 merged (b8888e5) after the owner's check; closed #33. The #56 step 4 undo confusion came from Hierarchy selections being undo steps; rule added for later checks.
 - Owner resumed building: resumed the #36 and #37 builders (merge master b8888e5 first, Tools/Toolbox menus). Owner is on AjsAgent/parity-35-bookmarks for the #57 check.
+- #58 (#36 Replace Prefab) verified from its saved results: EditMode 371/372 twice (after one failing run of its own rotation test), PlayMode 63/63 twice; mergeable. Builder started on #38 (Instant Screenshot) from b8888e5.

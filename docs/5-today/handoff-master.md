@@ -10,14 +10,16 @@ Open and merging cleanly, waiting for the owner's manual check and merge:
 - #55 for #32 Asset Dragnet: EditMode 269/270 twice, PlayMode 44/44 twice; 13 manual window checks (menu Tools/Toolbox/Asset Dragnet).
 - #57 for #35 Object Bookmarks: EditMode 250/251 twice, PlayMode 44/44 twice; menu Tools/Toolbox/Object Bookmarks; bookmarks stay in EditorPrefs under the CoreUtils keys. AssetChangeHubTests.Create_SendsOneNoticeWithTheFile failed once there on an unrelated Assistant-package log line (possibly flaky).
 Owner decided (2026-11-28): every rebuilt tool's menu goes under Tools/Toolbox (Decisions.md). #56 was moved from Tools/CoreUtils (4436f9d); the #36 and #37 builders were told.
-Building resumed by the owner (2026-11-28): the #36 (Replace Prefab) and #37 (scene editing commands) builders were resumed in their worktrees, told to merge master b8888e5 before the final runs and to use Tools/Toolbox menus.
+Building resumed by the owner (2026-11-28).
+- #58 for #36 Replace and Append Prefab Instance: merged master b8888e5 cleanly; EditMode 371/372 twice, PlayMode 63/63 twice; menus moved to Tools/Toolbox (shortcuts kept); no script needed for the check.
+Building: #37 scene editing commands on AjsAgent/parity-37-scene-commands, #38 Instant Screenshot on AjsAgent/parity-38-screenshot (from b8888e5).
 
 The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs. Commit notes there, not on master.
 
 Working rules learned in this project: keep the main folder on master while builders work; for a manual check, switch it to the pull request's branch (release the branch from its builder worktree first with git switch --detach there) and move other checks' scripts out of Assets. Never commit or merge to master directly; the owner merges pull requests. gh is at "C:\Program Files\GitHub CLI\gh.exe". Builders run tests with the unity CLI on their own worktree path, never C:\GitHub\Toolbox. Each touched test suite passes twice before a pull request. Every rebuilt tool's menu goes under Tools/Toolbox. A Ctrl+Z step says how many presses (Hierarchy selection changes are undo steps too). Manual checks include the branch to switch to, the complete script, its file path and the exact Console line to expect (owner's request, 2026-11-27). Builder commits end with "Committed by Edens Agent". `unity recompile C:\GitHub\Toolbox --json` checks the open editor's compile state.
 
 ## The next step
-Verify the #36 and #37 builders' results when they report. Help the owner finish #55 and #57 (set up each manual check, close each issue after its merge). Then the rest of round 2 two at a time: #38, #40, #41, #42 and #46, all with Tools/Toolbox menus. At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
+Verify the #37 and #38 builders' results when they report. Help the owner finish #55, #57 and #58 (set up each manual check, close each issue after its merge). Then the rest of round 2 two at a time: #38, #40, #41, #42 and #46, all with Tools/Toolbox menus. At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
 
 ## What is unverified
 - A real .cs import through the asset change hub: it reloads code and ends a test run (#13).
@@ -26,4 +28,4 @@ Verify the #36 and #37 builders' results when they report. Help the owner finish
 - Whether the x64 and ARM64 SQLite libraries load (#31, round 3); confirm the ARM64 file and source with the owner before any download.
 
 ## The issue numbers
-Parity parent #12. Done: #13, #14, #15, #16, #17, #18, #19, #29, #33, #47; #30 not planned. Note for #21: bad saved text now throws FormatException; catch it per variable. Round 2 in review: #32 (#55), #35 (#57). Round 2 building: #36, #37. Round 2 to do: #38, #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.
+Parity parent #12. Done: #13, #14, #15, #16, #17, #18, #19, #29, #33, #47; #30 not planned. Note for #21: bad saved text now throws FormatException; catch it per variable. Round 2 in review: #32 (#55), #35 (#57), #36 (#58). Round 2 building: #37, #38. Round 2 to do: #40, #41, #42, #46. Round 3: #20, #23, #24, #25, #26, #27, #28, #31, #34, #39, #43. Round 4: #21, #22. Foundation #1 to #6, all closed.
