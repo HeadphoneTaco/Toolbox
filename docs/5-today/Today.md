@@ -103,3 +103,4 @@
 - #60 (#37 scene editing commands) opened by the builder after my commits; mergeable, no local paths. Builder started on #41 (Copy and Paste Lighting Settings) from b8888e5.
 - #57: reopening Bookmarks logged DPI warnings from the tooltip fix; fixed (ea7d7a6, set on AttachToPanelEvent), pulled into the main folder (0 errors); EditMode reruns started.
 - #57 DPI warning fix verified: EditMode 250/251 twice, no compile errors. Waiting for the owner to reopen the window.
+- #61 (#40 Asset Resaver) verified from its saved results: EditMode 369/370 twice, PlayMode 63/63 twice; mergeable, no local paths. Builder started on #42 (Delete Empty Folders) from b8888e5.
