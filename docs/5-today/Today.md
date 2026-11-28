@@ -83,3 +83,4 @@
 - Owner paused building to finish the open pull requests. Stopped the #36 and #37 builders (unfinished, uncommitted, in their worktrees). The #56 menu fix continues.
 - #52 merged (a922761) by the owner; closed #14. Moved the #52 script to _to_delete/ManualChecks-pr52, switched the main folder to master and pulled (a922761).
 - Set up the #53 check at the owner's request: switched the main folder to AjsAgent/parity-18-searchable-popup, placed the two check scripts (identical to the PR text); open editor recompile: 0 errors. #53 still merges cleanly.
+- #56 menu moved to Tools/Toolbox/Transcribe Components (4436f9d); verified the new runs: EditMode 249/250 twice, PlayMode 44/44 twice. #56 ready for the owner.
