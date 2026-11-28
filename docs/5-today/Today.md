@@ -85,3 +85,4 @@
 - Set up the #53 check at the owner's request: switched the main folder to AjsAgent/parity-18-searchable-popup, placed the two check scripts (identical to the PR text); open editor recompile: 0 errors. #53 still merges cleanly.
 - #56 menu moved to Tools/Toolbox/Transcribe Components (4436f9d); verified the new runs: EditMode 249/250 twice, PlayMode 44/44 twice. #56 ready for the owner.
 - #53 check failed at step 5: "bow" was accepted next to Weapons/Bow. Same as CoreUtils (whole-name match only); owner chose to keep it. Rewrote step 5 to use "potion"; logged in Decisions.md.
+- Owner's #53 check passed; #53 merged (18d4602); closed #18 (drops accepted by merging; no follow-up issue). Main folder back on master at 18d4602 (0 compile errors); #53 scripts moved to _to_delete/ManualChecks-pr53. #54 to #57 merge cleanly.
