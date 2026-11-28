@@ -107,3 +107,4 @@
 - #62 (#41 lighting copy) verified: EditMode 363/364 twice, PlayMode 63/63 twice; mergeable, no local paths. #46 needs the owner's option choice; asked.
 - #63 (#42 Delete Empty Folders) verified: EditMode 363/364 twice, PlayMode 63/63 twice; mergeable, no local paths. No builders running; #46 waits on the owner.
 - Cleanup at the owner's request: removed 23 builder worktrees (long-path delete for the Unity Library folders) and 30 local branches already in master or on GitHub; kept plan-docs, open PR branches, master, foundation-plan, coreutils-walkthrough. Free space 7.6 GB -> 72.6 GB.
+- #57 merged (3209ad3) after the owner's check passed; closed #35. #55 was merged too; closed #32. Moved a stale .git/index.lock aside, switched the main folder to master and pulled (3209ad3, editor 0 errors). #58 to #63 merge cleanly.
