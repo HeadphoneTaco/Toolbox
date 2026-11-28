@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="108" result="Failed(Child)" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.2823846">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="387" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.282385" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1442" name="Toolbox.Tools.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/parity-37/Library/ScriptAssemblies/Toolbox.Tools.Tests.Editor.dll" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.254745" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24044" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1443" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.251447" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1444" name="Tools" fullname="Toolbox.Tools" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.250562" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1445" name="Tests" fullname="Toolbox.Tools.Tests" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.249916" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestSuite" id="1446" name="Editor" fullname="Toolbox.Tools.Tests.Editor" runstate="Runnable" testcasecount="108" result="Failed" site="Child" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:03Z" duration="11.249389" total="108" passed="106" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="TestFixture" id="1327" name="DragnetEngineTests" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.153105" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1350" name="ChangesComeInSourceOrder" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.ChangesComeInSourceOrder" methodname="ChangesComeInSourceOrder" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2077415215" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.040220" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1349" name="ChangingThePatternRecompiles" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.ChangingThePatternRecompiles" methodname="ChangingThePatternRecompiles" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2010911652" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.006191" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1336" name="EmptyResultKeepsThePath" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.EmptyResultKeepsThePath" methodname="EmptyResultKeepsThePath" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="922030630" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.002241" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1348" name="EmptySearchPatternIsAnError" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.EmptySearchPatternIsAnError" methodname="EmptySearchPatternIsAnError" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="268338068" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000367" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1351" name="FilterAppliesIncludeThenExcludeAndSorts" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.FilterAppliesIncludeThenExcludeAndSorts" methodname="FilterAppliesIncludeThenExcludeAndSorts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1756305052" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.003309" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1353" name="FilterWithInvalidExcludeReportsAnError" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.FilterWithInvalidExcludeReportsAnError" methodname="FilterWithInvalidExcludeReportsAnError" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1475983735" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001171" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1352" name="FilterWithInvalidIncludeReportsAnErrorAndReturnsNothing" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.FilterWithInvalidIncludeReportsAnErrorAndReturnsNothing" methodname="FilterWithInvalidIncludeReportsAnErrorAndReturnsNothing" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="717213098" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1347" name="InvalidRegexAloneProducesNoChanges" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.InvalidRegexAloneProducesNoChanges" methodname="InvalidRegexAloneProducesNoChanges" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1849452883" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000719" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1346" name="InvalidRegexIsReportedAndIgnored" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.InvalidRegexIsReportedAndIgnored" methodname="InvalidRegexIsReportedAndIgnored" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1373255368" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001749" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1329" name="MatchingIgnoresCase" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.MatchingIgnoresCase" methodname="MatchingIgnoresCase" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="253084515" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000539" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1355" name="NormalizeRootKeepsALeadingSlash" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.NormalizeRootKeepsALeadingSlash" methodname="NormalizeRootKeepsALeadingSlash" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2096790066" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000503" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1333" name="OnlySearchChangesRuleSkipsPathsNothingElseChanged" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.OnlySearchChangesRuleSkipsPathsNothingElseChanged" methodname="OnlySearchChangesRuleSkipsPathsNothingElseChanged" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="46233160" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000588" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1356" name="PagingCountsPagesCorrectly" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PagingCountsPagesCorrectly" methodname="PagingCountsPagesCorrectly" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="245911984" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000533" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1357" name="PagingSlicesWithoutOverlap" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PagingSlicesWithoutOverlap" methodname="PagingSlicesWithoutOverlap" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="589015824" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1334" name="PathMatchedOnlyByAnOnlySearchChangesRuleIsNotPickedUp" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PathMatchedOnlyByAnOnlySearchChangesRuleIsNotPickedUp" methodname="PathMatchedOnlyByAnOnlySearchChangesRuleIsNotPickedUp" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2109584501" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000427" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1359" name="PreviewTreeGroupsByFolderFoldersFirst" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PreviewTreeGroupsByFolderFoldersFirst" methodname="PreviewTreeGroupsByFolderFoldersFirst" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="811365815" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.006639" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1360" name="PreviewTreeKeepsAFolderAndAFileWithTheSameName" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PreviewTreeKeepsAFolderAndAFileWithTheSameName" methodname="PreviewTreeKeepsAFolderAndAFileWithTheSameName" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="661310951" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001248" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1361" name="PreviewTreeShowsBothFilesOfAConflictAndFlagsIt" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.PreviewTreeShowsBothFilesOfAConflictAndFlagsIt" methodname="PreviewTreeShowsBothFilesOfAConflictAndFlagsIt" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1942199865" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001175" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1332" name="RecordsWhichRulesChangedThePath" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.RecordsWhichRulesChangedThePath" methodname="RecordsWhichRulesChangedThePath" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2085858108" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.002617" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1358" name="ReorderClampsAtTheEnds" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.ReorderClampsAtTheEnds" methodname="ReorderClampsAtTheEnds" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1646773808" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1331" name="ReorderingTheRuleListChangesTheResult" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.ReorderingTheRuleListChangesTheResult" methodname="ReorderingTheRuleListChangesTheResult" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="580245956" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000830" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1337" name="ReplacementCanUseCaptureGroups" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.ReplacementCanUseCaptureGroups" methodname="ReplacementCanUseCaptureGroups" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1487207642" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001766" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1330" name="RulesRunInOrder" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.RulesRunInOrder" methodname="RulesRunInOrder" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="566023517" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1328" name="SingleRuleRenamesAndMoves" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.SingleRuleRenamesAndMoves" methodname="SingleRuleRenamesAndMoves" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1919165043" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001619" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1339" name="TargetsDifferingOnlyInCaseConflict" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsDifferingOnlyInCaseConflict" methodname="TargetsDifferingOnlyInCaseConflict" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="2033624164" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000633" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-suite type="ParameterizedMethod" id="1345" name="TargetsOutsideTheRootAreConflicts" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.026669" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1340" name="TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;../&quot;)" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;../&quot;)" methodname="TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1209704866" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001443" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1341" name="TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;/&quot;)" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;/&quot;)" methodname="TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1458786874" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000811" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1342" name="TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;x//&quot;)" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;x//&quot;)" methodname="TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="152093592" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000573" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1343" name="TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;C:/&quot;)" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts(&quot;^a/&quot;,&quot;C:/&quot;)" methodname="TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="761414624" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000332" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1344" name="TargetsOutsideTheRootAreConflicts(&quot;^a/x&quot;,&quot;?&quot;)" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TargetsOutsideTheRootAreConflicts(&quot;^a/x&quot;,&quot;?&quot;)" methodname="TargetsOutsideTheRootAreConflicts" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="775156395" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.000273" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1354" name="TrimRootKeepsWholeFolderNamesOnly" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TrimRootKeepsWholeFolderNamesOnly" methodname="TrimRootKeepsWholeFolderNamesOnly" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="1221265113" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001016" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1338" name="TwoFilesWithTheSameTargetConflict" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.TwoFilesWithTheSameTargetConflict" methodname="TwoFilesWithTheSameTargetConflict" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="624855791" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001230" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1335" name="UnchangedMatchesAreNotChanges" fullname="Toolbox.Tools.Tests.Editor.DragnetEngineTests.UnchangedMatchesAreNotChanges" methodname="UnchangedMatchesAreNotChanges" classname="Toolbox.Tools.Tests.Editor.DragnetEngineTests" runstate="Runnable" seed="4093279" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.001219" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1362" name="DragnetMoveTests" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:52:01Z" duration="9.210483" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1367" name="CancelStopsTheMoveAndSaysSo" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.CancelStopsTheMoveAndSaysSo" methodname="CancelStopsTheMoveAndSaysSo" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="1393122790" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:52Z" duration="0.192437" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1373" name="ChangingTheExtensionOfAnAssetKeepsItsGuid" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ChangingTheExtensionOfAnAssetKeepsItsGuid" methodname="ChangingTheExtensionOfAnAssetKeepsItsGuid" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="931516410" result="Passed" start-time="2026-11-28 15:51:52Z" end-time="2026-11-28 15:51:53Z" duration="1.015305" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1375" name="ConflictingAssetTargetsLeaveTheSecondAssetAlone" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ConflictingAssetTargetsLeaveTheSecondAssetAlone" methodname="ConflictingAssetTargetsLeaveTheSecondAssetAlone" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="801942892" result="Passed" start-time="2026-11-28 15:51:53Z" end-time="2026-11-28 15:51:55Z" duration="1.711646" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1365" name="ConflictingTargetsMoveOnlyTheFirstFile" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ConflictingTargetsMoveOnlyTheFirstFile" methodname="ConflictingTargetsMoveOnlyTheFirstFile" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="42123305" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:55Z" duration="0.120738" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1366" name="ExistingTargetFileIsNeverOverwritten" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ExistingTargetFileIsNeverOverwritten" methodname="ExistingTargetFileIsNeverOverwritten" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="880060730" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:55Z" duration="0.117681" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1368" name="ExternalConfigListsFilesAndMovesThem" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ExternalConfigListsFilesAndMovesThem" methodname="ExternalConfigListsFilesAndMovesThem" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="723530292" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:55Z" duration="0.128858" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1369" name="ExternalConfigWithMissingRootReportsAnError" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.ExternalConfigWithMissingRootReportsAnError" methodname="ExternalConfigWithMissingRootReportsAnError" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="314553497" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:55Z" duration="0.124797" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1364" name="FoldersThatStillHoldFilesAreKept" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.FoldersThatStillHoldFilesAreKept" methodname="FoldersThatStillHoldFilesAreKept" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="896667984" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:55Z" duration="0.117841" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1370" name="InvalidIncludePatternOnAConfigIsAnErrorNotACrash" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.InvalidIncludePatternOnAConfigIsAnErrorNotACrash" methodname="InvalidIncludePatternOnAConfigIsAnErrorNotACrash" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="279371081" result="Passed" start-time="2026-11-28 15:51:55Z" end-time="2026-11-28 15:51:56Z" duration="0.144506" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1371" name="MovingAssetsKeepsTheirGuids" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.MovingAssetsKeepsTheirGuids" methodname="MovingAssetsKeepsTheirGuids" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="2021026620" result="Passed" start-time="2026-11-28 15:51:56Z" end-time="2026-11-28 15:51:58Z" duration="2.150237" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1363" name="PlainFilesMoveAndEmptyFoldersAreRemoved" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.PlainFilesMoveAndEmptyFoldersAreRemoved" methodname="PlainFilesMoveAndEmptyFoldersAreRemoved" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="1427669504" result="Passed" start-time="2026-11-28 15:51:58Z" end-time="2026-11-28 15:51:58Z" duration="0.120500" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1372" name="RenamingAnAssetInPlaceKeepsItsGuid" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.RenamingAnAssetInPlaceKeepsItsGuid" methodname="RenamingAnAssetInPlaceKeepsItsGuid" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="893890778" result="Passed" start-time="2026-11-28 15:51:58Z" end-time="2026-11-28 15:51:59Z" duration="1.203181" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1374" name="UnityConfigMovesAssetsAndKeepsGuids" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.UnityConfigMovesAssetsAndKeepsGuids" methodname="UnityConfigMovesAssetsAndKeepsGuids" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="968192250" result="Passed" start-time="2026-11-28 15:51:59Z" end-time="2026-11-28 15:52:01Z" duration="1.489777" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1376" name="WindowBuildsItsViewForATemporaryConfig" fullname="Toolbox.Tools.Tests.Editor.DragnetMoveTests.WindowBuildsItsViewForATemporaryConfig" methodname="WindowBuildsItsViewForATemporaryConfig" classname="Toolbox.Tools.Tests.Editor.DragnetMoveTests" runstate="Runnable" seed="506040320" result="Passed" start-time="2026-11-28 15:52:01Z" end-time="2026-11-28 15:52:01Z" duration="0.554760" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1377" name="PrefabCommandsTests" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-11-28 15:52:01Z" end-time="2026-11-28 15:52:03Z" duration="1.431287" total="13" passed="11" failed="2" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <output><![CDATA[Asset changes: 31 imported, 29 deleted, 6 moved
+
+Imported:
+Assets/DragnetTestb47609bb
+Assets/DragnetTest821abe50
+Assets/DragnetTest821abe50/one.txt
+Assets/DragnetTest821abe50/one.bytes
+Assets/DragnetTest0f21178f
+Assets/DragnetTest0f21178f/a/same.txt
+Assets/DragnetTest0f21178f/a
+Assets/DragnetTest0f21178f/b
+Assets/DragnetTest0f21178f/b/same.txt
+Assets/DragnetTest0f21178f/c
+Assets/DragnetTest44d3c58a
+Assets/DragnetTest76edb303
+Assets/DragnetTest414cea6c
+Assets/DragnetTest699bc140
+Assets/DragnetTest5a210d68
+Assets/DragnetTestc26496bf
+Assets/DragnetTest98f68403
+Assets/DragnetTest98f68403/src
+Assets/DragnetTest98f68403/src/one.txt
+Assets/DragnetTest98f68403/src/two.txt
+Assets/DragnetTest98f68403/dst
+Assets/DragnetTest98f68403/dst/nested
+Assets/DragnetTest9d26019a
+Assets/DragnetTest97d9d9aa
+Assets/DragnetTest97d9d9aa/one.txt
+Assets/DragnetTest97d9d9aa/renamed.txt
+Assets/DragnetTestff4516e3
+Assets/DragnetTestff4516e3/a/dragnetprobe.txt
+Assets/DragnetTestff4516e3/a
+Assets/DragnetTestff4516e3/b
+Assets/DragnetTeste42bb9b8
+
+Deleted:
+Assets/DragnetTestb47609bb
+Assets/DragnetTest821abe50
+Assets/DragnetTest821abe50/one.bytes
+Assets/DragnetTest0f21178f/a
+Assets/DragnetTest0f21178f
+Assets/DragnetTest0f21178f/b
+Assets/DragnetTest0f21178f/c/same.txt
+Assets/DragnetTest0f21178f/c
+Assets/DragnetTest0f21178f/b/same.txt
+Assets/DragnetTest44d3c58a
+Assets/DragnetTest76edb303
+Assets/DragnetTest414cea6c
+Assets/DragnetTest699bc140
+Assets/DragnetTest5a210d68
+Assets/DragnetTestc26496bf
+Assets/DragnetTest98f68403/src
+Assets/DragnetTest98f68403
+Assets/DragnetTest98f68403/dst/nested/one.txt
+Assets/DragnetTest98f68403/dst/nested
+Assets/DragnetTest98f68403/dst
+Assets/DragnetTest98f68403/dst/nested/two.txt
+Assets/DragnetTest9d26019a
+Assets/DragnetTest97d9d9aa
+Assets/DragnetTest97d9d9aa/renamed.txt
+Assets/DragnetTestff4516e3/a
+Assets/DragnetTestff4516e3/b/dragnetprobe.txt
+Assets/DragnetTestff4516e3
+Assets/DragnetTestff4516e3/b
+Assets/DragnetTeste42bb9b8
+
+Moved:
+Assets/DragnetTest821abe50/one.bytes
+Assets/DragnetTest0f21178f/c/same.txt
+Assets/DragnetTest98f68403/dst/nested/one.txt
+Assets/DragnetTest98f68403/dst/nested/two.txt
+Assets/DragnetTest97d9d9aa/renamed.txt
+Assets/DragnetTestff4516e3/b/dragnetprobe.txt
+
+]]></output>
+                <test-case id="1380" name="Apply_SkipsObjectsThatAreNotInstances" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.Apply_SkipsObjectsThatAreNotInstances" methodname="Apply_SkipsObjectsThatAreNotInstances" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="990010557" result="Passed" start-time="2026-11-28 15:52:01Z" end-time="2026-11-28 15:52:01Z" duration="0.071701" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1379" name="Apply_WritesTheInstanceOverridesIntoThePrefabAsset" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.Apply_WritesTheInstanceOverridesIntoThePrefabAsset" methodname="Apply_WritesTheInstanceOverridesIntoThePrefabAsset" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="217606913" result="Passed" start-time="2026-11-28 15:52:01Z" end-time="2026-11-28 15:52:02Z" duration="0.253528" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1385" name="BreakInstances_IsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.BreakInstances_IsOneUndoStep" methodname="BreakInstances_IsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="1622546942" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.149511" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1384" name="BreakInstances_MakesPlainObjectsInPlaceAndKeepsThem" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.BreakInstances_MakesPlainObjectsInPlaceAndKeepsThem" methodname="BreakInstances_MakesPlainObjectsInPlaceAndKeepsThem" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="286060437" result="Failed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.138157" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected string length 6 but was 30. Strings differ at index 0.
+  Expected: "Prefab"
+  But was:  "ToolboxSceneCommandsTestPrefab"
+  -----------^
+]]></message>
+                    <stack-trace><![CDATA[at Toolbox.Tools.Tests.Editor.PrefabCommandsTests.BreakInstances_MakesPlainObjectsInPlaceAndKeepsThem () [0x000fa] in .\Packages\com.toolbox.tools\Tests\Editor\PrefabCommandsTests.cs:108
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1386" name="FindSourcePrefab_ReturnsTheAssetForAnInstanceAndNullOtherwise" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.FindSourcePrefab_ReturnsTheAssetForAnInstanceAndNullOtherwise" methodname="FindSourcePrefab_ReturnsTheAssetForAnInstanceAndNullOtherwise" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="625373012" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.122190" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1378" name="IsInstance_TrueForInstanceAndItsChildren_FalseForPlainAndAsset" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.IsInstance_TrueForInstanceAndItsChildren_FalseForPlainAndAsset" methodname="IsInstance_TrueForInstanceAndItsChildren_FalseForPlainAndAsset" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="2402996" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.121060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1390" name="MenuItems_AllUseTheConstantsUnderTheRoot" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.MenuItems_AllUseTheConstantsUnderTheRoot" methodname="MenuItems_AllUseTheConstantsUnderTheRoot" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="529193991" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.012494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1387" name="ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly" methodname="ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="686403087" result="Failed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.124468" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  non-transform overrides stay
+  Expected: (3.00, 3.00, 3.00)
+  But was:  (1.00, 1.00, 1.00)
+]]></message>
+                    <stack-trace><![CDATA[at Toolbox.Tools.Tests.Editor.PrefabCommandsTests.ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly () [0x000fd] in .\Packages\com.toolbox.tools\Tests\Editor\PrefabCommandsTests.cs:148
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1388" name="ResetTransformOverrides_SkipsPlainObjects" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.ResetTransformOverrides_SkipsPlainObjects" methodname="ResetTransformOverrides_SkipsPlainObjects" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="262357128" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.006555" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1383" name="Revert_IsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.Revert_IsOneUndoStep" methodname="Revert_IsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="775246357" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.117224" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1382" name="Revert_OfAChildRevertsTheWholeInstance" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.Revert_OfAChildRevertsTheWholeInstance" methodname="Revert_OfAChildRevertsTheWholeInstance" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="473825209" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:02Z" duration="0.125127" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1381" name="Revert_RestoresOverridesButKeepsTheRootTransform" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.Revert_RestoresOverridesButKeepsTheRootTransform" methodname="Revert_RestoresOverridesButKeepsTheRootTransform" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="1086366698" result="Passed" start-time="2026-11-28 15:52:02Z" end-time="2026-11-28 15:52:03Z" duration="0.124655" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1389" name="SaveProject_ReturnsTheFolderAboveAssets" fullname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests.SaveProject_ReturnsTheFolderAboveAssets" methodname="SaveProject_ReturnsTheFolderAboveAssets" classname="Toolbox.Tools.Tests.Editor.PrefabCommandsTests" runstate="Runnable" seed="369552728" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.008237" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[C:\GitHub\Toolbox\.claude\worktrees\parity-37: Project saved.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1391" name="SceneCommandsTests" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.278004" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <output><![CDATA[Asset changes: 2 imported, 1 deleted, 0 moved
+
+Imported:
+Assets/Settings/Mobile_RPAsset.asset
+Assets/ToolboxSceneCommandsTestPrefab.prefab
+
+Deleted:
+Assets/ToolboxSceneCommandsTestPrefab.prefab
+
+]]></output>
+                <test-case id="1398" name="Group_IsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_IsOneUndoStep" methodname="Group_IsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1945662951" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.015712" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1392" name="Group_KeepsWorldPositionsAndSiblingOrderAndNamesGroupAfterActive" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_KeepsWorldPositionsAndSiblingOrderAndNamesGroupAfterActive" methodname="Group_KeepsWorldPositionsAndSiblingOrderAndNamesGroupAfterActive" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1074779834" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.007323" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1394" name="Group_MembersWithoutRenderersUseMeanPositionNotOrigin" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_MembersWithoutRenderersUseMeanPositionNotOrigin" methodname="Group_MembersWithoutRenderersUseMeanPositionNotOrigin" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1230361151" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005121" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1395" name="Group_MembersWithRenderersUseTheRendererCenter" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_MembersWithRenderersUseTheRendererCenter" methodname="Group_MembersWithRenderersUseTheRendererCenter" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="786255585" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.009042" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1393" name="Group_SingleTargetPutsGroupAtItsPivot" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_SingleTargetPutsGroupAtItsPivot" methodname="Group_SingleTargetPutsGroupAtItsPivot" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1247984317" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005100" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1396" name="Group_TargetBelowAnotherTargetStaysWithItsAncestor" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_TargetBelowAnotherTargetStaysWithItsAncestor" methodname="Group_TargetBelowAnotherTargetStaysWithItsAncestor" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="251910198" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1397" name="Group_WithNothingReturnsNull" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Group_WithNothingReturnsNull" methodname="Group_WithNothingReturnsNull" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1077788423" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.003094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1401" name="GroupThenUngroup_RestoresOrderAndIsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.GroupThenUngroup_RestoresOrderAndIsOneUndoStep" methodname="GroupThenUngroup_RestoresOrderAndIsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="389483424" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.009589" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1410" name="SortSiblings_BelowAParentCanBeUndone" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.SortSiblings_BelowAParentCanBeUndone" methodname="SortSiblings_BelowAParentCanBeUndone" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1200729361" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.008701" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1408" name="SortSiblings_SortsByNameAndKeepsEqualNamesInOrder" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.SortSiblings_SortsByNameAndKeepsEqualNamesInOrder" methodname="SortSiblings_SortsByNameAndKeepsEqualNamesInOrder" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1508247439" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1409" name="SortSiblings_SortsEachParentOnItsOwn" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.SortSiblings_SortsEachParentOnItsOwn" methodname="SortSiblings_SortsEachParentOnItsOwn" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1716512115" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.006489" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1411" name="SortSiblings_SortsSceneRootsOfTheTargetsScene" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.SortSiblings_SortsSceneRootsOfTheTargetsScene" methodname="SortSiblings_SortsSceneRootsOfTheTargetsScene" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1940000496" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.008189" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1400" name="Ungroup_LeavesAChildlessTargetAlone" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Ungroup_LeavesAChildlessTargetAlone" methodname="Ungroup_LeavesAChildlessTargetAlone" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1247493247" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.004873" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1399" name="Ungroup_MovesChildrenToTheGroupsPlaceKeepingWorldPoseAndOrder" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Ungroup_MovesChildrenToTheGroupsPlaceKeepingWorldPoseAndOrder" methodname="Ungroup_MovesChildrenToTheGroupsPlaceKeepingWorldPoseAndOrder" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="952930508" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.006338" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1405" name="Zero_IsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Zero_IsOneUndoStep" methodname="Zero_IsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="2014001038" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.008053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1403" name="Zero_KeepsChildOrder" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Zero_KeepsChildOrder" methodname="Zero_KeepsChildOrder" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="71907163" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005245" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1404" name="Zero_OnAPrefabInstanceRootKeepsItsChildrenWorldPositions" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Zero_OnAPrefabInstanceRootKeepsItsChildrenWorldPositions" methodname="Zero_OnAPrefabInstanceRootKeepsItsChildrenWorldPositions" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="911531171" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.111892" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1402" name="Zero_ResetsPositionRotationAndScaleAndChildrenKeepWorldPosition" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.Zero_ResetsPositionRotationAndScaleAndChildrenKeepWorldPosition" methodname="Zero_ResetsPositionRotationAndScaleAndChildrenKeepWorldPosition" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="1163212913" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.008334" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1406" name="ZeroToChildrenCenter_MovesPivotToRendererCenterKeepingChildren" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.ZeroToChildrenCenter_MovesPivotToRendererCenterKeepingChildren" methodname="ZeroToChildrenCenter_MovesPivotToRendererCenterKeepingChildren" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="150863066" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.007839" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1407" name="ZeroToChildrenCenter_WithoutRenderersKeepsPositionInsteadOfGoingToOrigin" fullname="Toolbox.Tools.Tests.Editor.SceneCommandsTests.ZeroToChildrenCenter_WithoutRenderersKeepsPositionInsteadOfGoingToOrigin" methodname="ZeroToChildrenCenter_WithoutRenderersKeepsPositionInsteadOfGoingToOrigin" classname="Toolbox.Tools.Tests.Editor.SceneCommandsTests" runstate="Runnable" seed="2002079491" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005900" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1412" name="SmokeTests" fullname="Toolbox.Tools.Tests.Editor.SmokeTests" classname="Toolbox.Tools.Tests.Editor.SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.039629" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <output><![CDATA[Asset changes: 1 imported, 1 deleted, 0 moved
+
+Imported:
+Assets/ToolboxSceneCommandsTestPrefab.prefab
+
+Deleted:
+Assets/ToolboxSceneCommandsTestPrefab.prefab
+
+]]></output>
+                <test-case id="1413" name="AssembliesUnderTestLoad" fullname="Toolbox.Tools.Tests.Editor.SmokeTests.AssembliesUnderTestLoad" methodname="AssembliesUnderTestLoad" classname="Toolbox.Tools.Tests.Editor.SmokeTests" runstate="Runnable" seed="946269954" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.003524" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1414" name="TranscribePlanTests" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.132107" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1421" name="Build_LeavesOutTransformAndRendererComponents" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.Build_LeavesOutTransformAndRendererComponents" methodname="Build_LeavesOutTransformAndRendererComponents" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="323600115" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005724" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1420" name="Build_MatchesExistingComponentOfTheSameTypeOnce" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.Build_MatchesExistingComponentOfTheSameTypeOnce" methodname="Build_MatchesExistingComponentOfTheSameTypeOnce" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="998351288" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.002973" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1423" name="Build_ThrowsForInvalidPair" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.Build_ThrowsForInvalidPair" methodname="Build_ThrowsForInvalidPair" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1333934910" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001855" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1418" name="MatchChildren_DuplicateNamesPairInOrder" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.MatchChildren_DuplicateNamesPairInOrder" methodname="MatchChildren_DuplicateNamesPairInOrder" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1979659818" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001422" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1416" name="MatchChildren_FallsBackToSiblingPosition" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.MatchChildren_FallsBackToSiblingPosition" methodname="MatchChildren_FallsBackToSiblingPosition" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="543539981" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000669" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1419" name="MatchChildren_MissingTargetChildrenGiveNull" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.MatchChildren_MissingTargetChildrenGiveNull" methodname="MatchChildren_MissingTargetChildrenGiveNull" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1403787863" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000407" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1417" name="MatchChildren_NameMatchWinsOverPositionAndAPositionIsUsedOnce" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.MatchChildren_NameMatchWinsOverPositionAndAPositionIsUsedOnce" methodname="MatchChildren_NameMatchWinsOverPositionAndAPositionIsUsedOnce" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1717054882" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000575" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1415" name="MatchChildren_PairsByNameIgnoringCaseBeforePosition" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.MatchChildren_PairsByNameIgnoringCaseBeforePosition" methodname="MatchChildren_PairsByNameIgnoringCaseBeforePosition" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1921738889" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000468" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1425" name="TranscribeAll_AddsMissingComponent" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_AddsMissingComponent" methodname="TranscribeAll_AddsMissingComponent" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="949240677" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.009200" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1436" name="TranscribeAll_ComponentReferencePointsAtTheMatchingComponentWhenThereAreTwo" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_ComponentReferencePointsAtTheMatchingComponentWhenThereAreTwo" methodname="TranscribeAll_ComponentReferencePointsAtTheMatchingComponentWhenThereAreTwo" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="606103956" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.003691" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1431" name="TranscribeAll_ComponentThatBringsInARequiredOneDoesNotAddItTwice" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_ComponentThatBringsInARequiredOneDoesNotAddItTwice" methodname="TranscribeAll_ComponentThatBringsInARequiredOneDoesNotAddItTwice" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1687024471" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.007816" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1426" name="TranscribeAll_CopiesIntoMatchedChildren" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_CopiesIntoMatchedChildren" methodname="TranscribeAll_CopiesIntoMatchedChildren" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="518452393" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001730" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1424" name="TranscribeAll_CopiesValuesToExistingComponentWithoutAddingAnother" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_CopiesValuesToExistingComponentWithoutAddingAnother" methodname="TranscribeAll_CopiesValuesToExistingComponentWithoutAddingAnother" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1572321164" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001586" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1429" name="TranscribeAll_CreatesMissingParentsOfADeepObject" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_CreatesMissingParentsOfADeepObject" methodname="TranscribeAll_CreatesMissingParentsOfADeepObject" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1847372513" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.005017" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1439" name="TranscribeAll_DoesNotRewriteComponentsThatWereSwitchedOff" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_DoesNotRewriteComponentsThatWereSwitchedOff" methodname="TranscribeAll_DoesNotRewriteComponentsThatWereSwitchedOff" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="746337732" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001206" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1441" name="TranscribeAll_IsOneUndoStep" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_IsOneUndoStep" methodname="TranscribeAll_IsOneUndoStep" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="2002078339" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.003507" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1438" name="TranscribeAll_KeepsAComponentReferenceWhenTheTargetObjectLacksThatComponent" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_KeepsAComponentReferenceWhenTheTargetObjectLacksThatComponent" methodname="TranscribeAll_KeepsAComponentReferenceWhenTheTargetObjectLacksThatComponent" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="162811524" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.002653" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1437" name="TranscribeAll_KeepsAReferenceWhoseTargetObjectIsMissing" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_KeepsAReferenceWhoseTargetObjectIsMissing" methodname="TranscribeAll_KeepsAReferenceWhoseTargetObjectIsMissing" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="544407024" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001305" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1433" name="TranscribeAll_LeavesReferencesOutsideTheSourceAlone" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_LeavesReferencesOutsideTheSourceAlone" methodname="TranscribeAll_LeavesReferencesOutsideTheSourceAlone" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="363764440" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1428" name="TranscribeAll_MissingChildWithCreateMakesItWithNameTransformAndLayer" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_MissingChildWithCreateMakesItWithNameTransformAndLayer" methodname="TranscribeAll_MissingChildWithCreateMakesItWithNameTransformAndLayer" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1578406325" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.003129" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1427" name="TranscribeAll_MissingChildWithoutCreateWarnsAndCreatesNothing" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_MissingChildWithoutCreateWarnsAndCreatesNothing" methodname="TranscribeAll_MissingChildWithoutCreateWarnsAndCreatesNothing" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="397738364" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1432" name="TranscribeAll_RewritesReferencesToObjectsInsideTheSource" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_RewritesReferencesToObjectsInsideTheSource" methodname="TranscribeAll_RewritesReferencesToObjectsInsideTheSource" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="2132942377" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001901" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1434" name="TranscribeAll_RewritesReferenceToInactiveTargetObject" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_RewritesReferenceToInactiveTargetObject" methodname="TranscribeAll_RewritesReferenceToInactiveTargetObject" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1666568257" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001054" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1435" name="TranscribeAll_RewritesToTheMatchedObjectWhenNamesAreDuplicated" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_RewritesToTheMatchedObjectWhenNamesAreDuplicated" methodname="TranscribeAll_RewritesToTheMatchedObjectWhenNamesAreDuplicated" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1732578747" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.001008" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1430" name="TranscribeAll_SkipsComponentsThatAreSwitchedOff" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeAll_SkipsComponentsThatAreSwitchedOff" methodname="TranscribeAll_SkipsComponentsThatAreSwitchedOff" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="755366469" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000577" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1440" name="TranscribeComponent_CopiesOnlyThatComponent" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.TranscribeComponent_CopiesOnlyThatComponent" methodname="TranscribeComponent_CopiesOnlyThatComponent" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="108615197" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.002012" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1422" name="Validate_RejectsMissingSameNestedAndAssetObjects" fullname="Toolbox.Tools.Tests.Editor.TranscribePlanTests.Validate_RejectsMissingSameNestedAndAssetObjects" methodname="Validate_RejectsMissingSameNestedAndAssetObjects" classname="Toolbox.Tools.Tests.Editor.TranscribePlanTests" runstate="Runnable" seed="1526738098" result="Passed" start-time="2026-11-28 15:52:03Z" end-time="2026-11-28 15:52:03Z" duration="0.000500" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
