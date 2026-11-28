@@ -80,3 +80,4 @@
 - #56 (#33 Transcribe Components) verified from its saved results: two development runs with 19 failures (editor-only test components) and one with 1 (a real bug, fixed), then EditMode 249/250 twice and PlayMode 44/44 twice. Builder started on #36 (Replace Prefab) from 93e7d17.
 - #57 (#35 Object Bookmarks) verified from its saved results: EditMode 250/251 twice, PlayMode 44/44 twice. Asked the owner about Tools/Toolbox menus. Builder started on #37 (scene editing commands).
 - Owner chose Tools > Toolbox for every rebuilt tool menu (logged in Decisions.md). Sent to the #36 and #37 builders; the #33 builder is moving #56's menu.
+- Owner paused building to finish the open pull requests. Stopped the #36 and #37 builders (unfinished, uncommitted, in their worktrees). The #56 menu fix continues.
