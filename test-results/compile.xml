@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.1424996">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="221" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.142500" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1251" name="Toolbox.Core.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a75d1cd238c617fcf/Library/ScriptAssemblies/Toolbox.Core.Tests.Editor.dll" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.123801" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="37288" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1252" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.115892" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1253" name="Core" fullname="Toolbox.Core" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.111905" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1254" name="Tests" fullname="Toolbox.Core.Tests" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.106570" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1255" name="Editor" fullname="Toolbox.Core.Tests.Editor" runstate="Runnable" testcasecount="220" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.101059" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1063" name="PopupTreeBuilderTests" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.082452" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1071" name="AllNull_GivesAnEmptyTree" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.AllNull_GivesAnEmptyTree" methodname="AllNull_GivesAnEmptyTree" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="1379846113" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.022160" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="DeepPaths_NestGroups" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.DeepPaths_NestGroups" methodname="DeepPaths_NestGroups" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="2111588721" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.009079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1068" name="DuplicatePaths_AreReportedNotAdded" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.DuplicatePaths_AreReportedNotAdded" methodname="DuplicatePaths_AreReportedNotAdded" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="1082258748" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.006742" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="EmptyAndNullLabels_AreSkippedButKeepLaterIndexes" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.EmptyAndNullLabels_AreSkippedButKeepLaterIndexes" methodname="EmptyAndNullLabels_AreSkippedButKeepLaterIndexes" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="821022805" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.000915" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1069" name="EmptySegments_AreIgnoredInsteadOfMakingBlankRows" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.EmptySegments_AreIgnoredInsteadOfMakingBlankRows" methodname="EmptySegments_AreIgnoredInsteadOfMakingBlankRows" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="344982721" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.001919" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1064" name="FlatLabels_BecomeRootLeavesWithTheirIndexes" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.FlatLabels_BecomeRootLeavesWithTheirIndexes" methodname="FlatLabels_BecomeRootLeavesWithTheirIndexes" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="1350093626" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.001542" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="LeafAndGroupWithTheSameName_BothKeepTheirRows" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.LeafAndGroupWithTheSameName_BothKeepTheirRows" methodname="LeafAndGroupWithTheSameName_BothKeepTheirRows" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="980501046" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.001185" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="SlashPaths_MakeSharedGroups" fullname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests.SlashPaths_MakeSharedGroups" methodname="SlashPaths_MakeSharedGroups" classname="Toolbox.Core.Tests.Editor.PopupTreeBuilderTests" runstate="Runnable" seed="1766499863" result="Passed" start-time="2026-11-28 00:47:38Z" end-time="2026-11-28 00:47:38Z" duration="0.001725" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
