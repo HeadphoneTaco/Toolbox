@@ -99,3 +99,4 @@
 - #59 (#38 Instant Screenshot) verified from its counted runs: EditMode 364/365 twice, PlayMode 63/63 twice; mergeable. Builder started on #40 (Asset Resaver) from b8888e5.
 - #57 step 7: bookmark rows showed no tooltip because Unity's displayTooltipWhenElided overwrote it. Fixed (9438123) on the #57 branch, pulled into the main folder (editor 0 errors); EditMode reruns started.
 - Committed and pushed the #37 builder's finished code and tests myself (the hook refused its commits): AjsAgent/parity-37-scene-commands at 20dd306. The builder is writing the PR.
+- #57 tooltip fix verified: EditMode 250/251 twice, no compile errors; added to the PR's evidence.
