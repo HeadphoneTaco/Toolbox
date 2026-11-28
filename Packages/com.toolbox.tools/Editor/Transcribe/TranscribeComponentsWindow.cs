@@ -24,7 +24,7 @@ namespace Toolbox.Tools.Editor
         private Label? _message;
         private Button? _transcribeAll;
 
-        [MenuItem("Tools/CoreUtils/Transcribe Components Window")]
+        [MenuItem("Tools/Toolbox/Transcribe Components")]
         private static void Open()
         {
             TranscribeComponentsWindow window = GetWindow<TranscribeComponentsWindow>();
