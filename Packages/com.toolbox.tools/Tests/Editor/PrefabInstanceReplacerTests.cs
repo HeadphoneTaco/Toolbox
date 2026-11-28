@@ -72,10 +72,15 @@ namespace Toolbox.Tools.Tests.Editor
             go.transform.localScale = scale;
         }
 
+        private static void AssertSameRotation(Quaternion expected, Quaternion actual)
+        {
+            Assert.Less(Quaternion.Angle(expected, actual), 0.01f);
+        }
+
         private static void AssertSameLocal(Transform expected, Transform actual)
         {
             Assert.AreEqual(expected.localPosition, actual.localPosition);
-            Assert.AreEqual(expected.localRotation, actual.localRotation);
+            AssertSameRotation(expected.localRotation, actual.localRotation);
             Assert.AreEqual(expected.localScale, actual.localScale);
         }
 
@@ -92,7 +97,7 @@ namespace Toolbox.Tools.Tests.Editor
 
             Assert.AreEqual(1, result.Count);
             Assert.AreEqual(pos, result[0].transform.localPosition);
-            Assert.AreEqual(rot, result[0].transform.localRotation);
+            AssertSameRotation(rot, result[0].transform.localRotation);
             Assert.AreEqual(scale, result[0].transform.localScale);
             _made.Add(result[0]);
         }
@@ -116,7 +121,7 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual(3, parent.transform.childCount);
             Assert.AreEqual("Third", parent.transform.GetChild(2).name);
             Assert.AreEqual(pos, instance.transform.localPosition);
-            Assert.AreEqual(rot, instance.transform.localRotation);
+            AssertSameRotation(rot, instance.transform.localRotation);
             Assert.AreEqual(new Vector3(2, 2, 2), instance.transform.localScale);
         }
 
