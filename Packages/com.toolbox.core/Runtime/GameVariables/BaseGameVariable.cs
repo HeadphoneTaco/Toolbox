@@ -48,7 +48,32 @@ namespace Toolbox.Core
             }
         }
 
-        public override string ValueString => GetValue() == null ? "--null--" : GetValue()!.ToString();
+        /// <summary>
+        /// The value as text ("--null--" when null). Setting it parses the text with <see cref="Parse"/> and
+        /// assigns <c>Value</c>, so listeners are notified. Bad text throws and leaves the value unchanged.
+        /// </summary>
+        public override string ValueString
+        {
+            get => ToText(GetValue());
+            set => Value = Parse(value);
+        }
+
+        /// <summary>Converts text to a value. Numbers use the invariant culture. Throws <see cref="FormatException"/> on bad text.</summary>
+        public T Parse(string text)
+        {
+            if (TryParse(text, out T result))
+            {
+                return result;
+            }
+
+            throw new FormatException($"'{text}' is not a valid {typeof(T).Name} for {name}.");
+        }
+
+        /// <summary>Converts text to a value without throwing; false when the text is not valid.</summary>
+        protected abstract bool TryParse(string? text, out T result);
+
+        /// <summary>Converts a value to text. Numbers use the invariant culture.</summary>
+        protected virtual string ToText(T value) => value == null ? "--null--" : value.ToString();
 
         /// <summary>Restores the initial value without raising anything.</summary>
         public override void ResetValue()

@@ -6,6 +6,7 @@
     "UnityEditor.TestRunner",
     "Toolbox.Tools",
     "Toolbox.Tools.Editor",
+    "Toolbox.Tools.Tests.PlayMode",
     "Toolbox.Core",
     "Toolbox.Core.Editor"
   ],
