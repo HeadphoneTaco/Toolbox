@@ -88,3 +88,5 @@
 - Owner's #53 check passed; #53 merged (18d4602); closed #18 (drops accepted by merging; no follow-up issue). Main folder back on master at 18d4602 (0 compile errors); #53 scripts moved to _to_delete/ManualChecks-pr53. #54 to #57 merge cleanly.
 - Set up the #54 check: wrote AnimatorHelpersCheck.cs from the PR text, switched the main folder to AjsAgent/parity-29-animator; open editor recompile: 0 errors.
 - Owner's #54 check passed; #54 merged (77c1dc4); closed #29. Main folder back on master at 77c1dc4 (0 compile errors); #54 script moved to _to_delete/ManualChecks-pr54. #55 to #57 merge cleanly.
+- #56 merged (b8888e5) after the owner's check; closed #33. The #56 step 4 undo confusion came from Hierarchy selections being undo steps; rule added for later checks.
+- Owner resumed building: resumed the #36 and #37 builders (merge master b8888e5 first, Tools/Toolbox menus). Owner is on AjsAgent/parity-35-bookmarks for the #57 check.
