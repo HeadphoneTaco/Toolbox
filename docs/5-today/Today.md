@@ -95,3 +95,4 @@
 - #57 step 1 now describes the icon as a "!" in a round speech bubble (owner correction).
 - #57 check step 4: folders also show the arrow (CoreUtils did too; it opens File Explorer). Reworded steps 4, 7 and 12 (a missing asset's arrow is greyed, not hidden). No code change.
 - Owner paused building again. Stopped the #37 and #38 builders and their two leftover batch Unity runs; their unfinished work stays in their worktrees (see handoff).
+- Owner resumed building: resumed the #37 and #38 builders to finish and rerun their tests.
