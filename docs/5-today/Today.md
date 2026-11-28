@@ -75,3 +75,6 @@
 - #54 (#29 animator helpers) verified from its saved results: EditMode 222/223 twice, PlayMode 63/63 twice, no compile errors; mergeable. Builder started on #33 (Transcribe Components).
 - Owner switched the main folder to AjsAgent/parity-13-import-events for the #51 check; wrote handoff-AjsAgent-parity-13-import-events.md for it.
 - #55 (#32 Asset Dragnet) verified from its saved results: EditMode 269/270 twice, PlayMode 44/44 twice, no compile errors; mergeable. Builder started on #35 (Object Bookmarks).
+- Owner's #51 check passed; #51 merged (93e7d17); closed #13. #52 to #56 merge cleanly.
+- Set up the #52 check: moved the #51 script to _to_delete/ManualChecks-pr51, switched the main folder to AjsAgent/parity-14-value-text, placed GameVariableTextCheck.cs; open editor recompile: 0 errors.
+- #56 (#33 Transcribe Components) verified from its saved results: two development runs with 19 failures (editor-only test components) and one with 1 (a real bug, fixed), then EditMode 249/250 twice and PlayMode 44/44 twice. Builder started on #36 (Replace Prefab) from 93e7d17.
