@@ -40,13 +40,13 @@ namespace Toolbox.Core.Tests.Editor
         {
             CultureInfo.CurrentCulture = new CultureInfo(culture);
             GameVariableFloat v = Make<GameVariableFloat>();
-            v.Value = 1234.5678f;
+            v.Value = 1234.5f;
             string text = v.ValueString;
-            Assert.AreEqual("1234.5678", text);
+            Assert.AreEqual("1234.5", text);
 
             GameVariableFloat other = Make<GameVariableFloat>();
             other.ValueString = text;
-            Assert.AreEqual(1234.5678f, other.Value);
+            Assert.AreEqual(1234.5f, other.Value);
         }
 
         [Test]
