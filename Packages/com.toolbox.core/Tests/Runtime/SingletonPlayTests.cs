@@ -24,6 +24,11 @@ namespace Toolbox.Core.Tests.PlayMode
                 Object.DestroyImmediate(s.gameObject);
             }
 
+            foreach (AppTracker t in Object.FindObjectsByType<AppTracker>(FindObjectsSortMode.None))
+            {
+                Object.DestroyImmediate(t.gameObject);
+            }
+
             SingletonRegistry.ResetAll();
         }
 
@@ -63,6 +68,59 @@ namespace Toolbox.Core.Tests.PlayMode
 
             Assert.IsNull(PlaySingleton.Instance);
             Assert.IsFalse(PlaySingleton.Exists);
+            Assert.AreEqual(0, Object.FindObjectsByType<PlaySingleton>(FindObjectsSortMode.None).Length);
+        }
+
+        // The prefab is Tests/Runtime/Resources/PrefabSingleton.prefab, named after the type.
+        private class PrefabSingleton : Singleton<PrefabSingleton> { }
+
+        [Test]
+        public void Instance_LoadsPrefabFromResourcesWithSameName()
+        {
+            PrefabSingleton instance = PrefabSingleton.Instance;
+            try
+            {
+                Assert.IsNotNull(instance);
+                Assert.AreEqual("PrefabSingleton (singleton)", instance.name);
+                Assert.IsNotNull(instance.transform.Find("FromPrefabMarker"), "child from the prefab must be present");
+            }
+            finally
+            {
+                if (instance != null)
+                {
+                    Object.DestroyImmediate(instance.gameObject);
+                }
+            }
+        }
+
+        [Test]
+        public void Duplicate_LogsErrorsForBothSingletons()
+        {
+            var first = new GameObject("first").AddComponent<PlaySingleton>();
+            Assert.IsNotNull(first);
+
+            LogAssert.Expect(LogType.Error, new Regex("Something went really wrong. Duplicate PlaySingleton singleton found"));
+            LogAssert.Expect(LogType.Error, new Regex("Duplicate singleton: second"));
+            var second = new GameObject("second").AddComponent<PlaySingleton>();
+
+            Assert.IsNotNull(second);
+            Assert.AreSame(first, PlaySingleton.Instance);
+        }
+
+        [Test]
+        public void QuitHandler_WithLiveTracker_RaisesEventAndBlocksCreation()
+        {
+            // Application.quitting is subscribed to the same RaiseOnQuit handler called here.
+            Assert.IsNotNull(AppTracker.Instance);
+            int calls = 0;
+            AppTracker.OnQuit += () => calls++;
+
+            AppTracker.RaiseOnQuit();
+
+            Assert.AreEqual(1, calls);
+            Assert.IsTrue(AppTracker.IsQuitting);
+            LogAssert.Expect(LogType.Warning, new Regex("already destroyed on application quit"));
+            Assert.IsNull(PlaySingleton.Instance);
             Assert.AreEqual(0, Object.FindObjectsByType<PlaySingleton>(FindObjectsSortMode.None).Length);
         }
 
