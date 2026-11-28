@@ -1,0 +1,4 @@
+EditMode 1 exit 0
+PlayMode 1 exit 0
+EditMode 2 exit 0
+PlayMode 2 exit 0
