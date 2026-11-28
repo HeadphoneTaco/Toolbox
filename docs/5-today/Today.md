@@ -92,3 +92,4 @@
 - Owner resumed building: resumed the #36 and #37 builders (merge master b8888e5 first, Tools/Toolbox menus). Owner is on AjsAgent/parity-35-bookmarks for the #57 check.
 - #58 (#36 Replace Prefab) verified from its saved results: EditMode 371/372 twice (after one failing run of its own rotation test), PlayMode 63/63 twice; mergeable. Builder started on #38 (Instant Screenshot) from b8888e5.
 - #57 check: steps 1, 3 and 13 called the empty-list info box blue; it is Unity's grey info box. Reworded in #57.
+- #57 step 1 now describes the icon as a "!" in a round speech bubble (owner correction).
