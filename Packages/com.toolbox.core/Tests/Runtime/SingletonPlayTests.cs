@@ -71,15 +71,33 @@ namespace Toolbox.Core.Tests.PlayMode
             Assert.AreEqual(0, Object.FindObjectsByType<PlaySingleton>(FindObjectsSortMode.None).Length);
         }
 
-        // The prefab is Tests/Runtime/Resources/PrefabSingleton.prefab, named after the type.
         private class PrefabSingleton : Singleton<PrefabSingleton> { }
 
+#if UNITY_EDITOR
+        // Editor only: the prefab is made in a temporary Assets/Resources folder and deleted afterwards, so
+        // no test asset ships in a player build (Unity packs every Resources folder into builds).
         [Test]
+        [UnityPlatform(RuntimePlatform.WindowsEditor, RuntimePlatform.OSXEditor, RuntimePlatform.LinuxEditor)]
         public void Instance_LoadsPrefabFromResourcesWithSameName()
         {
-            PrefabSingleton instance = PrefabSingleton.Instance;
+            const string folder = "Assets/Resources";
+            const string path = folder + "/PrefabSingleton.prefab";
+            bool madeFolder = !UnityEditor.AssetDatabase.IsValidFolder(folder);
+            if (madeFolder)
+            {
+                UnityEditor.AssetDatabase.CreateFolder("Assets", "Resources");
+            }
+
+            PrefabSingleton instance = null;
             try
             {
+                var template = new GameObject("PrefabSingleton");
+                new GameObject("FromPrefabMarker").transform.SetParent(template.transform);
+                UnityEditor.PrefabUtility.SaveAsPrefabAsset(template, path);
+                Object.DestroyImmediate(template);
+
+                instance = PrefabSingleton.Instance;
+
                 Assert.IsNotNull(instance);
                 Assert.AreEqual("PrefabSingleton (singleton)", instance.name);
                 Assert.IsNotNull(instance.transform.Find("FromPrefabMarker"), "child from the prefab must be present");
@@ -90,8 +108,15 @@ namespace Toolbox.Core.Tests.PlayMode
                 {
                     Object.DestroyImmediate(instance.gameObject);
                 }
+
+                UnityEditor.AssetDatabase.DeleteAsset(path);
+                if (madeFolder)
+                {
+                    UnityEditor.AssetDatabase.DeleteAsset(folder);
+                }
             }
         }
+#endif
 
         [Test]
         public void Duplicate_LogsErrorsForBothSingletons()
