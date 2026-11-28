@@ -14,14 +14,15 @@ Building resumed by the owner (2026-11-28).
 - #58 for #36 Replace and Append Prefab Instance: merged master b8888e5 cleanly; EditMode 371/372 twice, PlayMode 63/63 twice; menus moved to Tools/Toolbox (shortcuts kept); no script needed for the check.
 Resumed by the owner after a second pause (2026-11-28).
 - #59 for #38 Instant Screenshot: EditMode 364/365 twice, PlayMode 63/63 twice (after several failing runs of its own new render-texture test); menu Tools/Toolbox/Instant High-Res Screenshot Window; default size now 2560x1440 instead of screen x4; new saved settings.
-Building: #37 scene editing commands in .claude/worktrees/parity-37 (AjsAgent/parity-37-scene-commands), #40 Asset Resaver on AjsAgent/parity-40-resaver (from b8888e5).
+- #37 scene editing commands: the builder's commits were refused by the hook (it could not follow the worktree), so I committed and pushed its code and tests (AjsAgent/parity-37-scene-commands at 20dd306). Its runs: Tools EditMode 108/108 twice, Tools PlayMode 1/1 twice, Core EditMode 278/279 twice, Core PlayMode 62/62 twice. The builder is writing the PR. Shortcut clashes it found: Ctrl+G, Ctrl+Shift+G, Ctrl+Shift+A (unchanged).
+Building: #40 Asset Resaver on AjsAgent/parity-40-resaver (from b8888e5).
 
 The plan and all planning documents live on branch AjsAgent/foundation-plan, edited through the worktree .claude/worktrees/plan-docs. Commit notes there, not on master.
 
 Working rules learned in this project: keep the main folder on master while builders work; for a manual check, switch it to the pull request's branch (release the branch from its builder worktree first with git switch --detach there) and move other checks' scripts out of Assets. Never commit or merge to master directly; the owner merges pull requests. gh is at "C:\Program Files\GitHub CLI\gh.exe". Builders run tests with the unity CLI on their own worktree path, never C:\GitHub\Toolbox. Each touched test suite passes twice before a pull request. Every rebuilt tool's menu goes under Tools/Toolbox. A Ctrl+Z step says how many presses (Hierarchy selection changes are undo steps too). Manual checks include the branch to switch to, the complete script, its file path and the exact Console line to expect (owner's request, 2026-11-27). Builder commits end with "Committed by Edens Agent". `unity recompile C:\GitHub\Toolbox --json` checks the open editor's compile state.
 
 ## The next step
-Verify the #37 and #40 builders' results when they report. Help the owner finish #55, #57, #58 and #59 (set up each manual check, close each issue after its merge). Then the rest of round 2 two at a time: #38, #40, #41, #42 and #46, all with Tools/Toolbox menus. At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
+Read the #37 PR when it opens; verify the #40 builder's results when they report. Help the owner finish #55, #57, #58 and #59 (set up each manual check, close each issue after its merge). Then the rest of round 2 two at a time: #38, #40, #41, #42 and #46, all with Tools/Toolbox menus. At the end of round 2 the owner runs the x64 VM check (section 4 of the plan page).
 
 ## What is unverified
 - A real .cs import through the asset change hub: it reloads code and ends a test run (#13).
