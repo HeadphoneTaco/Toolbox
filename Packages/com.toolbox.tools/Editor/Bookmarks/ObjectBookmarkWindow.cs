@@ -138,7 +138,8 @@ namespace Toolbox.Tools.Editor
             select.style.overflow = Overflow.Hidden;
 
             // Unity replaces a cut-off button's tooltip with its full text unless this is off, which hid the hint.
-            select.displayTooltipWhenElided = false;
+            // It is set once the row is on a panel, because setting it earlier logs a DPI warning.
+            select.RegisterCallback<AttachToPanelEvent>(_ => select.displayTooltipWhenElided = false);
             select.clicked += () => Select(row);
 
             Button open = new Button { name = "open", text = "↗", tooltip = "Open asset." };
