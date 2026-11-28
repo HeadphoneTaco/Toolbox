@@ -63,3 +63,4 @@
 - Owner asked for the example script in #49's manual check: added two scripts, compiled against the #19 branch (EditMode 195/196, no compile errors), plus exact Console lines. Rule recorded for all later pull requests.
 - #53 (#18 searchable popup) verified: EditMode 220/221 twice, PlayMode 32/32 twice, no compile errors. Asked the owner whether to accept the AdvancedDropdown drops with a follow-up issue or rebuild a custom popup.
 - Owner hit CS0246 (Singleton<> not found) on the #49 check: the main folder was on master. Switched it to AjsAgent/parity-19-singleton (released from the builder worktree); open editor recompile: 0 errors. Added a switch-branch step 0 to #49 and #53; released the #18 branch from its builder worktree too.
+- Wrote docs/5-today/handoff-AjsAgent-parity-19-singleton.md for the main folder's temporary branch (the #49 manual check).
