@@ -136,6 +136,9 @@ namespace Toolbox.Tools.Editor
             select.style.textOverflow = TextOverflow.Ellipsis;
             select.style.unityTextOverflowPosition = TextOverflowPosition.Start;
             select.style.overflow = Overflow.Hidden;
+
+            // Unity replaces a cut-off button's tooltip with its full text unless this is off, which hid the hint.
+            select.displayTooltipWhenElided = false;
             select.clicked += () => Select(row);
 
             Button open = new Button { name = "open", text = "↗", tooltip = "Open asset." };
