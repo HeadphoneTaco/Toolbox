@@ -87,3 +87,4 @@
 - #53 check failed at step 5: "bow" was accepted next to Weapons/Bow. Same as CoreUtils (whole-name match only); owner chose to keep it. Rewrote step 5 to use "potion"; logged in Decisions.md.
 - Owner's #53 check passed; #53 merged (18d4602); closed #18 (drops accepted by merging; no follow-up issue). Main folder back on master at 18d4602 (0 compile errors); #53 scripts moved to _to_delete/ManualChecks-pr53. #54 to #57 merge cleanly.
 - Set up the #54 check: wrote AnimatorHelpersCheck.cs from the PR text, switched the main folder to AjsAgent/parity-29-animator; open editor recompile: 0 errors.
+- Owner's #54 check passed; #54 merged (77c1dc4); closed #29. Main folder back on master at 77c1dc4 (0 compile errors); #54 script moved to _to_delete/ManualChecks-pr54. #55 to #57 merge cleanly.
