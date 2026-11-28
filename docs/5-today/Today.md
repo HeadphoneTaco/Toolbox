@@ -96,3 +96,4 @@
 - #57 check step 4: folders also show the arrow (CoreUtils did too; it opens File Explorer). Reworded steps 4, 7 and 12 (a missing asset's arrow is greyed, not hidden). No code change.
 - Owner paused building again. Stopped the #37 and #38 builders and their two leftover batch Unity runs; their unfinished work stays in their worktrees (see handoff).
 - Owner resumed building: resumed the #37 and #38 builders to finish and rerun their tests.
+- #59 (#38 Instant Screenshot) verified from its counted runs: EditMode 364/365 twice, PlayMode 63/63 twice; mergeable. Builder started on #40 (Asset Resaver) from b8888e5.
