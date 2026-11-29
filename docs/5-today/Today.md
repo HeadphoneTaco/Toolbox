@@ -178,3 +178,4 @@
 - #80 set up: merge f9b6aab pushed (asmdef kept all three references); EditMode 532/533 twice, PlayMode 125/125 twice, 0 compile errors; PR body's overlap note marked resolved; still MERGEABLE; branch released.
 - #80: owner's check showed an empty-value warning from DropDownBinding in edit mode; owner chose to quiet it. Fixed (empty value selects nothing, real missing value still warns) with a test; EditMode 532/533 twice, PlayMode 126/126 twice; pushed; PR body has a fix section.
 - #80: the first quiet fix missed a null value (reads as --null--); now checks BoxedValue, test covers null; EditMode 532/533 twice, PlayMode 126/126 twice; pushed; PR body updated.
+- #80 helper fixed in the PR body: value text 180 wide (Medium no longer wraps), Debug Log on AntiAliasing so the second toggle logs Raise AntiAliasing(True/False); new step 4e; helper recompiled in the builder copy (11/11, editor assembly rebuilt).
