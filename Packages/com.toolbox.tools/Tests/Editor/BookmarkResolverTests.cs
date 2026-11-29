@@ -1,0 +1,289 @@
+#nullable enable
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using Toolbox.Tools.Editor;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace Toolbox.Tools.Tests.Editor
+{
+    public class BookmarkResolverTests
+    {
+        private const string TempFolder = "Assets/_ToolboxBookmarkTests";
+
+        private readonly List<GameObject> _created = new List<GameObject>();
+        private Object? _previousSelection;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _previousSelection = Selection.activeObject;
+            if (!AssetDatabase.IsValidFolder(TempFolder))
+            {
+                AssetDatabase.CreateFolder("Assets", "_ToolboxBookmarkTests");
+            }
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            foreach (GameObject go in _created)
+            {
+                if (go != null)
+                {
+                    Object.DestroyImmediate(go);
+                }
+            }
+
+            _created.Clear();
+            Selection.activeObject = _previousSelection;
+            AssetDatabase.DeleteAsset(TempFolder);
+            AssetDatabase.Refresh();
+        }
+
+        [Test]
+        public void Create_ForAsset_StoresTheGuid()
+        {
+            Object asset = MakeTextAsset("Asset.txt");
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
+
+            ObjectBookmark? bookmark = BookmarkResolver.Create(asset, out string? error);
+
+            Assert.IsNull(error);
+            Assert.AreEqual(ObjectBookmark.ForAsset(guid), bookmark);
+        }
+
+        [Test]
+        public void Create_ForSceneObject_StoresTheHierarchyPath()
+        {
+            GameObject leaf = MakeHierarchy("BmRoot", "BmMid", "BmLeaf");
+
+            ObjectBookmark? bookmark = BookmarkResolver.Create(leaf, out string? error);
+
+            Assert.IsNull(error);
+            Assert.AreEqual(ObjectBookmark.ForSceneObject("BmRoot/BmMid/BmLeaf"), bookmark);
+        }
+
+        [Test]
+        public void Create_ForSceneObjectThatIsNotAGameObject_ReturnsNullWithAReason()
+        {
+            Material material = new Material(Shader.Find("Hidden/InternalErrorShader"));
+            try
+            {
+                ObjectBookmark? bookmark = BookmarkResolver.Create(material, out string? error);
+
+                Assert.IsNull(bookmark);
+                Assert.IsNotEmpty(error);
+            }
+            finally
+            {
+                Object.DestroyImmediate(material);
+            }
+        }
+
+        [Test]
+        public void Create_ForNull_ReturnsNullWithAReason()
+        {
+            Assert.IsNull(BookmarkResolver.Create(null, out string? error));
+            Assert.IsNotEmpty(error);
+        }
+
+        [Test]
+        public void ResolveSceneObject_FindsNestedObjectByPath()
+        {
+            GameObject leaf = MakeHierarchy("BmRoot", "BmMid", "BmLeaf");
+
+            Assert.AreSame(leaf, BookmarkResolver.ResolveSceneObject("BmRoot/BmMid/BmLeaf"));
+            Assert.AreSame(leaf.transform.parent.gameObject, BookmarkResolver.ResolveSceneObject("BmRoot/BmMid"));
+            Assert.AreSame(leaf.transform.root.gameObject, BookmarkResolver.ResolveSceneObject("BmRoot"));
+        }
+
+        [Test]
+        public void ResolveSceneObject_MissingPath_ReturnsNull()
+        {
+            MakeHierarchy("BmRoot", "BmMid", "BmLeaf");
+
+            Assert.IsNull(BookmarkResolver.ResolveSceneObject("BmRoot/Nope"));
+            Assert.IsNull(BookmarkResolver.ResolveSceneObject("BmRoot/BmMid/BmLeaf/Deeper"));
+            Assert.IsNull(BookmarkResolver.ResolveSceneObject("BmRo"));
+            Assert.IsNull(BookmarkResolver.ResolveSceneObject(string.Empty));
+        }
+
+        [Test]
+        public void ResolveSceneObject_AfterAParentIsRenamed_NoLongerFindsTheObject()
+        {
+            // Known limitation kept from CoreUtils: a scene bookmark is the path, so renaming a parent breaks it.
+            GameObject leaf = MakeHierarchy("BmRoot", "BmMid", "BmLeaf");
+            ObjectBookmark bookmark = BookmarkResolver.Create(leaf, out _)!;
+
+            leaf.transform.parent.name = "BmRenamed";
+
+            Assert.IsFalse(BookmarkResolver.Exists(bookmark));
+        }
+
+        [Test]
+        public void ResolveSceneObject_SiblingsWithTheSameName_FindsTheOneThatMatchesTheRestOfThePath()
+        {
+            GameObject root = MakeRoot("BmRoot");
+            GameObject firstA = MakeChild(root, "BmA");
+            GameObject secondA = MakeChild(root, "BmA");
+            GameObject onlyInSecond = MakeChild(secondA, "BmDeep");
+
+            Assert.AreSame(onlyInSecond, BookmarkResolver.ResolveSceneObject("BmRoot/BmA/BmDeep"));
+            Assert.AreSame(firstA, BookmarkResolver.ResolveSceneObject("BmRoot/BmA"));
+        }
+
+        [Test]
+        public void ResolveSceneObject_WithAnUnloadedSceneInTheHierarchy_DoesNotThrow()
+        {
+            // An additive scene can only be created when the open scene is saved, so start from a saved empty scene.
+            string mainPath = TempFolder + "/Main.unity";
+            string extraPath = TempFolder + "/Unloaded.unity";
+            Scene main = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                Assert.IsTrue(EditorSceneManager.SaveScene(main, mainPath));
+                GameObject leaf = MakeHierarchy("BmRoot", "BmLeaf");
+
+                Scene extra = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                Assert.IsTrue(EditorSceneManager.SaveScene(extra, extraPath));
+                EditorSceneManager.CloseScene(extra, false);
+                Assert.IsFalse(extra.isLoaded, "setup: the extra scene should be open but unloaded");
+                Assert.AreEqual(2, SceneManager.sceneCount, "setup: the unloaded scene should still be in the hierarchy");
+
+                GameObject? found = null;
+                Assert.DoesNotThrow(() => found = BookmarkResolver.ResolveSceneObject("BmRoot/BmLeaf"));
+                Assert.AreSame(leaf, found);
+                Assert.IsNull(BookmarkResolver.ResolveSceneObject("BmRoot/Nope"));
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        [Test]
+        public void ResolveAssetPath_FollowsTheAssetWhenItIsMoved()
+        {
+            Object asset = MakeTextAsset("Before.txt");
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
+
+            Assert.AreEqual(TempFolder + "/Before.txt", BookmarkResolver.ResolveAssetPath(guid));
+            Assert.AreEqual(string.Empty, AssetDatabase.MoveAsset(TempFolder + "/Before.txt", TempFolder + "/After.txt"));
+
+            Assert.AreEqual(TempFolder + "/After.txt", BookmarkResolver.ResolveAssetPath(guid));
+        }
+
+        [Test]
+        public void ResolveAssetPath_DeletedOrEmptyGuid_ReturnsEmpty()
+        {
+            Object asset = MakeTextAsset("Gone.txt");
+            string path = AssetDatabase.GetAssetPath(asset);
+            string guid = AssetDatabase.AssetPathToGUID(path);
+            Assert.IsTrue(AssetDatabase.DeleteAsset(path), "setup: the asset should delete");
+            AssetDatabase.Refresh();
+            Assert.IsFalse(File.Exists(path), "setup: the file should be gone from disk");
+
+            Assert.AreEqual(string.Empty, BookmarkResolver.ResolveAssetPath(guid), "deleted asset " + guid + " resolved to " + AssetDatabase.GUIDToAssetPath(guid));
+            Assert.AreEqual(string.Empty, BookmarkResolver.ResolveAssetPath(string.Empty));
+        }
+
+        [Test]
+        public void GetDisplayName_ShowsPathsAndMissingAssets()
+        {
+            Object asset = MakeTextAsset("Named.txt");
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
+
+            Assert.AreEqual(TempFolder + "/Named.txt", BookmarkResolver.GetDisplayName(ObjectBookmark.ForAsset(guid)));
+            Assert.AreEqual("A/B", BookmarkResolver.GetDisplayName(ObjectBookmark.ForSceneObject("A/B")));
+            Assert.AreEqual("Missing: 0123456...", BookmarkResolver.GetDisplayName(ObjectBookmark.ForAsset("0123456789abcdef0123456789abcdef")));
+        }
+
+        [Test]
+        public void GetDisplayName_MissingAssetWithAShortGuid_DoesNotThrow()
+        {
+            // CoreUtils called Substring(0, 7) on the GUID, which threw for a hand-edited or corrupt short value.
+            string name = string.Empty;
+            Assert.DoesNotThrow(() => name = BookmarkResolver.GetDisplayName(ObjectBookmark.ForAsset("abc")));
+            Assert.AreEqual("Missing: abc...", name);
+        }
+
+        [Test]
+        public void Select_Asset_SelectsItAndReturnsTrue()
+        {
+            Object asset = MakeTextAsset("Pick.txt");
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
+            Selection.activeObject = null;
+
+            Assert.IsTrue(BookmarkResolver.Select(ObjectBookmark.ForAsset(guid)));
+            Assert.AreSame(asset, Selection.activeObject);
+        }
+
+        [Test]
+        public void Select_SceneObject_SelectsIt()
+        {
+            GameObject leaf = MakeHierarchy("BmRoot", "BmLeaf");
+            Selection.activeObject = null;
+
+            Assert.IsTrue(BookmarkResolver.Select(ObjectBookmark.ForSceneObject("BmRoot/BmLeaf")));
+            Assert.AreSame(leaf, Selection.activeObject);
+        }
+
+        [Test]
+        public void Select_MissingTargets_ReturnFalseAndLeaveTheSelection()
+        {
+            GameObject keep = MakeRoot("BmKeep");
+            Selection.activeObject = keep;
+
+            Assert.IsFalse(BookmarkResolver.Select(ObjectBookmark.ForSceneObject("BmNope")));
+            Assert.IsFalse(BookmarkResolver.Select(ObjectBookmark.ForAsset("0123456789abcdef0123456789abcdef")));
+            Assert.AreSame(keep, Selection.activeObject);
+        }
+
+        [Test]
+        public void OpenAsset_SceneBookmarkOrMissingAsset_ReturnsFalse()
+        {
+            Assert.IsFalse(BookmarkResolver.OpenAsset(ObjectBookmark.ForSceneObject("BmRoot")));
+            Assert.IsFalse(BookmarkResolver.OpenAsset(ObjectBookmark.ForAsset("0123456789abcdef0123456789abcdef")));
+        }
+
+        private static Object MakeTextAsset(string fileName)
+        {
+            string path = TempFolder + "/" + fileName;
+            File.WriteAllText(path, "bookmark test");
+            AssetDatabase.ImportAsset(path);
+            Object asset = AssetDatabase.LoadMainAssetAtPath(path);
+            Assert.IsNotNull(asset, "setup: asset should import");
+            return asset;
+        }
+
+        private GameObject MakeRoot(string name)
+        {
+            GameObject go = new GameObject(name);
+            _created.Add(go);
+            return go;
+        }
+
+        private GameObject MakeChild(GameObject parent, string name)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent.transform);
+            return go;
+        }
+
+        private GameObject MakeHierarchy(params string[] names)
+        {
+            GameObject current = MakeRoot(names[0]);
+            for (int i = 1; i < names.Length; i++)
+            {
+                current = MakeChild(current, names[i]);
+            }
+
+            return current;
+        }
+    }
+}
