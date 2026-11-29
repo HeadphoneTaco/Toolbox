@@ -165,3 +165,4 @@
 - #78 steps 6b and 7a: the notes are grey HelpBoxes with an icon, not blue or yellow (owner's catch, same as #57). Fixed in the PR; rule added to docs/plans/round3-builder-rules.md.
 - #78 merged (5d5463e); #20 closed with evidence and label. No PRs open. #20 builder worktree removed with the owner's approval.
 - Owner chose #25 (UI bindings) and #28 (lifecycle and scene components) next; builders started, both in progress.
+- #28 built (6d92cd4), results checked (EditMode 520/521 twice, PlayMode 83/83 twice), steps 1c/3c/3d/4a reworded, PR #79 opened, #28 needs review. #25 builder still running; watch for a Toolbox.Core.asmdef clash.
