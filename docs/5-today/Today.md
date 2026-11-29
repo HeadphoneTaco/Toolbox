@@ -158,3 +158,4 @@
 - Building resumed. #20's tests running in its copy (never ran before the pause); its GetOrCreate fix and test confirmed in the code. Builder started on #43 (Create C# Editor Script), labelled in progress; it stays under Assets > Create (Decisions.md).
 - #20 tests: EditMode 493/496 (2 watcher tests fail, both runs), PlayMode 63/63. Builder sent back to fix the watcher.
 - #43 built (40752d4). EditMode passed twice after the compile fix (runs 2 and 3, 494/495), PlayMode 63/63 twice; generated code checked against the generator. PR #77 opened, #43 needs review. #20 builder still fixing the watcher.
+- #20 fixed (a81ffc7: watcher cache rebuilt when a cached bucket is destroyed), EditMode 495/496 twice with watcher tests passing, PlayMode 63/63 twice. PR #78 opened, #20 needs review. Three PRs wait for the owner: #76, #77, #78. No builders running.
