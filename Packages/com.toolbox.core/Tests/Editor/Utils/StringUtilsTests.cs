@@ -8,14 +8,13 @@ namespace Toolbox.Core.Tests.Editor
     public class StringUtilsTests
     {
         [Test]
-        public void Contains_HonoursComparisonAndEmptySearch()
+        public void ContainsSafe_HonoursComparisonAndEmptySearch()
         {
-            Assert.IsTrue("Hello World".Contains("WORLD", StringComparison.OrdinalIgnoreCase));
-            Assert.IsFalse("Hello World".Contains("WORLD", StringComparison.Ordinal));
-            Assert.IsTrue("anything".Contains("", StringComparison.Ordinal));
-            // Called as static methods: the BCL string.Contains and string.Replace instance overloads win over the extension syntax.
-            Assert.IsTrue(StringUtils.Contains(null, null, StringComparison.Ordinal));
-            Assert.IsFalse(StringUtils.Contains(null, "x", StringComparison.Ordinal));
+            Assert.IsTrue("Hello World".ContainsSafe("WORLD", StringComparison.OrdinalIgnoreCase));
+            Assert.IsFalse("Hello World".ContainsSafe("WORLD", StringComparison.Ordinal));
+            Assert.IsTrue("anything".ContainsSafe("", StringComparison.Ordinal));
+            Assert.IsTrue(StringUtils.ContainsSafe(null, null, StringComparison.Ordinal));
+            Assert.IsFalse(StringUtils.ContainsSafe(null, "x", StringComparison.Ordinal));
         }
 
         [Test]
@@ -27,10 +26,10 @@ namespace Toolbox.Core.Tests.Editor
         }
 
         [Test]
-        public void Split_ByString_DropsEmptyEntries()
+        public void SplitNonEmpty_ByString_DropsEmptyEntries()
         {
-            // Static call: the BCL string.Split(string, StringSplitOptions = None) instance overload wins over the extension syntax.
-            CollectionAssert.AreEqual(new[] { "a", "b", "c" }, StringUtils.Split("a::b::::c", "::"));
+            CollectionAssert.AreEqual(new[] { "a", "b", "c" }, "a::b::::c".SplitNonEmpty("::"));
+            Assert.AreEqual(2, "a,,b".SplitNonEmpty(",").Length);
         }
 
         [Test]
@@ -65,10 +64,22 @@ namespace Toolbox.Core.Tests.Editor
         }
 
         [Test]
-        public void Replace_WithComparison_ReplacesEveryOccurrence()
+        public void ReplaceAll_WithComparison_ReplacesEveryOccurrence()
         {
-            Assert.AreEqual("x x x", "Foo foo FOO".Replace("foo", "x", StringComparison.OrdinalIgnoreCase));
-            Assert.AreEqual("x foo FOO", "Foo foo FOO".Replace("Foo", "x", StringComparison.Ordinal));
+            Assert.AreEqual("x x x", "Foo foo FOO".ReplaceAll("foo", "x", StringComparison.OrdinalIgnoreCase));
+            Assert.AreEqual("x foo FOO", "Foo foo FOO".ReplaceAll("Foo", "x", StringComparison.Ordinal));
+        }
+
+        [Test]
+        public void ObsoleteForwards_ReturnSameResultAsNewMethods()
+        {
+#pragma warning disable CS0618
+            Assert.AreEqual("Hello World".ContainsSafe("WORLD", StringComparison.OrdinalIgnoreCase), StringUtils.Contains("Hello World", "WORLD", StringComparison.OrdinalIgnoreCase));
+            Assert.AreEqual("Hello World".ContainsSafe("WORLD", StringComparison.Ordinal), StringUtils.Contains("Hello World", "WORLD", StringComparison.Ordinal));
+            Assert.AreEqual(StringUtils.ContainsSafe(null, "x", StringComparison.Ordinal), StringUtils.Contains(null, "x", StringComparison.Ordinal));
+            CollectionAssert.AreEqual("a::b::::c".SplitNonEmpty("::"), StringUtils.Split("a::b::::c", "::"));
+            Assert.AreEqual("Foo foo FOO".ReplaceAll("foo", "x", StringComparison.OrdinalIgnoreCase), StringUtils.Replace("Foo foo FOO", "foo", "x", StringComparison.OrdinalIgnoreCase));
+#pragma warning restore CS0618
         }
 
         [Test]
