@@ -163,4 +163,5 @@
 - #77 merged (5da4d19); #43 closed with evidence and label. #78 still merges cleanly with the new master. #43 builder worktree removed with the owner's approval.
 - Owner saw 18 compile warnings after switching to the #78 branch (full recompile). Full list added as a comment on #66 (12 more beyond the 4 already listed, two of them new in #78); PR #78 has a note. No new issue.
 - #78 steps 6b and 7a: the notes are grey HelpBoxes with an icon, not blue or yellow (owner's catch, same as #57). Fixed in the PR; rule added to docs/plans/round3-builder-rules.md.
-- #78 merged (5d5463e); #20 closed with evidence and label. No PRs open. #20 builder worktree still on disk; ask the owner.
+- #78 merged (5d5463e); #20 closed with evidence and label. No PRs open. #20 builder worktree removed with the owner's approval.
+- Owner chose #25 (UI bindings) and #28 (lifecycle and scene components) next; builders started, both in progress.
