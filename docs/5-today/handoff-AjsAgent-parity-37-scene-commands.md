@@ -14,4 +14,4 @@ The owner switches the main folder to AjsAgent/parity-37-scene-commands and runs
 - Whether the three clashing shortcuts work at all from the keyboard in the owner's layout.
 
 ## The issue numbers
-Parity parent #12. This branch: #37 via pull request #60. Still in review: #40 (#61), #41 (#62), #42 (#63). Waiting on the owner: #46. Follow-ups: #64, #65, #66 (investigate the Console warnings: three nullable warnings in Asset Dragnet, one in PrefabInstanceReplacerTests, and an Account API warning likely from the AI Assistant package).
+Parity parent #12. This branch: #37 via pull request #60. Still in review: #40 (#61), #41 (#62), #42 (#63). Waiting on the owner: #46. Select Source Prefab was dropped at the owner's request (0b7e2a6, Decisions.md); manual steps renumbered, Really Break is now step 11. Follow-ups: #64, #65, #66 (investigate the Console warnings: three nullable warnings in Asset Dragnet, one in PrefabInstanceReplacerTests, and an Account API warning likely from the AI Assistant package).

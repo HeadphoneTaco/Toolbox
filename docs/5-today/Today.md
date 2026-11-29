@@ -133,3 +133,4 @@
 - #60 step 5: Zero Selected worked (owner's editor: Zero Me at 0,0,0, Zero Child world 7,5,5); the handles sat on the cube because the Scene view was in Center mode. Step 5b now explains Center vs Pivot.
 - #60: steps 2d, 8a, 9a, 10a and 10b now say "the Pr37Check instance in the Hierarchy" (owner asked about 9a). Rule saved to memory.
 - #60 steps 9 and 10 reworded so every value names its object ("the Pr37Check instance's Box Collider Size"); step 10 split into a-g with an expected result for the undo.
+- #60: Select Source Prefab dropped (owner's choice; Inspector's Prefab field and Select button already do it). 0b7e2a6; first runs failed the menu-count test (expected 11), fixed to 10; then EditMode 447/448 twice, PlayMode 63/63 twice, editor 0 errors. PR body: step 11 removed, steps renumbered, drop noted; Decisions.md entry.

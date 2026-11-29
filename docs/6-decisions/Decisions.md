@@ -69,3 +69,7 @@ In the searchable pop-up (#18, pull request #53), a typed name counts as a dupli
 ## 2026-11-28: Group and Ungroup Selected leave CoreUtils' shortcuts
 
 During pull request #60's manual check, Ctrl+G opened a clash dialog: in the owner's editor it is also used by Assets/Generate (the AI Assistant package) and ShaderGraph's Node Group, and Ctrl+Shift+G is Unity's own GameObject/Create Empty Parent. The owner chose to move them: Group Selected is now Ctrl+Alt+Shift+G and Ungroup Selected is Alt+Shift+G (eded237), each bound to nothing else in that editor. This departs from CoreUtils parity on purpose. A clean-project shortcut check for every tool is part of #65.
+
+## 2026-11-28: Select Source Prefab is dropped
+
+During pull request #60's manual check, the owner pointed out that Unity's Inspector already does what Select Source Prefab did: clicking a prefab instance's Prefab field highlights the source prefab in the Project window, and the Select button selects it. The owner chose to drop the command rather than keep it for parity. Removed in 0b7e2a6: the menu item, its lookup helper and that helper's test; the menu-count test now expects ten commands.
