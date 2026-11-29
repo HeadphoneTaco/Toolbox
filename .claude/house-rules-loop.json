@@ -1,1 +1,1 @@
-{"feature": "Foundation", "stage": "build", "skip": false, "approvals": [{"stage": "Build plan approved", "name": "Foundation", "at": 1795745458}, {"stage": "Continue from", "name": "AjsAgent/foundation-plan", "at": 1795797374}], "issues": []}
+{"feature": "Foundation", "stage": "build", "skip": false, "approvals": [{"stage": "Build plan approved", "name": "Foundation", "at": 1795745458}, {"stage": "Continue from", "name": "AjsAgent/foundation-plan", "at": 1795797374}], "issues": [], "offered": []}
