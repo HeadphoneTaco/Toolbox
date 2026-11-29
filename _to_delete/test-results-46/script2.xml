@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="15" result="Passed" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.1310945">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="472" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.131095" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1323" name="Toolbox.Core.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a9d1ca8171e476b0d/Library/ScriptAssemblies/Toolbox.Core.Tests.Editor.dll" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.111676" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19152" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1324" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.106046" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1325" name="Core" fullname="Toolbox.Core" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.101884" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1326" name="Tests" fullname="Toolbox.Core.Tests" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.097807" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1327" name="Editor" fullname="Toolbox.Core.Tests.Editor" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.093586" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1279" name="StringUtilsTests" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.083819" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1283" name="AggregateToString_JoinsWithSeparatorPrependAndAppend" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.AggregateToString_JoinsWithSeparatorPrependAndAppend" methodname="AggregateToString_JoinsWithSeparatorPrependAndAppend" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1122275100" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.024450" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1284" name="ContainsRegex_FindsMatches" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ContainsRegex_FindsMatches" methodname="ContainsRegex_FindsMatches" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="180142641" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.002735" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1280" name="ContainsSafe_HonoursComparisonAndEmptySearch" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ContainsSafe_HonoursComparisonAndEmptySearch" methodname="ContainsSafe_HonoursComparisonAndEmptySearch" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1397340271" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.000596" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1293" name="FromCamel_AddsSpacesBeforeCapsAndDigits" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.FromCamel_AddsSpacesBeforeCapsAndDigits" methodname="FromCamel_AddsSpacesBeforeCapsAndDigits" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="126471282" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.003780" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1281" name="IsNullOrEmpty_ReportsNullAndEmpty" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.IsNullOrEmpty_ReportsNullAndEmpty" methodname="IsNullOrEmpty_ReportsNullAndEmpty" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1231229155" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.000505" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1288" name="ObsoleteForwards_ReturnSameResultAsNewMethods" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ObsoleteForwards_ReturnSameResultAsNewMethods" methodname="ObsoleteForwards_ReturnSameResultAsNewMethods" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1171104928" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.004611" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1287" name="ReplaceAll_WithComparison_ReplacesEveryOccurrence" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ReplaceAll_WithComparison_ReplacesEveryOccurrence" methodname="ReplaceAll_WithComparison_ReplacesEveryOccurrence" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="2001772713" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.000282" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1285" name="ReplaceRegex_ReplacesAllMatchesAndSupportsGroups" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ReplaceRegex_ReplacesAllMatchesAndSupportsGroups" methodname="ReplaceRegex_ReplacesAllMatchesAndSupportsGroups" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="695587858" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.003298" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1282" name="SplitNonEmpty_ByString_DropsEmptyEntries" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.SplitNonEmpty_ByString_DropsEmptyEntries" methodname="SplitNonEmpty_ByString_DropsEmptyEntries" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1012857594" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.001225" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1286" name="SplitRegex_SplitsOnPattern" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.SplitRegex_SplitsOnPattern" methodname="SplitRegex_SplitsOnPattern" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1645380071" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.000710" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="ToCamel_HandlesSymbolsAndFirstLower" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ToCamel_HandlesSymbolsAndFirstLower" methodname="ToCamel_HandlesSymbolsAndFirstLower" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="773909059" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.001439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1290" name="ToCapitalized_CapitalizesEachWord" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ToCapitalized_CapitalizesEachWord" methodname="ToCapitalized_CapitalizesEachWord" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1227280066" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.000265" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1289" name="ToSpacedName_SplitsCamelCaseAndDropsNumbersAndSingles" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ToSpacedName_SplitsCamelCaseAndDropsNumbersAndSingles" methodname="ToSpacedName_SplitsCamelCaseAndDropsNumbersAndSingles" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1011844650" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.003033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1291" name="ToTitleCase_KeepsSmallWordsLower" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ToTitleCase_KeepsSmallWordsLower" methodname="ToTitleCase_KeepsSmallWordsLower" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="1952359512" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.002565" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1292" name="ToUnderscored_And_ToKebab_KeepEveryLetter" fullname="Toolbox.Core.Tests.Editor.StringUtilsTests.ToUnderscored_And_ToKebab_KeepEveryLetter" methodname="ToUnderscored_And_ToKebab_KeepEveryLetter" classname="Toolbox.Core.Tests.Editor.StringUtilsTests" runstate="Runnable" seed="38363819" result="Passed" start-time="2026-11-29 05:08:26Z" end-time="2026-11-29 05:08:26Z" duration="0.002877" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
