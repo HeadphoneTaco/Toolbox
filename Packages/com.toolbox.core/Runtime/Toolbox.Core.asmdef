@@ -1,7 +1,9 @@
 {
   "name": "Toolbox.Core",
   "rootNamespace": "Toolbox.Core",
-  "references": [],
+  "references": [
+    "Unity.InputSystem"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
