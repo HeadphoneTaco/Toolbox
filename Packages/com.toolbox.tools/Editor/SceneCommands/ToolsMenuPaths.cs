@@ -17,8 +17,10 @@ namespace Toolbox.Tools.Editor
         public const int CommandPriority = 200;
 
         // Shortcut characters: % is Ctrl, # is Shift, & is Alt.
-        public const string Group = Root + "/Group Selected %g";
-        public const string Ungroup = Root + "/Ungroup Selected %#g";
+        // Group and Ungroup moved off CoreUtils' Ctrl+G and Ctrl+Shift+G, which clash with Unity's Create Empty
+        // Parent, Shader Graph and the AI Assistant's Generate (owner's decision, 2026-11-28).
+        public const string Group = Root + "/Group Selected %#&g";
+        public const string Ungroup = Root + "/Ungroup Selected #&g";
         public const string Zero = Root + "/Zero Selected %#z";
         public const string ZeroToCenter = Root + "/Zero Selected To Children Center";
         public const string SortSiblings = Root + "/Sort Siblings";
