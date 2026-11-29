@@ -97,12 +97,6 @@ namespace Toolbox.Tools.Editor
             return broken;
         }
 
-        /// <summary>The source prefab asset object of an instance object, or null when it is not an instance.</summary>
-        public static Object? FindSourcePrefab(GameObject? instance)
-        {
-            return IsInstance(instance) ? PrefabUtility.GetCorrespondingObjectFromSource(instance) : null;
-        }
-
         /// <summary>
         /// Reverts the transform overrides of each target and every transform below it, inactive ones included,
         /// leaving other overrides alone. Transforms that are not in a prefab instance are skipped.

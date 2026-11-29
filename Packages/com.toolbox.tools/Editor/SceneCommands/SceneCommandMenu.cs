@@ -90,22 +90,6 @@ namespace Toolbox.Tools.Editor
             }
         }
 
-        [MenuItem(ToolsMenuPaths.SelectSourcePrefab, true, ToolsMenuPaths.Priority)]
-        private static bool CanSelectSourcePrefab() => AnyInstance;
-
-        [MenuItem(ToolsMenuPaths.SelectSourcePrefab, false, ToolsMenuPaths.Priority)]
-        private static void SelectSourcePrefab()
-        {
-            Object? prefab = PrefabCommands.FindSourcePrefab(Selection.activeGameObject);
-            if (prefab == null)
-            {
-                return;
-            }
-
-            Selection.activeObject = prefab;
-            EditorGUIUtility.PingObject(prefab);
-        }
-
         [MenuItem(ToolsMenuPaths.ResetChildTransformOverrides, true, ToolsMenuPaths.Priority)]
         private static bool CanResetOverrides() => AnyInstance;
 

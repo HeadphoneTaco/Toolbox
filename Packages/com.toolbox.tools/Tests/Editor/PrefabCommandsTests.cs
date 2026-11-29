@@ -123,15 +123,6 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void FindSourcePrefab_ReturnsTheAssetForAnInstanceAndNullOtherwise()
-        {
-            GameObject instance = MakePrefabInstance();
-            Assert.AreSame(LoadPrefabAsset(), PrefabCommands.FindSourcePrefab(instance));
-            Assert.IsNull(PrefabCommands.FindSourcePrefab(Make("Plain")));
-            Assert.IsNull(PrefabCommands.FindSourcePrefab(null));
-        }
-
-        [Test]
         public void ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly()
         {
             GameObject instance = MakePrefabInstance();
@@ -179,13 +170,13 @@ namespace Toolbox.Tools.Tests.Editor
                 .Select(a => a.menuItem)
                 .ToList();
 
-            Assert.AreEqual(11 * 2 - 1, paths.Count, "ten commands with a validator, plus Save without one");
+            Assert.AreEqual(10 * 2 - 1, paths.Count, "nine commands with a validator, plus Save without one");
             string[] constants = typeof(ToolsMenuPaths)
                 .GetFields(BindingFlags.Static | BindingFlags.Public)
                 .Where(f => f.IsLiteral && f.FieldType == typeof(string) && f.Name != "Root")
                 .Select(f => (string)f.GetRawConstantValue()!)
                 .ToArray();
-            Assert.AreEqual(11, constants.Length);
+            Assert.AreEqual(10, constants.Length);
             foreach (string path in paths)
             {
                 Assert.Contains(path, constants);
