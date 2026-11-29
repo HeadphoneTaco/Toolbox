@@ -14,4 +14,4 @@ Support the owner through #59's steps 1 to 12. After the merge: close #38 with t
 - The rewritten manual checks were compared by script and spot-read for #8 and #11; #49 to #57 were not read line by line by me.
 
 ## The issue numbers
-Parity parent #12. This branch: #38 via pull request #59. In review: #37 (#60), #40 (#61), #41 (#62), #42 (#63). Waiting on the owner: #46. Closed this session: #36.
+Parity parent #12. This branch: #38 via pull request #59. Follow-up asked by the owner (2026-11-28): #64, let a folder be dragged onto the Save Folder field; it waits for #59 to merge. In review: #37 (#60), #40 (#61), #41 (#62), #42 (#63). Waiting on the owner: #46. Closed this session: #36.
