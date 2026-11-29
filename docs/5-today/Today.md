@@ -118,3 +118,4 @@
 - #58 steps 5 and 6 reworded: to undo in Edit > Undo History, click the entry just below the action (clicking the action itself redoes it). Owner's screenshot confirms the redo order is fixed.
 - #58 undo wording fixed again: "below" depends on the Undo History order setting, so steps 5 and 6 now say "the entry recorded just before" and name both orders.
 - Manual checks of #58 to #63 rewritten with lettered sub-steps (owner's request). Fixed: #58 step 6 after redo, #62 "top entry", #63 B/B1 path. Format saved to memory for later PRs.
+- #58 merged (8d75ffb); #36 closed with evidence and label. Owner switched the main folder to master themselves. Owner asked: lettered steps on all older PRs and no Claude Code footer line on any PR. Footer removed from #58 to #63 (no comments had it); two helpers are rewriting #8, #11, #49 to #57. Notes stay on the plan branch only now that master tracks docs/5-today.
