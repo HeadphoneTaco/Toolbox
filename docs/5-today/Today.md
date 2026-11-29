@@ -115,3 +115,4 @@
 - check-58 worktree removed with the owner's approval; git worktree list now shows only the main folder and plan-docs.
 - #58 redo bug (owner found): Undo then Redo of a replace put C between the Markers. Instance was positioned after Undo registered it; now positioned first, as CoreUtils did (671866d). Two redo tests failed before (20/22) and pass after; EditMode 375/376 twice, PlayMode 63/63 twice. PR body updated with evidence and a redo step.
 - check-58b test copy removed with the owner's approval; git worktree list shows only the main folder and plan-docs.
+- #58 steps 5 and 6 reworded: to undo in Edit > Undo History, click the entry just below the action (clicking the action itself redoes it). Owner's screenshot confirms the redo order is fixed.
