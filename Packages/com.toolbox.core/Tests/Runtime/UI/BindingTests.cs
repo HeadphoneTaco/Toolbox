@@ -215,6 +215,11 @@ namespace Toolbox.Core.Tests.PlayMode
             Assert.AreEqual(1, dropdown.value, "the selection is left alone");
             UnityEngine.TestTools.LogAssert.NoUnexpectedReceived();
 
+            // A null value (a new variable asset, which reads as "--null--") is just as quiet.
+            variable.Value = null!;
+            Assert.AreEqual(1, dropdown.value, "the selection is left alone for null too");
+            UnityEngine.TestTools.LogAssert.NoUnexpectedReceived();
+
             // A real value that is not an option still warns.
             UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Couldn't select dropdown value Ultra"));
             variable.Value = "Ultra";

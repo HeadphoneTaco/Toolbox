@@ -83,10 +83,11 @@ namespace Toolbox.Core
                 return;
             }
 
+            // Nothing to select yet (for example a variable in edit mode before Play sets its value). A null value
+            // reads as "--null--" in ValueString, so check the value itself.
             string current = _variable.ValueString;
-            if (string.IsNullOrEmpty(current))
+            if (_variable.BoxedValue == null || string.IsNullOrEmpty(current))
             {
-                // Nothing to select yet (for example a variable in edit mode before Play sets its value).
                 return;
             }
 
