@@ -156,3 +156,4 @@
 - #34 built (b2e034e), results checked (EditMode 493/494 twice, PlayMode 63/63 twice, 12 new tests passed), PR #76 opened, #34 needs review. #20 builder still running.
 - Building paused by the owner. #20 builder stopped after committing 6b52698 (58 files, untested); branch pushed to GitHub. #76 (#34) waits for the owner's check. Handoff note for #20 added.
 - Building resumed. #20's tests running in its copy (never ran before the pause); its GetOrCreate fix and test confirmed in the code. Builder started on #43 (Create C# Editor Script), labelled in progress; it stays under Assets > Create (Decisions.md).
+- #20 tests: EditMode 493/496 (2 watcher tests fail, both runs), PlayMode 63/63. Builder sent back to fix the watcher.
