@@ -177,3 +177,4 @@
 - #79 merged (efb8f60); #28 closed with evidence and label. #28 builder worktree removed (owner asked). Master merged into #80's branch (f9b6aab; asmdef conflict resolved keeping UnityEngine.UI, Unity.TextMeshPro, Unity.InputSystem); tests running in the #25 builder worktree.
 - #80 set up: merge f9b6aab pushed (asmdef kept all three references); EditMode 532/533 twice, PlayMode 125/125 twice, 0 compile errors; PR body's overlap note marked resolved; still MERGEABLE; branch released.
 - #80: owner's check showed an empty-value warning from DropDownBinding in edit mode; owner chose to quiet it. Fixed (empty value selects nothing, real missing value still warns) with a test; EditMode 532/533 twice, PlayMode 126/126 twice; pushed; PR body has a fix section.
+- #80: the first quiet fix missed a null value (reads as --null--); now checks BoxedValue, test covers null; EditMode 532/533 twice, PlayMode 126/126 twice; pushed; PR body updated.
