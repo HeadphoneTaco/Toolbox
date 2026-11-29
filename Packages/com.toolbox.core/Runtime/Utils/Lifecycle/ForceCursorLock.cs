@@ -15,8 +15,17 @@ namespace Toolbox.Core
         [SerializeField, FormerlySerializedAs("m_EnableWhenLockedList")] private Behaviour[] _enableWhenLockedList = new Behaviour[0];
 
         private bool _locked = true;
+        private bool _wasFocused;
+        private bool? _applied;
 
+        /// <summary>Test hook: replaces the real cursor state when set.</summary>
+        internal bool? RealLockOverride { get; set; }
+
+        /// <summary>The wish to lock the cursor (toggled by the key). The cursor may not be locked yet.</summary>
         public bool IsLocked => _locked;
+
+        /// <summary>True only when Unity reports the cursor locked and the application has focus.</summary>
+        public bool IsReallyLocked => RealLockOverride ?? (Cursor.lockState == CursorLockMode.Locked && Application.isFocused);
 
         /// <summary>Behaviours that are enabled only while the cursor is locked.</summary>
         public Behaviour[] EnableWhenLockedList
@@ -27,7 +36,9 @@ namespace Toolbox.Core
 
         private void OnEnable()
         {
-            Apply();
+            _wasFocused = Application.isFocused;
+            Request();
+            Sync(true);
         }
 
         private void LateUpdate()
@@ -37,19 +48,42 @@ namespace Toolbox.Core
             {
                 Toggle();
             }
+
+            // Ask again when the window regains focus, since Unity frees the cursor when focus is lost.
+            bool focused = Application.isFocused;
+            if (focused && !_wasFocused && _locked)
+            {
+                Request();
+            }
+
+            _wasFocused = focused;
+            Sync(false);
         }
 
-        /// <summary>Flips between locked and free and updates the cursor and the listed behaviours.</summary>
+        /// <summary>Flips the wish to lock or free the cursor and updates the cursor and the listed behaviours.</summary>
         public void Toggle()
         {
             _locked = !_locked;
-            Apply();
+            Request();
+            Sync(true);
         }
 
-        private void Apply()
+        private void Request()
         {
             Cursor.lockState = _locked ? CursorLockMode.Locked : CursorLockMode.None;
-            Cursor.visible = !_locked;
+        }
+
+        // The listed behaviours follow the real cursor state, updated only when it changes.
+        private void Sync(bool force)
+        {
+            bool real = _locked && IsReallyLocked;
+            if (!force && _applied == real)
+            {
+                return;
+            }
+
+            _applied = real;
+            Cursor.visible = !real;
 
             if (_enableWhenLockedList == null)
             {
@@ -60,7 +94,7 @@ namespace Toolbox.Core
             {
                 if (behaviour)
                 {
-                    behaviour.enabled = _locked;
+                    behaviour.enabled = real;
                 }
             }
         }

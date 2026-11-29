@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
@@ -28,17 +29,54 @@ namespace Toolbox.Core.Tests.PlayMode
             Cursor.visible = true;
         }
 
-        [Test]
-        public void ForceCursorLock_StartsLocked_ToggleFlipsListedBehaviours()
+        private ForceCursorLock MakeLock(bool? realLock, out Animator listed)
         {
             _go = new GameObject("cursor");
             _go.SetActive(false);
             ForceCursorLock lockComponent = _go.AddComponent<ForceCursorLock>();
-            Animator listed = _go.AddComponent<Animator>();
+            listed = _go.AddComponent<Animator>();
             lockComponent.EnableWhenLockedList = new Behaviour[] { listed, null };
+            lockComponent.RealLockOverride = realLock;
+            return lockComponent;
+        }
+
+        [Test]
+        public void ForceCursorLock_WishIsLocked_ButCursorNotReallyLocked_ListedStaysDisabled()
+        {
+            ForceCursorLock lockComponent = MakeLock(false, out Animator listed);
 
             _go.SetActive(true);
-            Assert.IsTrue(lockComponent.IsLocked);
+
+            Assert.IsTrue(lockComponent.IsLocked, "the wish to lock is on");
+            Assert.IsFalse(lockComponent.IsReallyLocked);
+            Assert.IsFalse(listed.enabled, "not enabled before the cursor is really locked");
+            Assert.IsTrue(Cursor.visible);
+        }
+
+        [UnityTest]
+        public IEnumerator ForceCursorLock_ListedBehavioursFollowTheRealState()
+        {
+            ForceCursorLock lockComponent = MakeLock(false, out Animator listed);
+            _go.SetActive(true);
+            yield return null;
+            Assert.IsFalse(listed.enabled);
+
+            lockComponent.RealLockOverride = true;
+            yield return null;
+            Assert.IsTrue(listed.enabled, "enabled once the cursor is really locked");
+            Assert.IsFalse(Cursor.visible);
+
+            lockComponent.RealLockOverride = false;
+            yield return null;
+            Assert.IsFalse(listed.enabled, "disabled when Unity frees the cursor by itself");
+            Assert.IsTrue(lockComponent.IsLocked, "the wish is unchanged");
+        }
+
+        [Test]
+        public void ForceCursorLock_Toggle_FreesTheListedEvenWhileReallyLocked_AndRelocks()
+        {
+            ForceCursorLock lockComponent = MakeLock(true, out Animator listed);
+            _go.SetActive(true);
             Assert.IsTrue(listed.enabled);
 
             lockComponent.Toggle();
@@ -49,7 +87,6 @@ namespace Toolbox.Core.Tests.PlayMode
             lockComponent.Toggle();
             Assert.IsTrue(lockComponent.IsLocked);
             Assert.IsTrue(listed.enabled);
-            Assert.IsFalse(Cursor.visible);
         }
 
         [Test]
