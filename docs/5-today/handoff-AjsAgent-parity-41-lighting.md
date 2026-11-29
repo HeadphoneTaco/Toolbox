@@ -14,4 +14,4 @@ The owner switches the main folder from AjsAgent/parity-40-resaver (merged) to A
 - That a single undo in step 6b restores every pasted value (the automated test checks one undo step, but not every value the owner will look at).
 
 ## The issue numbers
-Parity parent #12. This branch: #41 via pull request #62. Still in review: #42 (#63). Waiting on the owner: #46. Follow-ups: #64, #65, #66.
+Parity parent #12. This branch: #41 via pull request #62. Still in review: #42 (#63). Waiting on the owner: #46. Follow-ups: #64, #65, #66, #67 (name the source and target scenes in the Copy and Paste Lighting Settings menu items; owner's request, waits for #62).

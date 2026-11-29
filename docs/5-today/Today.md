@@ -144,3 +144,4 @@
 - #62 set up: master merged (4c7d6a4, no conflicts), EditMode 470/471 twice, PlayMode 63/63 twice; check-62 detached. Manual steps reworded (hex colours, Basic (URP) template, exact naming, Undo History, clean-up). Handoff note added.
 - #62 step 2e: Ambient Color uses Unity's HDR picker, which has no hex field; steps now give R, G, B values (fog keeps hex as an option).
 - #62 step 8a reworded: Window > Rendering is where CoreUtils put the lighting items; the step checks nothing was left there. Owner's screenshot shows it passes.
+- Owner asked for #67: the Copy and Paste Lighting Settings menu items should name their scenes. Unity menu names are fixed at compile time, so the issue lists options to show the owner first.
