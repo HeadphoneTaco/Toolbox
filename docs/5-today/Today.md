@@ -145,3 +145,4 @@
 - #62 step 2e: Ambient Color uses Unity's HDR picker, which has no hex field; steps now give R, G, B values (fog keeps hex as an option).
 - #62 step 8a reworded: Window > Rendering is where CoreUtils put the lighting items; the step checks nothing was left there. Owner's screenshot shows it passes.
 - Owner asked for #67: the Copy and Paste Lighting Settings menu items should name their scenes. Unity menu names are fixed at compile time, so the issue lists options to show the owner first.
+- #62 merged (00d6a94); #41 closed with evidence and label. Owner asked for separate menu wording issues: #68 Apply Selected Overrides, #69 Group Selected Objects, #70 Revert Selected Overrides, #71 Sort Siblings depth (one level today; options to show), #72 Ungroup Selected Objects, #73 Zero Selected Objects, #74 Zero Selected Objects To Children Center. Test copy check-62 still present; ask the owner.
