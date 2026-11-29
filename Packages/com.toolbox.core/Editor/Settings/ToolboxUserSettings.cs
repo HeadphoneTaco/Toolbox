@@ -10,10 +10,18 @@ namespace Toolbox.Core.Editor
     {
         [SerializeField] private bool _logAssetImports;
 
+        [SerializeField] private bool _disableAssetBucketScanning;
+
         public bool LogAssetImports
         {
             get => _logAssetImports;
             set => _logAssetImports = value;
+        }
+
+        public bool DisableAssetBucketScanning
+        {
+            get => _disableAssetBucketScanning;
+            set => _disableAssetBucketScanning = value;
         }
 
         public void SaveSettings()
