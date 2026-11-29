@@ -52,7 +52,8 @@ namespace Toolbox.Tools.Editor
 
         /// <summary>
         /// Renders the camera at width x height x multiplier. The camera's target texture, clear flags and
-        /// background are put back afterwards, and the temporary render texture is released.
+        /// background are put back afterwards, and the temporary render texture is released. A transparent shot
+        /// renders with the camera's URP post-processing switched off, because it would replace the alpha.
         /// </summary>
         public static Texture2D Render(Camera camera, ScreenshotOptions options)
         {
@@ -68,6 +69,7 @@ namespace Toolbox.Tools.Editor
             CameraClearFlags previousFlags = camera.clearFlags;
             Color previousBackground = camera.backgroundColor;
             RenderTexture? previousActive = RenderTexture.active;
+            PostProcessingSwitch? postProcessing = options.Transparent ? PostProcessingSwitch.Find(camera) : null;
             RenderTexture rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32) { name = TempTextureName };
             try
             {
@@ -77,6 +79,9 @@ namespace Toolbox.Tools.Editor
                     clear.a = 0f;
                     camera.clearFlags = CameraClearFlags.SolidColor;
                     camera.backgroundColor = clear;
+
+                    // URP's post-processing writes alpha 1 everywhere, so a transparent shot renders without it.
+                    postProcessing?.Set(false);
                 }
 
                 camera.targetTexture = rt;
@@ -92,6 +97,7 @@ namespace Toolbox.Tools.Editor
                 camera.targetTexture = previousTarget;
                 camera.clearFlags = previousFlags;
                 camera.backgroundColor = previousBackground;
+                postProcessing?.Restore();
                 RenderTexture.active = previousActive;
                 rt.Release();
                 UnityEngine.Object.DestroyImmediate(rt);

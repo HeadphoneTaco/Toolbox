@@ -90,6 +90,41 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void Render_Transparent_WithUrpPostProcessingOn_KeepsAlphaAndRestoresPostProcessing()
+        {
+            Type? dataType = FindType("UnityEngine.Rendering.Universal.UniversalAdditionalCameraData");
+            if (dataType == null)
+            {
+                Assert.Ignore("URP is not installed in this project, so there is no post-processing to switch.");
+            }
+
+            Component data = _go!.GetComponent(dataType!) ?? _go.AddComponent(dataType!);
+            System.Reflection.PropertyInfo post = dataType!.GetProperty("renderPostProcessing")!;
+            post.SetValue(data, true);
+
+            Texture2D shot = ScreenshotCapture.Render(_camera!, Options(16, 16, 1, true));
+            float alpha = shot.GetPixel(8, 8).a;
+            UnityEngine.Object.DestroyImmediate(shot);
+
+            Assert.AreEqual(0f, alpha, 0.01f, "post-processing replaced the transparent background");
+            Assert.IsTrue((bool)post.GetValue(data), "post-processing must be switched back on after the shot");
+        }
+
+        private static Type? FindType(string fullName)
+        {
+            foreach (System.Reflection.Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                Type? type = assembly.GetType(fullName);
+                if (type != null)
+                {
+                    return type;
+                }
+            }
+
+            return null;
+        }
+
+        [Test]
         public void Render_Opaque_BackgroundPixelIsCameraColour()
         {
             Texture2D shot = ScreenshotCapture.Render(_camera!, Options(16, 16, 1));
