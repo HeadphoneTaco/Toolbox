@@ -89,40 +89,6 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void BreakInstances_MakesPlainObjectsInPlaceAndKeepsThem()
-        {
-            GameObject parent = Make("Parent");
-            Make("Before", Vector3.zero, parent.transform);
-            GameObject instance = MakePrefabInstance();
-            instance.transform.SetParent(parent.transform, false);
-            instance.SetActive(false);
-            string name = instance.name;
-            Make("After", Vector3.zero, parent.transform);
-
-            List<GameObject> broken = PrefabCommands.BreakInstances(G(instance.transform.Find("Child").gameObject));
-
-            Assert.AreEqual(1, broken.Count);
-            Assert.AreSame(instance, broken[0]);
-            Assert.IsFalse(PrefabUtility.IsPartOfPrefabInstance(instance));
-            Assert.IsFalse(PrefabUtility.IsPartOfPrefabInstance(instance.transform.Find("Child")));
-            Assert.AreEqual(1, instance.transform.GetSiblingIndex());
-            Assert.AreEqual(name, instance.name);
-            Assert.IsFalse(instance.activeSelf);
-        }
-
-        [Test]
-        public void BreakInstances_IsOneUndoStep()
-        {
-            GameObject instance = MakePrefabInstance();
-            Undo.IncrementCurrentGroup();
-
-            PrefabCommands.BreakInstances(G(instance));
-            Undo.PerformUndo();
-
-            Assert.IsTrue(PrefabUtility.IsPartOfPrefabInstance(instance));
-        }
-
-        [Test]
         public void ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly()
         {
             GameObject instance = MakePrefabInstance();
@@ -170,13 +136,13 @@ namespace Toolbox.Tools.Tests.Editor
                 .Select(a => a.menuItem)
                 .ToList();
 
-            Assert.AreEqual(10 * 2 - 1, paths.Count, "nine commands with a validator, plus Save without one");
+            Assert.AreEqual(9 * 2 - 1, paths.Count, "eight commands with a validator, plus Save without one");
             string[] constants = typeof(ToolsMenuPaths)
                 .GetFields(BindingFlags.Static | BindingFlags.Public)
                 .Where(f => f.IsLiteral && f.FieldType == typeof(string) && f.Name != "Root")
                 .Select(f => (string)f.GetRawConstantValue()!)
                 .ToArray();
-            Assert.AreEqual(10, constants.Length);
+            Assert.AreEqual(9, constants.Length);
             foreach (string path in paths)
             {
                 Assert.Contains(path, constants);

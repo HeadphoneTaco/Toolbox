@@ -26,7 +26,6 @@ namespace Toolbox.Tools.Editor
         public const string SortSiblings = Root + "/Sort Siblings";
         public const string Apply = Root + "/Apply Selected %#a";
         public const string Revert = Root + "/Revert Selected";
-        public const string BreakPrefab = Root + "/Really Break Prefab Instance";
         public const string ResetChildTransformOverrides = Root + "/Reset Child Transform Overrides";
         public const string SaveProject = Root + "/Save Project Shortcut %&#s";
     }

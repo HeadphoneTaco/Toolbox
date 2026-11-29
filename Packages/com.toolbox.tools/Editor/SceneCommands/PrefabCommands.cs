@@ -77,27 +77,6 @@ namespace Toolbox.Tools.Editor
         }
 
         /// <summary>
-        /// Unpacks each target's outermost prefab instance completely (nested prefabs too) so it is plain scene
-        /// objects. The objects stay the same, so references and hierarchy position are kept.
-        /// </summary>
-        /// <returns>The roots that were unpacked.</returns>
-        public static List<GameObject> BreakInstances(IEnumerable<GameObject?> targets)
-        {
-            Undo.IncrementCurrentGroup();
-            int undoGroup = Undo.GetCurrentGroup();
-
-            List<GameObject> broken = OutermostRoots(targets);
-            foreach (GameObject root in broken)
-            {
-                PrefabUtility.UnpackPrefabInstance(root, PrefabUnpackMode.Completely, InteractionMode.UserAction);
-            }
-
-            Undo.SetCurrentGroupName("Really Break Prefab Instance");
-            Undo.CollapseUndoOperations(undoGroup);
-            return broken;
-        }
-
-        /// <summary>
         /// Reverts the transform overrides of each target and every transform below it, inactive ones included,
         /// leaving other overrides alone. Transforms that are not in a prefab instance are skipped.
         /// </summary>

@@ -78,18 +78,6 @@ namespace Toolbox.Tools.Editor
         [MenuItem(ToolsMenuPaths.Revert, false, ToolsMenuPaths.Priority)]
         private static void Revert() => PrefabCommands.Revert(SelectedObjects);
 
-        [MenuItem(ToolsMenuPaths.BreakPrefab, true, ToolsMenuPaths.Priority)]
-        private static bool CanBreakPrefab() => AnyInstance;
-
-        [MenuItem(ToolsMenuPaths.BreakPrefab, false, ToolsMenuPaths.Priority)]
-        private static void BreakPrefab()
-        {
-            foreach (GameObject root in PrefabCommands.BreakInstances(SelectedObjects))
-            {
-                Debug.Log($"We broke {root.name} for realsies.", root);
-            }
-        }
-
         [MenuItem(ToolsMenuPaths.ResetChildTransformOverrides, true, ToolsMenuPaths.Priority)]
         private static bool CanResetOverrides() => AnyInstance;
 
