@@ -73,3 +73,7 @@ During pull request #60's manual check, Ctrl+G opened a clash dialog: in the own
 ## 2026-11-28: Select Source Prefab is dropped
 
 During pull request #60's manual check, the owner pointed out that Unity's Inspector already does what Select Source Prefab did: clicking a prefab instance's Prefab field highlights the source prefab in the Project window, and the Select button selects it. The owner chose to drop the command rather than keep it for parity. Removed in 0b7e2a6: the menu item, its lookup helper and that helper's test; the menu-count test now expects ten commands.
+
+## 2026-11-28: Really Break Prefab Instance is dropped
+
+During pull request #60's manual check, the owner compared it with Unity's own Prefab menu. The rebuilt command called the same function as Prefab > Unpack Completely; its only extra was starting from any object inside the prefab (Unity offers Unpack only on the outermost prefab root). The check also found its undo entry was named "Unpack Prefab instance" rather than its own name. The owner chose to drop it. Removed in 28b1752 with its two tests; the menu-count test now expects nine commands.
