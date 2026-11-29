@@ -84,6 +84,12 @@ namespace Toolbox.Core
             }
 
             string current = _variable.ValueString;
+            if (string.IsNullOrEmpty(current))
+            {
+                // Nothing to select yet (for example a variable in edit mode before Play sets its value).
+                return;
+            }
+
             int index = _dropdown.options.IndexOf(o => o.text.Equals(current, StringComparison.OrdinalIgnoreCase));
             if (index >= 0)
             {

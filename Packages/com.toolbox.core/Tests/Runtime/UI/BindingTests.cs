@@ -206,6 +206,21 @@ namespace Toolbox.Core.Tests.PlayMode
         }
 
         [Test]
+        public void Dropdown_EmptyVariableValue_StaysQuiet_MissingValueWarns()
+        {
+            (GameVariableString variable, TMP_Dropdown dropdown, DropDownBinding _) = MakeDropdown();
+
+            // An empty value (a variable not set yet, as in edit mode) selects nothing and logs nothing.
+            variable.Value = string.Empty;
+            Assert.AreEqual(1, dropdown.value, "the selection is left alone");
+            UnityEngine.TestTools.LogAssert.NoUnexpectedReceived();
+
+            // A real value that is not an option still warns.
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Couldn't select dropdown value Ultra"));
+            variable.Value = "Ultra";
+        }
+
+        [Test]
         public void Dropdown_ChoosingAnOptionSetsVariable()
         {
             (GameVariableString variable, TMP_Dropdown dropdown, DropDownBinding _) = MakeDropdown();
