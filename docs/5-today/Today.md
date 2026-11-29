@@ -167,3 +167,4 @@
 - Owner chose #25 (UI bindings) and #28 (lifecycle and scene components) next; builders started, both in progress.
 - #28 built (6d92cd4), results checked (EditMode 520/521 twice, PlayMode 83/83 twice), steps 1c/3c/3d/4a reworded, PR #79 opened, #28 needs review. #25 builder still running; watch for a Toolbox.Core.asmdef clash.
 - #25 built (6c358b7 + 4b83127), results checked (clean EditMode 532/533 twice, PlayMode 96/96 twice), PR #80 opened, #25 needs review. #79 and #80 conflict on Toolbox.Core.asmdef references; #80's list is the union; fix whichever merges second. No builders running.
+- #79 step 2: the first two Console lines can swap (slow first frames in Play mode end both helper waits on one frame); the owner's log shows correct orders, pause on/off 2 s apart and trigger events. Step reworded; not a component bug.
