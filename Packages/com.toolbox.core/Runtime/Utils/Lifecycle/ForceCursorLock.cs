@@ -24,8 +24,37 @@ namespace Toolbox.Core
         /// <summary>The wish to lock the cursor (toggled by the key). The cursor may not be locked yet.</summary>
         public bool IsLocked => _locked;
 
-        /// <summary>True only when Unity reports the cursor locked and the application has focus.</summary>
-        public bool IsReallyLocked => RealLockOverride ?? (Cursor.lockState == CursorLockMode.Locked && Application.isFocused);
+        private readonly EditorCursorCapture _capture = new EditorCursorCapture();
+
+        /// <summary>
+        /// True only when the cursor is really captured. In a player: lockState is Locked and the application has
+        /// focus. In the editor lockState just echoes the request, so the Game view must be focused and clicked
+        /// (see <see cref="EditorCursorCapture"/>).
+        /// </summary>
+        public bool IsReallyLocked
+        {
+            get
+            {
+                if (RealLockOverride.HasValue)
+                {
+                    return RealLockOverride.Value;
+                }
+
+#if UNITY_EDITOR
+                return Cursor.lockState == CursorLockMode.Locked && _capture.Captured && IsGameViewFocused();
+#else
+                return Cursor.lockState == CursorLockMode.Locked && Application.isFocused;
+#endif
+            }
+        }
+
+#if UNITY_EDITOR
+        private static bool IsGameViewFocused()
+        {
+            UnityEditor.EditorWindow? window = UnityEditor.EditorWindow.focusedWindow;
+            return window != null && window.GetType().Name == "GameView";
+        }
+#endif
 
         /// <summary>Behaviours that are enabled only while the cursor is locked.</summary>
         public Behaviour[] EnableWhenLockedList
@@ -49,6 +78,13 @@ namespace Toolbox.Core
                 Toggle();
             }
 
+#if UNITY_EDITOR
+            Mouse? mouse = Mouse.current;
+            _capture.Update(
+                IsGameViewFocused(),
+                keyboard != null && keyboard.escapeKey.wasPressedThisFrame,
+                mouse != null && mouse.leftButton.wasPressedThisFrame);
+#else
             // Ask again when the window regains focus, since Unity frees the cursor when focus is lost.
             bool focused = Application.isFocused;
             if (focused && !_wasFocused && _locked)
@@ -57,6 +93,7 @@ namespace Toolbox.Core
             }
 
             _wasFocused = focused;
+#endif
             Sync(false);
         }
 
@@ -65,6 +102,9 @@ namespace Toolbox.Core
         {
             _locked = !_locked;
             Request();
+#if UNITY_EDITOR
+            _capture.Request(_locked, IsGameViewFocused());
+#endif
             Sync(true);
         }
 

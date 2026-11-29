@@ -53,6 +53,18 @@ namespace Toolbox.Core.Tests.PlayMode
             Assert.IsTrue(Cursor.visible);
         }
 
+        [Test]
+        public void ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore()
+        {
+            ForceCursorLock lockComponent = MakeLock(null, out Animator listed);
+            Assert.IsTrue(listed.enabled, "ticked in edit mode");
+
+            _go.SetActive(true);
+
+            Assert.IsFalse(lockComponent.IsReallyLocked, "nothing has clicked a Game view");
+            Assert.IsFalse(listed.enabled);
+        }
+
         [UnityTest]
         public IEnumerator ForceCursorLock_ListedBehavioursFollowTheRealState()
         {
