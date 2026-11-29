@@ -117,3 +117,4 @@
 - check-58b test copy removed with the owner's approval; git worktree list shows only the main folder and plan-docs.
 - #58 steps 5 and 6 reworded: to undo in Edit > Undo History, click the entry just below the action (clicking the action itself redoes it). Owner's screenshot confirms the redo order is fixed.
 - #58 undo wording fixed again: "below" depends on the Undo History order setting, so steps 5 and 6 now say "the entry recorded just before" and name both orders.
+- Manual checks of #58 to #63 rewritten with lettered sub-steps (owner's request). Fixed: #58 step 6 after redo, #62 "top entry", #63 B/B1 path. Format saved to memory for later PRs.
