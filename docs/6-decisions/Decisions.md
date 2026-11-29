@@ -89,3 +89,7 @@ Three CoreUtils string helpers share their names and parameters with methods bui
 ## 2026-11-29: Create C# Editor Script stays under Assets > Create (#43)
 
 The owner's rule puts every rebuilt tool's menu under Tools > Toolbox. Create C# Editor Script is a right-click action on a script in the Project window, and only items under Unity's Assets menu appear in that right-click menu, so moving it would remove the feature. It stays at Assets > Create, as in CoreUtils. Decided by the agent when building resumed; the owner can reverse it.
+
+## 2026-11-29: Force Cursor Lock's key is a real off switch (#28)
+
+In the editor, Escape frees the cursor but a click in the Game view locks it again, while Force Cursor Lock's own key (Caps Lock by default) frees it until the key is pressed again; clicks do not relock. The owner chose to keep this: the key is a deliberate off switch (so menus can be clicked), as in CoreUtils, and Escape is Unity's temporary editor release. Step 4 of pull request #79 explains the difference.
