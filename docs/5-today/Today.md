@@ -161,3 +161,4 @@
 - #20 fixed (a81ffc7: watcher cache rebuilt when a cached bucket is destroyed), EditMode 495/496 twice with watcher tests passing, PlayMode 63/63 twice. PR #78 opened, #20 needs review. Three PRs wait for the owner: #76, #77, #78. No builders running.
 - #76 merged (8d3aa06); #34 closed with evidence and label. #77 and #78 still merge cleanly with the new master (local test merges). Builder worktree for #34 removed with the owner's approval.
 - #77 merged (5da4d19); #43 closed with evidence and label. #78 still merges cleanly with the new master. #43 builder worktree removed with the owner's approval.
+- Owner saw 18 compile warnings after switching to the #78 branch (full recompile). Full list added as a comment on #66 (12 more beyond the 4 already listed, two of them new in #78); PR #78 has a note. No new issue.
