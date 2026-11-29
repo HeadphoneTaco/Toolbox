@@ -16,7 +16,7 @@ UNDER CONSTRUCTION
 
 UNDER CONSTRUCTION
 
-### Option #4: Manual Copy of CoreUtils Folder
+### Option #4: Manual Copy of Toolbox Folder
 
 UNDER CONSTRUCTION
 
@@ -24,9 +24,10 @@ UNDER CONSTRUCTION
 
 UNDER CONSTRUCTION
 
-## Inspiration
+## Credits
 
-Rebuilding [Coreutils](https://github.com/fantabulous-tech/coreutils) from the ground up, updating the tools to work with Unity 6000.3
+[Coreutils](https://github.com/fantabulous-tech/coreutils) Rebuilding this from the ground up, updating the tools to work with Unity 6000.3
+[HouseRules](https://github.com/Ajw2003/AjsClaudeCodeTools) Using this plugin for documentation and subagent auditing
 
 ## License
 
