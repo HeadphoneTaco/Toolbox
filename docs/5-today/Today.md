@@ -140,3 +140,4 @@
 - #61 set up: master merged (9b9cce8, no conflicts), EditMode 460/461 twice, PlayMode 63/63 twice; check-61 detached. Manual steps reworded (named windows and selections, Notepad instead of git in step 4, settings file cleanup in step 9; attrib tested). Handoff note added.
 - #61 steps 6a and 9c now define the project folder (holds Assets, Packages, ProjectSettings; not Assets itself). Rule saved to memory.
 - #61 step 6: PowerShell replaced with File Explorer Properties > Read-only (typing powershell in the address bar did not work for the owner). No terminal left in #61's steps.
+- #61 merged (b5a996a); #40 closed with evidence and label. Test copy check-61 still present; ask the owner.
