@@ -131,3 +131,4 @@
 - #60: Group/Ungroup moved to Ctrl+Alt+Shift+G and Alt+Shift+G (owner's choice, eded237, Decisions.md); EditMode 448/449 twice, PlayMode 63/63 twice. Prefab expectations added to step 2. Issue #65 opened: re-run all manual checks after the rebuild, shortcuts in a clean project.
 - Owner asked for #66: investigate Console warnings (CS8602/CS8604 in DragnetEngine.cs, DragnetMover.cs, PrefabInstanceReplacerTests.cs; Account API warning, likely the AI Assistant package).
 - #60 step 5: Zero Selected worked (owner's editor: Zero Me at 0,0,0, Zero Child world 7,5,5); the handles sat on the cube because the Scene view was in Center mode. Step 5b now explains Center vs Pivot.
+- #60: steps 2d, 8a, 9a, 10a and 10b now say "the Pr37Check instance in the Hierarchy" (owner asked about 9a). Rule saved to memory.
