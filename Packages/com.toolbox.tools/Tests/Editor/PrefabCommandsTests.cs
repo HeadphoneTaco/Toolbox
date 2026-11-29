@@ -1,6 +1,5 @@
 #nullable enable
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
@@ -120,13 +119,6 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void SaveProject_ReturnsTheFolderAboveAssets()
-        {
-            string root = ProjectCommands.SaveProject();
-            Assert.IsTrue(Directory.Exists(Path.Combine(root, "Assets")), root);
-        }
-
-        [Test]
         public void MenuItems_AllUseTheConstantsUnderTheRoot()
         {
             System.Type menu = typeof(SceneCommands).Assembly.GetType("Toolbox.Tools.Editor.SceneCommandMenu")!;
@@ -136,13 +128,13 @@ namespace Toolbox.Tools.Tests.Editor
                 .Select(a => a.menuItem)
                 .ToList();
 
-            Assert.AreEqual(9 * 2 - 1, paths.Count, "eight commands with a validator, plus Save without one");
+            Assert.AreEqual(8 * 2, paths.Count, "eight commands, each with a validator");
             string[] constants = typeof(ToolsMenuPaths)
                 .GetFields(BindingFlags.Static | BindingFlags.Public)
                 .Where(f => f.IsLiteral && f.FieldType == typeof(string) && f.Name != "Root")
                 .Select(f => (string)f.GetRawConstantValue()!)
                 .ToArray();
-            Assert.AreEqual(9, constants.Length);
+            Assert.AreEqual(8, constants.Length);
             foreach (string path in paths)
             {
                 Assert.Contains(path, constants);

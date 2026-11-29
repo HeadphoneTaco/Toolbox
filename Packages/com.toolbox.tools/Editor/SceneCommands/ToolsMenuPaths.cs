@@ -13,9 +13,6 @@ namespace Toolbox.Tools.Editor
         /// <summary>Menu priority of the scene commands. Equal priorities keep them in one block.</summary>
         public const int Priority = 100;
 
-        /// <summary>Menu priority of the project wide command, far enough away to get its own separator.</summary>
-        public const int CommandPriority = 200;
-
         // Shortcut characters: % is Ctrl, # is Shift, & is Alt.
         // Group and Ungroup moved off CoreUtils' Ctrl+G and Ctrl+Shift+G, which clash with Unity's Create Empty
         // Parent, Shader Graph and the AI Assistant's Generate (owner's decision, 2026-11-28).
@@ -27,6 +24,5 @@ namespace Toolbox.Tools.Editor
         public const string Apply = Root + "/Apply Selected %#a";
         public const string Revert = Root + "/Revert Selected";
         public const string ResetChildTransformOverrides = Root + "/Reset Child Transform Overrides";
-        public const string SaveProject = Root + "/Save Project Shortcut %&#s";
     }
 }

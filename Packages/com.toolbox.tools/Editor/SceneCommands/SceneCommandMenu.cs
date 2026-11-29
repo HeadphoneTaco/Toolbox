@@ -83,8 +83,5 @@ namespace Toolbox.Tools.Editor
 
         [MenuItem(ToolsMenuPaths.ResetChildTransformOverrides, false, ToolsMenuPaths.Priority)]
         private static void ResetOverrides() => PrefabCommands.ResetTransformOverrides(SelectedTransforms);
-
-        [MenuItem(ToolsMenuPaths.SaveProject, false, ToolsMenuPaths.CommandPriority)]
-        private static void SaveProject() => ProjectCommands.SaveProject();
     }
 }
