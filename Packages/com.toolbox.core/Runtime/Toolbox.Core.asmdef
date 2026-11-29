@@ -1,7 +1,11 @@
 {
   "name": "Toolbox.Core",
   "rootNamespace": "Toolbox.Core",
-  "references": [],
+  "references": [
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
