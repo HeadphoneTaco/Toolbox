@@ -17,7 +17,7 @@ namespace Toolbox.Core.Editor
 
         public ToolboxSettingsProvider() : base(SettingsPath, SettingsScope.Project)
         {
-            keywords = new[] { "Toolbox", "Log asset imports" };
+            keywords = new[] { "Toolbox", "Log asset imports", "Asset bucket scanning" };
         }
 
         /// <summary>Adds a builder that fills the "Shared" section (saved with the project).</summary>
@@ -55,6 +55,10 @@ namespace Toolbox.Core.Editor
             Toggle logImports = new Toggle("Log asset imports") { value = ToolboxSettings.LogAssetImports };
             logImports.RegisterValueChangedCallback(evt => ToolboxSettings.LogAssetImports = evt.newValue);
             machine.Add(logImports);
+            Toggle disableScanning = new Toggle("Disable asset bucket scanning") { value = ToolboxSettings.DisableAssetBucketScanning };
+            disableScanning.tooltip = "When on, asset buckets no longer refill themselves when files change. Force Refresh on a bucket still works.";
+            disableScanning.RegisterValueChangedCallback(evt => ToolboxSettings.DisableAssetBucketScanning = evt.newValue);
+            machine.Add(disableScanning);
             foreach (Action<VisualElement> build in _machineSections)
             {
                 build(machine);

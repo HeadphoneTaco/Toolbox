@@ -13,6 +13,7 @@ namespace Toolbox.Core
         EventInt,
         EventString,
         EventObject = 10,
-        VariableObject
+        VariableObject,
+        Bucket
     }
 }
