@@ -81,3 +81,7 @@ During pull request #60's manual check, the owner compared it with Unity's own P
 ## 2026-11-28: Save Project Shortcut is dropped
 
 During pull request #60's manual check, the owner asked how it differed from Unity's File > Save Project. The rebuilt command called AssetDatabase.SaveAssets (the asset save) and logged a Console line; its only real addition was the Ctrl+Alt+Shift+S shortcut, and Unity's own Save Project can be bound to a key in the Shortcut Manager. Whether Unity's Save Project also writes project settings stayed unverified (its menu item is in native code, and the Unity manual page returned 404). The owner chose to drop it. Removed in 839cd25 with ProjectCommands.cs and its test; the menu-count test now expects eight commands.
+
+## 2026-11-28: CoreUtils string helpers are renamed (#46, option 1)
+
+Three CoreUtils string helpers share their names and parameters with methods built into Unity 6's .NET, so `text.Split("x")` and similar calls quietly run the built-in method. The owner chose option 1: rename them to `SplitNonEmpty`, `ContainsSafe` and `ReplaceAll`, and keep the old names as thin forwards marked `[Obsolete]` that point to the new names. This replaces parity ledger K3's default (keep the names, call them by class name). The owner also chose to build only #46 next, then stop for the x64 VM check at the end of round 2.
