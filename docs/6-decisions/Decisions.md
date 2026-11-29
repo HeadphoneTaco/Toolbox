@@ -85,3 +85,7 @@ During pull request #60's manual check, the owner asked how it differed from Uni
 ## 2026-11-28: CoreUtils string helpers are renamed (#46, option 1)
 
 Three CoreUtils string helpers share their names and parameters with methods built into Unity 6's .NET, so `text.Split("x")` and similar calls quietly run the built-in method. The owner chose option 1: rename them to `SplitNonEmpty`, `ContainsSafe` and `ReplaceAll`, and keep the old names as thin forwards marked `[Obsolete]` that point to the new names. This replaces parity ledger K3's default (keep the names, call them by class name). The owner also chose to build only #46 next, then stop for the x64 VM check at the end of round 2.
+
+## 2026-11-29: Create C# Editor Script stays under Assets > Create (#43)
+
+The owner's rule puts every rebuilt tool's menu under Tools > Toolbox. Create C# Editor Script is a right-click action on a script in the Project window, and only items under Unity's Assets menu appear in that right-click menu, so moving it would remove the feature. It stays at Assets > Create, as in CoreUtils. Decided by the agent when building resumed; the owner can reverse it.

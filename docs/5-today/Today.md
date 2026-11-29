@@ -155,3 +155,4 @@
 - Round 3 started (owner's choice). Builders on #20 Asset Buckets and #34 Find Missing Scripts; rules in docs/plans/round3-builder-rules.md. #31 waits for the owner's SQLite confirmation.
 - #34 built (b2e034e), results checked (EditMode 493/494 twice, PlayMode 63/63 twice, 12 new tests passed), PR #76 opened, #34 needs review. #20 builder still running.
 - Building paused by the owner. #20 builder stopped after committing 6b52698 (58 files, untested); branch pushed to GitHub. #76 (#34) waits for the owner's check. Handoff note for #20 added.
+- Building resumed. #20's tests running in its copy (never ran before the pause); its GetOrCreate fix and test confirmed in the code. Builder started on #43 (Create C# Editor Script), labelled in progress; it stays under Assets > Create (Decisions.md).
