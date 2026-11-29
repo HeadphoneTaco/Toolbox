@@ -15,7 +15,7 @@ namespace Toolbox.Core
         /// Returns true if <paramref name="text"/> contains <paramref name="search"/> using the given comparison.
         /// An empty or null search string is always found.
         /// </summary>
-        public static bool Contains(this string? text, string? search, StringComparison comparisonType)
+        public static bool ContainsSafe(this string? text, string? search, StringComparison comparisonType)
         {
             if (search.IsNullOrEmpty())
             {
@@ -30,6 +30,15 @@ namespace Toolbox.Core
             return text.IndexOf(search, comparisonType) >= 0;
         }
 
+        /// <summary>
+        /// Obsolete forward to <see cref="ContainsSafe"/>. Kept because on a string, text.Contains(...) binds to .NET's built-in method, which throws on a null text.
+        /// </summary>
+        [Obsolete("Use StringUtils.ContainsSafe. On a string, text.Contains(...) runs .NET's built-in method, which throws on a null text.")]
+        public static bool Contains(this string? text, string? search, StringComparison comparisonType)
+        {
+            return text.ContainsSafe(search, comparisonType);
+        }
+
         /// <summary>Returns true if the string is null or empty.</summary>
         public static bool IsNullOrEmpty([NotNullWhen(false)] this string? source)
         {
@@ -37,9 +46,18 @@ namespace Toolbox.Core
         }
 
         /// <summary>Splits on a string separator, dropping empty entries.</summary>
-        public static string[] Split(this string str, string sep)
+        public static string[] SplitNonEmpty(this string str, string sep)
         {
             return str.Split(new[] { sep }, StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        /// <summary>
+        /// Obsolete forward to <see cref="SplitNonEmpty"/>. Kept because text.Split(...) binds to .NET's built-in method, which keeps empty entries.
+        /// </summary>
+        [Obsolete("Use StringUtils.SplitNonEmpty. text.Split(...) runs .NET's built-in method, which keeps empty entries.")]
+        public static string[] Split(this string str, string sep)
+        {
+            return str.SplitNonEmpty(sep);
         }
 
         public static string AggregateToString<T>(this IEnumerable<T> ie, Func<T, string> converter, string prepend = "", string append = "")
@@ -85,7 +103,7 @@ namespace Toolbox.Core
         }
 
         /// <summary>Replaces every occurrence of <paramref name="oldValue"/> using the given comparison type.</summary>
-        public static string Replace(this string originalString, string oldValue, string newValue, StringComparison comparisonType)
+        public static string ReplaceAll(this string originalString, string oldValue, string newValue, StringComparison comparisonType)
         {
             int startIndex = 0;
             while (true)
@@ -101,6 +119,15 @@ namespace Toolbox.Core
             }
 
             return originalString;
+        }
+
+        /// <summary>
+        /// Obsolete forward to <see cref="ReplaceAll"/>. Kept because text.Replace(...) binds to .NET's built-in method.
+        /// </summary>
+        [Obsolete("Use StringUtils.ReplaceAll. text.Replace(...) runs .NET's built-in method.")]
+        public static string Replace(this string originalString, string oldValue, string newValue, StringComparison comparisonType)
+        {
+            return originalString.ReplaceAll(oldValue, newValue, comparisonType);
         }
 
         /// <summary>Parses a file name or camel case ID into a readable name.</summary>
