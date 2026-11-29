@@ -138,3 +138,4 @@
 - #60: Save Project Shortcut dropped (owner's choice; same as File > Save Project plus a shortcut). 839cd25; EditMode 444/445 twice, PlayMode 63/63 twice; PR steps now end at 11 Clean up. Test copy check-60c still present.
 - #60 merged (cf7e492); #37 closed with evidence and label. Test copy check-60c removed with the owner's approval. Main folder is on AjsAgent/parity-37-scene-commands; the owner switches it.
 - #61 set up: master merged (9b9cce8, no conflicts), EditMode 460/461 twice, PlayMode 63/63 twice; check-61 detached. Manual steps reworded (named windows and selections, Notepad instead of git in step 4, settings file cleanup in step 9; attrib tested). Handoff note added.
+- #61 steps 6a and 9c now define the project folder (holds Assets, Packages, ProjectSettings; not Assets itself). Rule saved to memory.
