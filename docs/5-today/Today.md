@@ -128,3 +128,4 @@
 - Owner asked for a later change: #64, drag a folder onto the screenshot window's Save Folder field (waits for #59).
 - #59 merged (8789f3e); #38 closed with evidence and label. Main folder is still on AjsAgent/parity-38-screenshot: git switch master stops on the hook's own approval record, which I may not touch; the owner switches.
 - #60 set up: master merged into the branch (9373c13, no conflicts), EditMode 448/449 twice, PlayMode 63/63 twice, no compile errors; PR body updated; check-60 detached so the owner can switch. Handoff note added.
+- #60: Group/Ungroup moved to Ctrl+Alt+Shift+G and Alt+Shift+G (owner's choice, eded237, Decisions.md); EditMode 448/449 twice, PlayMode 63/63 twice. Prefab expectations added to step 2. Issue #65 opened: re-run all manual checks after the rebuild, shortcuts in a clean project.

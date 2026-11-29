@@ -65,3 +65,7 @@ The owner chose one menu home for every rebuilt tool: Tools > Toolbox (CoreUtils
 ## 2026-11-28: "Create new" duplicate check stays as in CoreUtils
 
 In the searchable pop-up (#18, pull request #53), a typed name counts as a duplicate only when it matches a whole entry name, ignoring case and spaces, as CoreUtils did. So `bow` is allowed when the list holds `Weapons/Bow`. The owner chose this over also refusing last-part matches. The #53 manual check (step 5) had wrongly promised `bow` would be refused; it now uses `potion`.
+
+## 2026-11-28: Group and Ungroup Selected leave CoreUtils' shortcuts
+
+During pull request #60's manual check, Ctrl+G opened a clash dialog: in the owner's editor it is also used by Assets/Generate (the AI Assistant package) and ShaderGraph's Node Group, and Ctrl+Shift+G is Unity's own GameObject/Create Empty Parent. The owner chose to move them: Group Selected is now Ctrl+Alt+Shift+G and Ungroup Selected is Alt+Shift+G (eded237), each bound to nothing else in that editor. This departs from CoreUtils parity on purpose. A clean-project shortcut check for every tool is part of #65.
