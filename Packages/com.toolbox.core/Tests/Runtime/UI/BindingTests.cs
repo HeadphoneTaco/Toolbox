@@ -286,10 +286,11 @@ namespace Toolbox.Core.Tests.PlayMode
         [Test]
         public void ValueText_BadFormatFallsBackToPlainText()
         {
-            GameVariableInt variable = Asset<GameVariableInt>();
-            variable.Value = 7;
+            // "X" (hexadecimal) is not valid for a float, so ToString throws a FormatException.
+            GameVariableFloat variable = Asset<GameVariableFloat>();
+            variable.Value = 7f;
             UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("Bad number format"));
-            Assert.AreEqual("7", ValueTextBinding.Format(variable, "{0:"));
+            Assert.AreEqual("7", ValueTextBinding.Format(variable, "X"));
         }
 
         [Test]
