@@ -77,3 +77,7 @@ During pull request #60's manual check, the owner pointed out that Unity's Inspe
 ## 2026-11-28: Really Break Prefab Instance is dropped
 
 During pull request #60's manual check, the owner compared it with Unity's own Prefab menu. The rebuilt command called the same function as Prefab > Unpack Completely; its only extra was starting from any object inside the prefab (Unity offers Unpack only on the outermost prefab root). The check also found its undo entry was named "Unpack Prefab instance" rather than its own name. The owner chose to drop it. Removed in 28b1752 with its two tests; the menu-count test now expects nine commands.
+
+## 2026-11-28: Save Project Shortcut is dropped
+
+During pull request #60's manual check, the owner asked how it differed from Unity's File > Save Project. The rebuilt command called AssetDatabase.SaveAssets (the asset save) and logged a Console line; its only real addition was the Ctrl+Alt+Shift+S shortcut, and Unity's own Save Project can be bound to a key in the Shortcut Manager. Whether Unity's Save Project also writes project settings stayed unverified (its menu item is in native code, and the Unity manual page returned 404). The owner chose to drop it. Removed in 839cd25 with ProjectCommands.cs and its test; the menu-count test now expects eight commands.
