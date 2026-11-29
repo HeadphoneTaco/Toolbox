@@ -124,3 +124,4 @@
 - #59 step 8 bug: transparent screenshot has alpha 255 everywhere. Probe in the owner's editor: URP post-processing strips alpha (HDR irrelevant); post off gives 1985/2048 transparent. Fix option asked of the owner.
 - #59: owner chose fix 1 (post-processing off for transparent shots only). Edits wait for the owner's "Continue from" line to unlock the branch.
 - #59 transparent fix 817900c: URP post-processing switched off for transparent shots only (owner's option 1), restored after. New test red 11/12 before, green after; EditMode 365/366 twice, PlayMode 63/63 twice; editor 0 errors. PR body updated. Owner turned the design loop off for this folder after the approval lines failed.
+- check-59 test copy removed (owner approved). #59 step 11a reworded: delete the text in the Save Folder field. New memory rule: reword sentences where a literal name reads like a typo.
