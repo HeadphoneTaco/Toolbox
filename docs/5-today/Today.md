@@ -122,3 +122,4 @@
 - All PRs (#8, #11, #49 to #63) now have lettered manual-check sub-steps and no Claude Code footer line (script check: no quoted value lost; scan of 23 PRs finds no footer). Owner started #59's check on AjsAgent/parity-38-screenshot; handoff note added for it.
 - #59 step 6b: preview showed 512x256 because the default texture import rounds to a power of two; both PNG files read 600x300 in their headers. Step 6 reworded with a 6c to see the real size. Not a tool bug.
 - #59 step 8 bug: transparent screenshot has alpha 255 everywhere. Probe in the owner's editor: URP post-processing strips alpha (HDR irrelevant); post off gives 1985/2048 transparent. Fix option asked of the owner.
+- #59: owner chose fix 1 (post-processing off for transparent shots only). Edits wait for the owner's "Continue from" line to unlock the branch.
