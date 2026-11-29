@@ -1,0 +1,17 @@
+# Handoff: AjsAgent/parity-38-screenshot
+
+## What the work is for
+CoreUtils parity (parent #12): bring every remaining CoreUtils feature back in the two Unity 6 packages, com.toolbox.core and com.toolbox.tools, working as it did, with its known bugs fixed. This branch is pull request #59 for #38, the Instant High-Res Screenshot window.
+
+## Where it stands
+The owner switched the main folder to AjsAgent/parity-38-screenshot (head c0f3e59) to run #59's manual check; `Assets/ShotCheck` already exists there, so the check has started. #58 is merged (8d75ffb) and #36 is closed. At the owner's request every pull request's manual checks now use numbered titles with lettered a, b, c sub-steps (#8, #11 and #49 to #63), and the "Generated with Claude Code" footer is gone from every pull request (a scan of all 23 finds none). The rewrites were checked by script: no backticked or bold value from the old steps is missing. #59's builder runs: EditMode 364/365 twice, PlayMode 63/63 twice.
+
+## The next step
+Support the owner through #59's steps 1 to 12. After the merge: close #38 with the "AjsAgent completed this" label and an evidence comment, and the owner switches back to master. Then #60 to #63, and #46 once the owner picks an option.
+
+## What is unverified
+- #59 has not yet been run by hand in an open editor beyond the owner's current check.
+- The rewritten manual checks were compared by script and spot-read for #8 and #11; #49 to #57 were not read line by line by me.
+
+## The issue numbers
+Parity parent #12. This branch: #38 via pull request #59. In review: #37 (#60), #40 (#61), #41 (#62), #42 (#63). Waiting on the owner: #46. Closed this session: #36.
