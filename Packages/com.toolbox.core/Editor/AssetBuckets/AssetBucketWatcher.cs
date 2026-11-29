@@ -26,7 +26,7 @@ namespace Toolbox.Core.Editor
             {
                 string[] newBuckets = AssetDatabase.FindAssets($"t:{nameof(BaseAssetBucket)}");
 
-                if (_lastAssetBuckets == null || !newBuckets.IsEqual(_lastAssetBuckets))
+                if (_lastAssetBuckets == null || !newBuckets.IsEqual(_lastAssetBuckets) || _assetBuckets.Any(b => !b))
                 {
                     _lastAssetBuckets = newBuckets;
                     _assetBuckets = newBuckets
@@ -45,7 +45,7 @@ namespace Toolbox.Core.Editor
             {
                 string[] newBuckets = AssetDatabase.FindAssets($"t:{nameof(BaseAssetReferenceBucket)}");
 
-                if (_lastAssetRefBuckets == null || !newBuckets.IsEqual(_lastAssetRefBuckets))
+                if (_lastAssetRefBuckets == null || !newBuckets.IsEqual(_lastAssetRefBuckets) || _assetRefBuckets.Any(b => !b))
                 {
                     _lastAssetRefBuckets = newBuckets;
                     _assetRefBuckets = newBuckets
