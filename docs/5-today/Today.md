@@ -159,4 +159,4 @@
 - #20 tests: EditMode 493/496 (2 watcher tests fail, both runs), PlayMode 63/63. Builder sent back to fix the watcher.
 - #43 built (40752d4). EditMode passed twice after the compile fix (runs 2 and 3, 494/495), PlayMode 63/63 twice; generated code checked against the generator. PR #77 opened, #43 needs review. #20 builder still fixing the watcher.
 - #20 fixed (a81ffc7: watcher cache rebuilt when a cached bucket is destroyed), EditMode 495/496 twice with watcher tests passing, PlayMode 63/63 twice. PR #78 opened, #20 needs review. Three PRs wait for the owner: #76, #77, #78. No builders running.
-- #76 merged (8d3aa06); #34 closed with evidence and label. #77 and #78 still merge cleanly with the new master (local test merges). Builder worktree for #34 still on disk; ask the owner.
+- #76 merged (8d3aa06); #34 closed with evidence and label. #77 and #78 still merge cleanly with the new master (local test merges). Builder worktree for #34 removed with the owner's approval.
