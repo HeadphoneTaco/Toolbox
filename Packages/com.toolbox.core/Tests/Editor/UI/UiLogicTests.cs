@@ -71,6 +71,68 @@ namespace Toolbox.Core.Tests.Editor
             }
         }
 
+        private static int CameraCount() => Resources.FindObjectsOfTypeAll<Camera>().Length;
+
+        [Test]
+        public void BarCamera_ExistsWhileEnabled_WithRightSettings_AndIsGoneAfterDisable()
+        {
+            int before = CameraCount();
+            GameObject go = new GameObject("aspect", typeof(Camera));
+            try
+            {
+                Camera cam = go.GetComponent<Camera>();
+                cam.depth = 5;
+                LockAspectRatio lockAspect = go.AddComponent<LockAspectRatio>();
+                Camera? bars = lockAspect.BarCamera;
+
+                Assert.NotNull(bars);
+                Assert.AreEqual(new Rect(0, 0, 1, 1), bars!.rect);
+                Assert.AreEqual(4f, bars.depth, "one below the main camera");
+                Assert.AreEqual(CameraClearFlags.SolidColor, bars.clearFlags);
+                Assert.AreEqual(Color.black, bars.backgroundColor, "default bar colour");
+                Assert.AreEqual(0, bars.cullingMask, "draws nothing, only clears");
+                Assert.AreEqual(HideFlags.HideAndDontSave, bars.gameObject.hideFlags);
+                Assert.AreEqual(before + 2, CameraCount());
+
+                UnityEditor.SerializedObject so = new UnityEditor.SerializedObject(lockAspect);
+                so.FindProperty("_barColour").colorValue = Color.red;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                lockAspect.enabled = false;
+                lockAspect.enabled = true;
+                Assert.AreEqual(Color.red, lockAspect.BarCamera!.backgroundColor, "colour setting is used");
+
+                lockAspect.enabled = false;
+                Assert.IsNull(lockAspect.BarCamera);
+                Assert.AreEqual(before + 1, CameraCount(), "bar camera removed");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+
+            Assert.AreEqual(before, CameraCount(), "nothing left behind");
+        }
+
+        [Test]
+        public void ChangingAspectSetting_AppliesRectAtOnce()
+        {
+            GameObject go = new GameObject("aspect", typeof(Camera));
+            try
+            {
+                LockAspectRatio lockAspect = go.AddComponent<LockAspectRatio>();
+                Camera cam = go.GetComponent<Camera>();
+                float screenAspect = (float)Screen.width / Screen.height;
+                UnityEditor.SerializedObject so = new UnityEditor.SerializedObject(lockAspect);
+                so.FindProperty("_aspectRatio").vector2Value = new Vector2(screenAspect * 2, 1);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                Assert.AreEqual(0.5f, cam.rect.height, 0.001f, "wider than the window now, so bars above and below");
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+        }
+
         [TestCase(false, 0, 0)]
         [TestCase(false, 5, 0)]
         [TestCase(true, 0, 2)]
