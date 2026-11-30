@@ -2,6 +2,8 @@
   "name": "Toolbox.Core",
   "rootNamespace": "Toolbox.Core",
   "references": [
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
     "Unity.InputSystem"
   ],
   "includePlatforms": [],

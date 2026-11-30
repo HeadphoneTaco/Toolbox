@@ -3,7 +3,9 @@
   "rootNamespace": "Toolbox.Core.Tests.PlayMode",
   "references": [
     "UnityEngine.TestRunner",
-    "Toolbox.Core"
+    "Toolbox.Core",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
