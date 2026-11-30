@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.4663146">
+  <test-suite type="TestSuite" id="1000" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="533" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.466315" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1353" name="Toolbox.Core.Tests.Editor.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a50bae401bdee2a24/Library/ScriptAssemblies/Toolbox.Core.Tests.Editor.dll" runstate="Runnable" testcasecount="306" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.382786" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="33984" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1354" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="306" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.328132" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1355" name="Core" fullname="Toolbox.Core" runstate="Runnable" testcasecount="306" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.274857" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1356" name="Tests" fullname="Toolbox.Core.Tests" runstate="Runnable" testcasecount="306" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.237120" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1357" name="Editor" fullname="Toolbox.Core.Tests.Editor" runstate="Runnable" testcasecount="306" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.183273" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1173" name="UiLogicTests" fullname="Toolbox.Core.Tests.Editor.UiLogicTests" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.096129" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="ParameterizedMethod" id="1185" name="AntialiasingAmount_FollowsSwitchAndQualityLevel" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.050767" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1179" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(False,0,0)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(False,0,0)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="996270795" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.025671" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1180" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(False,5,0)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(False,5,0)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="355643877" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.001773" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1181" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(True,0,2)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(True,0,2)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="949478605" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000275" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1182" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(True,2,2)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(True,2,2)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1110084055" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000174" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1183" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(True,3,4)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(True,3,4)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1170200739" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000151" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1184" name="AntialiasingAmount_FollowsSwitchAndQualityLevel(True,5,4)" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.AntialiasingAmount_FollowsSwitchAndQualityLevel(True,5,4)" methodname="AntialiasingAmount_FollowsSwitchAndQualityLevel" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1817219333" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000138" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-case id="1178" name="Apply_SetsCameraRect_AndSkipsUnchangedAspect" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.Apply_SetsCameraRect_AndSkipsUnchangedAspect" methodname="Apply_SetsCameraRect_AndSkipsUnchangedAspect" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1472253414" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.008934" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1177" name="ViewportFor_BadAspects_FillWindowInsteadOfDividingByZero" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.ViewportFor_BadAspects_FillWindowInsteadOfDividingByZero" methodname="ViewportFor_BadAspects_FillWindowInsteadOfDividingByZero" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="905823841" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000932" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1174" name="ViewportFor_SameAspect_FillsWindow" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.ViewportFor_SameAspect_FillsWindow" methodname="ViewportFor_SameAspect_FillsWindow" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="2032622676" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000583" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1176" name="ViewportFor_TallerWindow_Letterboxes" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.ViewportFor_TallerWindow_Letterboxes" methodname="ViewportFor_TallerWindow_Letterboxes" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1702559747" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000391" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1175" name="ViewportFor_WiderWindow_Pillarboxes" fullname="Toolbox.Core.Tests.Editor.UiLogicTests.ViewportFor_WiderWindow_Pillarboxes" methodname="ViewportFor_WiderWindow_Pillarboxes" classname="Toolbox.Core.Tests.Editor.UiLogicTests" runstate="Runnable" seed="1505593848" result="Passed" start-time="2026-11-29 23:35:09Z" end-time="2026-11-29 23:35:09Z" duration="0.000272" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
