@@ -2,6 +2,7 @@
 
 Dated record of design decisions for the Toolbox project. The first two entries are newest first; every entry after them is added at the end, so read from the third entry down for the order things happened.
 
+
 ## 2026-11-27: Foundation build plan approved
 
 The owner wrote "Build plan approved: Foundation" after approving `docs/plans/foundation-plan.html` with every suggestion. No separate design page was approved first; the plan page served as the design. Issues: parent #1, steps #2 to #6.
@@ -93,3 +94,13 @@ The owner's rule puts every rebuilt tool's menu under Tools > Toolbox. Create C#
 ## 2026-11-29: Force Cursor Lock's key is a real off switch (#28)
 
 In the editor, Escape frees the cursor but a click in the Game view locks it again, while Force Cursor Lock's own key (Caps Lock by default) frees it until the key is pressed again; clicks do not relock. The owner chose to keep this: the key is a deliberate off switch (so menus can be clicked), as in CoreUtils, and Escape is Unity's temporary editor release. Step 4 of pull request #79 explains the difference.
+
+## 2026-11-30: The documentation tiers are committed on the notes branch
+
+**Context.** The house-rules plugin found four tiers missing and asked for them to be scaffolded. It also said the repo is owned by `HeadphoneTaco`, not the account the plugin is set up for (`Ajw2003`), so the new files should go in `.git/info/exclude` and never leave this machine. They were first written that way.
+
+**Decision.** The owner chose to commit and push them: `docs/1-landing/`, `docs/2-roadmap/`, `docs/3-state/`, `docs/4-systems/`, `docs/README.md`, `docs/archive/README.md`, `docs/generated/README.md` and `CHANGELOG.md`, all on `AjsAgent/foundation-plan`, beside tiers 5 and 6.
+
+**Why.** The owner owns the repo, so the plugin's "someone else's repo" default does not fit here. Keeping every tier on one branch keeps the notes in one place.
+
+**Status.** Standing.
