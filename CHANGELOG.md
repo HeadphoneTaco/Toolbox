@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Notes: #23 and #24 are built and in review as pull requests #81 and #82.
 - Adds the documentation tiers 1 to 4 and this changelog on the notes branch.
 - Adds the UI bindings: button, toggle, slider, dropdown, value text, anti-aliasing option, canvas-group and text fades, aspect-ratio lock (#80 for #25, `4289a31f`).
 - Adds the object lifecycle and scene components, including Force Cursor Lock that follows the real cursor lock (#79 for #28, `efb8f600`).

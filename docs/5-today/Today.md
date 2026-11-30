@@ -192,3 +192,7 @@
 - Found while writing the singletons doc, not checked: no package code creates AppTracker, so the quit flag may stay off during a real player quit. Recorded in ProjectState.md under cross-cutting issues.
 - Not done, waiting on the owner: moving executed plans (docs/plans/pr-*.md, foundation-issues.md) to docs/archive/ and the two tool-made HTML pages to docs/generated/; both are committed, so they stay put until the owner says.
 - Owner chose to commit the new docs: exclude lines removed from .git/info/exclude, tiers 1 to 4, docs/README.md, archive/generated READMEs and CHANGELOG.md committed on AjsAgent/foundation-plan. Decision logged.
+- Owner set the plugin's owner-account setting to HeadphoneTaco in their own Claude Code settings (the plugin refuses agent edits to that key). Checked: the file is valid JSON and the session-start check now reports the repo as owned by HeadphoneTaco.
+- #23 built (9bb69f2f): EditMode 535/536 twice (1 skipped), PlayMode 151/151 twice, result files name the builder's worktree. Draft read against the round 3 rules, two wordings aligned with #80's checks. PR #81 opened, #23 needs review.
+- #24 built (dfbf7bc5): EditMode 534/535 twice (1 skipped), PlayMode 162/162 twice, result files name the builder's worktree; adds two Input System references to the PlayMode test asmdef. Draft corrected (new scene first, no guessed colour, Ctrl+K Search note, Don't Save clean-up). PR #82 opened, #24 needs review. Both PRs MERGEABLE, no shared files between them. Both branches released; builder worktrees kept until after the merges.
+

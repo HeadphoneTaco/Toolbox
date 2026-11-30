@@ -19,8 +19,8 @@ Measured on 2026-11-30 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
 
 - **Built and merged:** #20 Asset Buckets (#78), #25 UI bindings (#80), #28 lifecycle and scene
   components (#79), #34 Find Missing Scripts (#76), #43 Create C# Editor Script (#77).
-- **Being built:** #23 listener components and #24 input components, each by a builder in its own
-  worktree, started 2026-11-30.
+- **In review:** #23 listener components (pull request #81) and #24 input components (pull request
+  #82), both built and tested twice, waiting for the owner's manual check.
 - **Not started:** #26 state machine, #27 motion and visual effects, #39 editor title changer.
 - **Blocked:** #31 Asset Usages waits on the owner's confirmation of the ARM64 SQLite file and its
   source, before anything is downloaded.
