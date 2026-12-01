@@ -4,7 +4,7 @@
 CoreUtils parity (parent #12), round 3: rebuild the motion and visual effect components (#27) in com.toolbox.core.
 
 ## Where it stands
-Built by a builder in worktree .claude/worktrees/agent-ae977d76c77412d60 (now detached, branch released). The builder first stopped early, thinking a background test run would be cut off at 60 seconds; I sent it back and it finished. Branch head ddada2bc (5 commits; the first is titled "untested work in progress"). Runtime/Motion holds 13 components plus an internal MaterialColors helper; Editor/Motion holds the LookAtTarget inspector in UI Toolkit; tests in Tests/Runtime/Motion and Tests/Editor/Motion. No shared files touched.
+Built by a builder in worktree .claude/worktrees/agent-ae977d76c77412d60 (now detached, branch released). The builder first stopped early, thinking a background test run would be cut off at 60 seconds; I sent it back and it finished. Branch head 06a324b4 after the owner's decision (6 commits; the first is titled "untested work in progress"). Runtime/Motion holds 13 components plus an internal MaterialColors helper; Editor/Motion holds the LookAtTarget inspector in UI Toolkit; tests in Tests/Runtime/Motion and Tests/Editor/Motion. No shared files touched.
 
 Bugs fixed from CoreUtils, which I confirmed in the originals: RotateWithTarget's `using UnityEditor` outside the editor guard (broke player builds); PulseMaterial cloning every material through `r.materials` and never destroying them; ColorOffset cloning a material per target every frame; AlwaysOnTop's `new Material` never destroyed and its old Delay wait; unbracketed `&&`/`||` in DistributeChildren's HasChanged. PulseMaterial and ColorOffset now tint through property blocks, so the material asset is never edited.
 
@@ -13,7 +13,7 @@ Tests: the last code fix (abb472a5) came after the builder's second EditMode run
 I checked the draft's expected values against the code: the grid line (-0.50, 0.00, -1.00) to (-0.50, 0.00, 1.00) is right (2 columns, 3 rows used), the look-away angle 0.0 is right, the button label and undo name "Look At Target" match. I fixed the "4 rows" wording, dropped a material count step 2 asked to note but nothing used, reworded clean-up and added `git switch master`. Pushed; pull request #84 opened (MERGEABLE). #27 labelled needs review. The builder's worktree also has an unstaged change to Assets/ManualChecks.meta and 4 ProjectSettings files; none are committed.
 
 ## Decisions for the owner (in the draft)
-- LookAtTarget with an empty target now faces the camera; CoreUtils did nothing, so scenes with an empty target will start turning.
+- Settled 2026-12-01: LookAtTarget with an empty target does nothing, as in CoreUtils (owner's choice, Decisions.md). Fallback removed in 06a324b4; EditMode 544/545 twice and PlayMode 203/203 twice on that head; PR body updated.
 - DistributeChildren and DistributeChildrenInGrid still move children from OnValidate without an undo record; left as is.
 - The RotateRigidbody regression test may not prove its fix.
 

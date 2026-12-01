@@ -115,3 +115,13 @@ In the editor, Escape frees the cursor but a click in the Game view locks it aga
 
 **Status.** Standing.
 
+## 2026-12-01: Look At Target does nothing with an empty target (#27)
+
+**Context.** The #27 builder made the rebuilt LookAtTarget face the camera when its target is empty, using a fallback that CoreUtils declared but never used. Pull request #84 asked the owner to choose.
+
+**Decision.** The owner chose "Do nothing as before": an empty target leaves the object's rotation alone. The fallback was removed in 06a324b4, with a test that checks the rotation is unchanged.
+
+**Why.** Scenes built with CoreUtils that leave the target empty would otherwise start turning towards the camera.
+
+**Status.** Standing.
+

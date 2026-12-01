@@ -11,7 +11,7 @@ Tests: the builder's own runs each needed a fix (EditMode run 1 had 3 failures, 
 I read the draft against the round 3 rules and the code. Step 6 was wrong: Next on the last state does nothing (Run stays active), and Previous with nothing active goes to the first state. Both match CoreUtils exactly, so I fixed the steps, not the code. I also added `git switch master` to the clean-up. Pushed; pull request #83 opened (MERGEABLE). #26 labelled needs review.
 
 ## The next step
-The owner's manual check of #83. #83 and #84 touch no common files. After the merge: close #26 with the AjsAgent completed this label and an evidence comment, and ask about removing the builder worktree.
+Done. The owner merged #83 as 2593da6c (2026-12-01); #26 is closed with the AjsAgent completed this label and an evidence comment. Left: removing the builder worktree .claude/worktrees/agent-ac27906cbb4d523a8, only with the owner's yes.
 
 ## What is unverified
 - The manual-check steps in an open editor: the inspector's look and button tints, wrapping at different widths.
@@ -19,4 +19,4 @@ The owner's manual check of #83. #83 and #84 touch no common files. After the me
 - OnStateChangeEvents inside a real Animator Controller (the tests call its methods directly).
 
 ## The issue numbers
-Parity parent #12. This branch: #26 via pull request #83. Also in review: #27 (#84).
+Parity parent #12. This branch: #26 via pull request #83, merged and closed. Also in review: #27 (#84).
