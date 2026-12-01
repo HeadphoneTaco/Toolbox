@@ -200,3 +200,4 @@
 ## 2026-12-01
 - #81 merged by the owner (6a3495f0); #23 closed with evidence and the AjsAgent completed this label (needs review removed). #82 still MERGEABLE with the new master. Asked the owner about removing the #23 builder worktree.
 - #23 builder worktree agent-a8fcb1c8771baa356 removed with the owner's approval. Branch AjsAgent/parity-23-listeners kept (the owner's main folder is on it). Left: the #24 builder worktree, kept until #82 merges.
+- #82 step 7c: Ctrl+K opened Unity's Search window and the binding never ran (Editor.log has every line through `Space Down: Check space`, none for Ctrl+K). Check-helper problem, not a package fault. The open editor's Shortcut Manager listed E, H, J, L, M, Q as free Ctrl+letters; helper moved to Ctrl+J in the owner's copy (compiled: Assembly-CSharp-Editor.dll holds the Ctrl+J text, no compile errors) and in the PR body (steps 2b, 7b, 7c, plus a change note).
