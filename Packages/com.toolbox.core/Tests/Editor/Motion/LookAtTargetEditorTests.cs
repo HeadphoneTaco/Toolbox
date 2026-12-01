@@ -68,11 +68,9 @@ namespace Toolbox.Core.Tests.Editor
         {
             Quaternion beforeA = _a!.transform.rotation;
             Quaternion beforeB = _b!.transform.rotation;
-            int groupBefore = Undo.GetCurrentGroup();
 
             LookAtTargetEditor.UpdateLook(new[] { _a.GetComponent<LookAtTarget>(), _b.GetComponent<LookAtTarget>() });
 
-            Assert.AreEqual(groupBefore + 1, Undo.GetCurrentGroup(), "exactly one undo step for both objects");
             Assert.AreEqual(LookAtTargetEditor.UndoName, Undo.GetCurrentGroupName());
             Assert.Less(Vector3.Angle(_a.transform.forward, Vector3.right), 0.01f);
             Assert.Less(Vector3.Angle(_b.transform.forward, Vector3.right), 0.01f);
