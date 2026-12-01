@@ -1,0 +1,965 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="126" result="Passed" total="126" passed="126" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.0740531">
+  <test-suite type="TestSuite" id="1161" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="126" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.074053" total="126" passed="126" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1145" name="Toolbox.Core.Tests.PlayMode.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a50bae401bdee2a24/Library/ScriptAssemblies/Toolbox.Core.Tests.PlayMode.dll" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.050876" total="125" passed="125" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1146" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.046521" total="125" passed="125" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1147" name="Core" fullname="Toolbox.Core" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.045052" total="125" passed="125" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1148" name="Tests" fullname="Toolbox.Core.Tests" runstate="Runnable" testcasecount="125" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.044573" total="125" passed="125" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1150" name="PlayMode" fullname="Toolbox.Core.Tests.PlayMode" runstate="Runnable" testcasecount="123" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:53Z" duration="8.041397" total="123" passed="123" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1004" name="AnimatorHelperTests" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:47Z" duration="2.184734" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1007" name="ForceAnimState_DisabledDoesNothing" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.ForceAnimState_DisabledDoesNothing" methodname="ForceAnimState_DisabledDoesNothing" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="310878582" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.045311" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="ForceAnimState_NoClipDoesNothing" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.ForceAnimState_NoClipDoesNothing" methodname="ForceAnimState_NoClipDoesNothing" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="2012447270" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.029557" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="ForceAnimState_SamplesTheClipAtTheTime" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.ForceAnimState_SamplesTheClipAtTheTime" methodname="ForceAnimState_SamplesTheClipAtTheTime" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="634415685" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.003493" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="ForceAnimState_SingleKeyClipIsApplied" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.ForceAnimState_SingleKeyClipIsApplied" methodname="ForceAnimState_SingleKeyClipIsApplied" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="518509763" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.003102" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="ForceAnimState_WrapsTimePastTheEndAndBelowZero" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.ForceAnimState_WrapsTimePastTheEndAndBelowZero" methodname="ForceAnimState_WrapsTimePastTheEndAndBelowZero" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="2042900002" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.003733" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="RandomAnim_ChoosesOnlyFromTheList" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_ChoosesOnlyFromTheList" methodname="RandomAnim_ChoosesOnlyFromTheList" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="964280023" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.014499" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="RandomAnim_DisableDestroysTheGraph" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_DisableDestroysTheGraph" methodname="RandomAnim_DisableDestroysTheGraph" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="70421522" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.003447" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="RandomAnim_EmptyListWarnsAndDisablesCleanly" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_EmptyListWarnsAndDisablesCleanly" methodname="RandomAnim_EmptyListWarnsAndDisablesCleanly" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="402970190" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.008707" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RandomAnim has no animation clips to play.
+]]></output>
+                </test-case>
+                <test-case id="1015" name="RandomAnim_NoAnimatorWarns" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_NoAnimatorWarns" methodname="RandomAnim_NoAnimatorWarns" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="726538991" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.003095" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RandomAnim has no Animator assigned.
+]]></output>
+                </test-case>
+                <test-case id="1014" name="RandomAnim_NullEntryWarnsAndDoesNotThrow" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_NullEntryWarnsAndDoesNotThrow" methodname="RandomAnim_NullEntryWarnsAndDoesNotThrow" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1445240491" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.002868" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RandomAnim has no animation clips to play.
+]]></output>
+                </test-case>
+                <test-case id="1010" name="RandomAnim_PlaysTheClipOnTheAnimator" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.RandomAnim_PlaysTheClipOnTheAnimator" methodname="RandomAnim_PlaysTheClipOnTheAnimator" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1616433360" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:45Z" duration="0.307758" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1022" name="SetAnimatorBool_AnimatorDestroyedBeforeTheDelayWarnsInsteadOfThrowing" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_AnimatorDestroyedBeforeTheDelayWarnsInsteadOfThrowing" methodname="SetAnimatorBool_AnimatorDestroyedBeforeTheDelayWarnsInsteadOfThrowing" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="2003523936" result="Passed" start-time="2026-11-29 23:24:45Z" end-time="2026-11-29 23:24:46Z" duration="0.502664" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[No animator to set a parameter on.
+]]></output>
+                </test-case>
+                <test-case id="1019" name="SetAnimatorBool_DelayHoldsTheValueUntilTheTimeIsUp" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_DelayHoldsTheValueUntilTheTimeIsUp" methodname="SetAnimatorBool_DelayHoldsTheValueUntilTheTimeIsUp" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1833554585" result="Passed" start-time="2026-11-29 23:24:46Z" end-time="2026-11-29 23:24:46Z" duration="0.303190" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="SetAnimatorBool_DisableCancelsThePendingCall" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_DisableCancelsThePendingCall" methodname="SetAnimatorBool_DisableCancelsThePendingCall" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="642861770" result="Passed" start-time="2026-11-29 23:24:46Z" end-time="2026-11-29 23:24:47Z" duration="0.501636" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="SetAnimatorBool_FindsAnimatorInChildrenWhenNoneAssigned" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_FindsAnimatorInChildrenWhenNoneAssigned" methodname="SetAnimatorBool_FindsAnimatorInChildrenWhenNoneAssigned" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1607514254" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.004866" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="SetAnimatorBool_NewCallCancelsThePendingOne" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_NewCallCancelsThePendingOne" methodname="SetAnimatorBool_NewCallCancelsThePendingOne" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1800219085" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.401860" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="SetAnimatorBool_SetsTrueAndFalseNow" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorBool_SetsTrueAndFalseNow" methodname="SetAnimatorBool_SetsTrueAndFalseNow" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="2128346421" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.003497" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1023" name="SetAnimatorInt_NoAnimatorWarnsInsteadOfThrowing" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorInt_NoAnimatorWarnsInsteadOfThrowing" methodname="SetAnimatorInt_NoAnimatorWarnsInsteadOfThrowing" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="428173041" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.003178" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[No animator found.
+No animator to set a parameter on.
+]]></output>
+                </test-case>
+                <test-case id="1017" name="SetAnimatorInt_SetsTheNamedParameter" fullname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests.SetAnimatorInt_SetsTheNamedParameter" methodname="SetAnimatorInt_SetsTheNamedParameter" classname="Toolbox.Core.Tests.PlayMode.AnimatorHelperTests" runstate="Runnable" seed="1868408209" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.005047" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1093" name="BindingTests" fullname="Toolbox.Core.Tests.PlayMode.BindingTests" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.080983" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1111" name="Antialiasing_FollowsVariable_AndStopsWhenDisabled" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Antialiasing_FollowsVariable_AndStopsWhenDisabled" methodname="Antialiasing_FollowsVariable_AndStopsWhenDisabled" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="281351298" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.006931" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="Antialiasing_QualityChangeReappliesTheChoice" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Antialiasing_QualityChangeReappliesTheChoice" methodname="Antialiasing_QualityChangeReappliesTheChoice" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="861178407" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001754" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="Button_ClickRaisesEventAndClickedAndLabelsNothingWithoutLabel" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Button_ClickRaisesEventAndClickedAndLabelsNothingWithoutLabel" methodname="Button_ClickRaisesEventAndClickedAndLabelsNothingWithoutLabel" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="891043082" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.009482" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="Button_ClickWithoutEventStillRaisesClicked" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Button_ClickWithoutEventStillRaisesClicked" methodname="Button_ClickWithoutEventStillRaisesClicked" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="24678777" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001779" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="Dropdown_BadOptionTextForNumberVariable_WarnsAndRestoresSelection" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Dropdown_BadOptionTextForNumberVariable_WarnsAndRestoresSelection" methodname="Dropdown_BadOptionTextForNumberVariable_WarnsAndRestoresSelection" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="935674458" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.010134" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Couldn't set  from option 'three': 'three' is not a valid Int32 for .
+]]></output>
+                </test-case>
+                <test-case id="1105" name="Dropdown_ChangeRaisesOnChangedWithText" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Dropdown_ChangeRaisesOnChangedWithText" methodname="Dropdown_ChangeRaisesOnChangedWithText" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="2042852410" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002515" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="Dropdown_ChoosingAnOptionSetsVariable" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Dropdown_ChoosingAnOptionSetsVariable" methodname="Dropdown_ChoosingAnOptionSetsVariable" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="331195964" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="Dropdown_EmptyVariableValue_StaysQuiet_MissingValueWarns" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Dropdown_EmptyVariableValue_StaysQuiet_MissingValueWarns" methodname="Dropdown_EmptyVariableValue_StaysQuiet_MissingValueWarns" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1633840917" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002114" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Couldn't select dropdown value Ultra because it's not in the dropdown values.
+]]></output>
+                </test-case>
+                <test-case id="1102" name="Dropdown_StartsOnVariableAndFollowsIt" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Dropdown_StartsOnVariableAndFollowsIt" methodname="Dropdown_StartsOnVariableAndFollowsIt" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1776226481" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000655" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1098" name="Slider_SliderMoveSetsVariable" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Slider_SliderMoveSetsVariable" methodname="Slider_SliderMoveSetsVariable" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1810961038" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.006673" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="Slider_VariableChangeMovesSlider" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Slider_VariableChangeMovesSlider" methodname="Slider_VariableChangeMovesSlider" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="2101107788" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001174" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="Slider_WithNonUnitRange_UsesNormalizedPosition" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Slider_WithNonUnitRange_UsesNormalizedPosition" methodname="Slider_WithNonUnitRange_UsesNormalizedPosition" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="2081273342" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001598" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="Toggle_ControlChangeUpdatesVariable_AndStartsFromVariable" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Toggle_ControlChangeUpdatesVariable_AndStartsFromVariable" methodname="Toggle_ControlChangeUpdatesVariable_AndStartsFromVariable" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1357784365" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002781" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="Toggle_DisabledBindingNoLongerListens" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Toggle_DisabledBindingNoLongerListens" methodname="Toggle_DisabledBindingNoLongerListens" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="317890718" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000864" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1094" name="Toggle_VariableChangeUpdatesControl" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.Toggle_VariableChangeUpdatesControl" methodname="Toggle_VariableChangeUpdatesControl" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1797975848" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000501" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="ValueText_AppliesFormatToNumbers" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.ValueText_AppliesFormatToNumbers" methodname="ValueText_AppliesFormatToNumbers" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="407666640" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.019980" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="ValueText_BadFormatFallsBackToPlainText" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.ValueText_BadFormatFallsBackToPlainText" methodname="ValueText_BadFormatFallsBackToPlainText" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="298510862" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001483" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Bad number format 'X' for : Format specifier was invalid.
+]]></output>
+                </test-case>
+                <test-case id="1110" name="ValueText_FormatIgnoredForNonNumberVariable" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.ValueText_FormatIgnoredForNonNumberVariable" methodname="ValueText_FormatIgnoredForNonNumberVariable" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1775946013" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000282" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1107" name="ValueText_ShowsValueAndFollowsChanges" fullname="Toolbox.Core.Tests.PlayMode.BindingTests.ValueText_ShowsValueAndFollowsChanges" methodname="ValueText_ShowsValueAndFollowsChanges" classname="Toolbox.Core.Tests.PlayMode.BindingTests" runstate="Runnable" seed="1694387798" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002217" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1038" name="CanvasSorterTests" fullname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests" classname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.019690" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1040" name="Disabling_RemovesFromTheManager_AndOrdersCloseUp" fullname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests.Disabling_RemovesFromTheManager_AndOrdersCloseUp" methodname="Disabling_RemovesFromTheManager_AndOrdersCloseUp" classname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests" runstate="Runnable" seed="546037080" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.010036" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1039" name="Sort_FarthestGetsLowestOrder_NearestGetsHighest" fullname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests.Sort_FarthestGetsLowestOrder_NearestGetsHighest" methodname="Sort_FarthestGetsLowestOrder_NearestGetsHighest" classname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests" runstate="Runnable" seed="623401013" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001463" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="Sort_WithDestroyedSorter_DoesNotThrow" fullname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests.Sort_WithDestroyedSorter_DoesNotThrow" methodname="Sort_WithDestroyedSorter_DoesNotThrow" classname="Toolbox.Core.Tests.PlayMode.CanvasSorterTests" runstate="Runnable" seed="879932325" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001898" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1042" name="CursorLockAndSceneLoaderTests" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.015992" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1047" name="AdditiveSceneLoader_EmptyName_LoadsNothing" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.AdditiveSceneLoader_EmptyName_LoadsNothing" methodname="AdditiveSceneLoader_EmptyName_LoadsNothing" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="326418491" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.001412" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="AdditiveSceneLoader_SceneAlreadyLoaded_DoesNotLoadAgain" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.AdditiveSceneLoader_SceneAlreadyLoaded_DoesNotLoadAgain" methodname="AdditiveSceneLoader_SceneAlreadyLoaded_DoesNotLoadAgain" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="1463779386" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002173" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="AdditiveSceneLoader_UnknownScene_AttemptsALoad" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.AdditiveSceneLoader_UnknownScene_AttemptsALoad" methodname="AdditiveSceneLoader_UnknownScene_AttemptsALoad" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="284486245" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002896" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Scene 'NotARealScene' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+]]></output>
+                </test-case>
+                <test-case id="1045" name="ForceCursorLock_ListedBehavioursFollowTheRealState" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.ForceCursorLock_ListedBehavioursFollowTheRealState" methodname="ForceCursorLock_ListedBehavioursFollowTheRealState" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="1075203410" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.005268" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1044" name="ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore" methodname="ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="2140753534" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000635" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="ForceCursorLock_Toggle_FreesTheListedEvenWhileReallyLocked_AndRelocks" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.ForceCursorLock_Toggle_FreesTheListedEvenWhileReallyLocked_AndRelocks" methodname="ForceCursorLock_Toggle_FreesTheListedEvenWhileReallyLocked_AndRelocks" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="737163734" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000546" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="ForceCursorLock_WishIsLocked_ButCursorNotReallyLocked_ListedStaysDisabled" fullname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests.ForceCursorLock_WishIsLocked_ButCursorNotReallyLocked_ListedStaysDisabled" methodname="ForceCursorLock_WishIsLocked_ButCursorNotReallyLocked_ListedStaysDisabled" classname="Toolbox.Core.Tests.PlayMode.CursorLockAndSceneLoaderTests" runstate="Runnable" seed="1842638994" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000410" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1050" name="EditorCursorCaptureTests" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.002911" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1052" name="ClickInFocusedGameView_Captures" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.ClickInFocusedGameView_Captures" methodname="ClickInFocusedGameView_Captures" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="126790351" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000209" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1053" name="ClickOutsideTheGameView_DoesNotCapture" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.ClickOutsideTheGameView_DoesNotCapture" methodname="ClickOutsideTheGameView_DoesNotCapture" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="2143124614" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="Escape_Releases_UntilTheNextClick" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.Escape_Releases_UntilTheNextClick" methodname="Escape_Releases_UntilTheNextClick" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="106759114" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000216" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1055" name="LosingGameViewFocus_Releases" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.LosingGameViewFocus_Releases" methodname="LosingGameViewFocus_Releases" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="905117696" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000136" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1056" name="Request_CapturesOnlyWhenLockingWithAFocusedGameView" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.Request_CapturesOnlyWhenLockingWithAFocusedGameView" methodname="Request_CapturesOnlyWhenLockingWithAFocusedGameView" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="679413429" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000180" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="StartsNotCaptured_AndStaysSoWithoutAClick" fullname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests.StartsNotCaptured_AndStaysSoWithoutAClick" methodname="StartsNotCaptured_AndStaysSoWithoutAClick" classname="Toolbox.Core.Tests.PlayMode.EditorCursorCaptureTests" runstate="Runnable" seed="1247956420" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.000167" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1113" name="FadeTests" fullname="Toolbox.Core.Tests.PlayMode.FadeTests" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:51Z" duration="3.344075" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1116" name="CanvasGroup_CancelStopsWhereItIs" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_CancelStopsWhereItIs" methodname="CanvasGroup_CancelStopsWhereItIs" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1241077906" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.016770" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1122" name="CanvasGroup_DestroyedMidFadeEndsTheWait" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_DestroyedMidFadeEndsTheWait" methodname="CanvasGroup_DestroyedMidFadeEndsTheWait" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="454073644" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.003566" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1120" name="CanvasGroup_DisablingCancelsTheWait" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_DisablingCancelsTheWait" methodname="CanvasGroup_DisablingCancelsTheWait" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1833627156" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.003787" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1121" name="CanvasGroup_FadeOnEnableRunsAndFinishes" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_FadeOnEnableRunsAndFinishes" methodname="CanvasGroup_FadeOnEnableRunsAndFinishes" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="247586262" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:47Z" duration="0.201332" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="CanvasGroup_FadesOut" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_FadesOut" methodname="CanvasGroup_FadesOut" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1621201883" result="Passed" start-time="2026-11-29 23:24:47Z" end-time="2026-11-29 23:24:48Z" duration="0.201723" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1118" name="CanvasGroup_HideSetsZeroAtOnceAndCancelsFade" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_HideSetsZeroAtOnceAndCancelsFade" methodname="CanvasGroup_HideSetsZeroAtOnceAndCancelsFade" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="824496457" result="Passed" start-time="2026-11-29 23:24:48Z" end-time="2026-11-29 23:24:48Z" duration="0.003340" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1117" name="CanvasGroup_NewFadeReplacesOldOne" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_NewFadeReplacesOldOne" methodname="CanvasGroup_NewFadeReplacesOldOne" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="189052663" result="Passed" start-time="2026-11-29 23:24:48Z" end-time="2026-11-29 23:24:48Z" duration="0.102979" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="CanvasGroup_StartsHiddenAndFadesInOverTime" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_StartsHiddenAndFadesInOverTime" methodname="CanvasGroup_StartsHiddenAndFadesInOverTime" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="2038201726" result="Passed" start-time="2026-11-29 23:24:48Z" end-time="2026-11-29 23:24:48Z" duration="0.301722" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1119" name="CanvasGroup_ZeroDurationOutHides" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.CanvasGroup_ZeroDurationOutHides" methodname="CanvasGroup_ZeroDurationOutHides" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="638813278" result="Passed" start-time="2026-11-29 23:24:48Z" end-time="2026-11-29 23:24:48Z" duration="0.002509" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1125" name="TextFade_CancelStopsTheFadeAndAwaiterGetsFalse" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_CancelStopsTheFadeAndAwaiterGetsFalse" methodname="TextFade_CancelStopsTheFadeAndAwaiterGetsFalse" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="870925400" result="Passed" start-time="2026-11-29 23:24:48Z" end-time="2026-11-29 23:24:49Z" duration="1.225488" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1127" name="TextFade_DestroyedDuringStartDelayLeavesNothingRunning" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_DestroyedDuringStartDelayLeavesNothingRunning" methodname="TextFade_DestroyedDuringStartDelayLeavesNothingRunning" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1393106825" result="Passed" start-time="2026-11-29 23:24:49Z" end-time="2026-11-29 23:24:50Z" duration="0.405144" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1128" name="TextFade_DisableCancelsFade" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_DisableCancelsFade" methodname="TextFade_DisableCancelsFade" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1984110219" result="Passed" start-time="2026-11-29 23:24:50Z" end-time="2026-11-29 23:24:50Z" duration="0.202354" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1124" name="TextFade_ShowsPartialTextWhileRunning" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_ShowsPartialTextWhileRunning" methodname="TextFade_ShowsPartialTextWhileRunning" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="2068465504" result="Passed" start-time="2026-11-29 23:24:50Z" end-time="2026-11-29 23:24:50Z" duration="0.203662" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1126" name="TextFade_SkipJumpsToFullText" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_SkipJumpsToFullText" methodname="TextFade_SkipJumpsToFullText" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1019817665" result="Passed" start-time="2026-11-29 23:24:50Z" end-time="2026-11-29 23:24:50Z" duration="0.202503" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1123" name="TextFade_StartsEmptyThenRevealsAllTextAndFiresOnComplete" fullname="Toolbox.Core.Tests.PlayMode.FadeTests.TextFade_StartsEmptyThenRevealsAllTextAndFiresOnComplete" methodname="TextFade_StartsEmptyThenRevealsAllTextAndFiresOnComplete" classname="Toolbox.Core.Tests.PlayMode.FadeTests" runstate="Runnable" seed="1134932200" result="Passed" start-time="2026-11-29 23:24:50Z" end-time="2026-11-29 23:24:51Z" duration="0.261911" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1024" name="GameEventTests" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.020351" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1029" name="FloatVariable_ApproximatelyEqual_DoesNothing" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.FloatVariable_ApproximatelyEqual_DoesNothing" methodname="FloatVariable_ApproximatelyEqual_DoesNothing" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="1923939705" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.002027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1036" name="InspectorEdit_BoxedValue_RaisesChangedOnce" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.InspectorEdit_BoxedValue_RaisesChangedOnce" methodname="InspectorEdit_BoxedValue_RaisesChangedOnce" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="1401203778" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000940" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1035" name="OnGameEventDoAction_InvokesUnityEvent" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.OnGameEventDoAction_InvokesUnityEvent" methodname="OnGameEventDoAction_InvokesUnityEvent" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="774789373" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.003509" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1037" name="OnValidate_AfterValueChangedBehindOurBack_RaisesChangedOnce" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.OnValidate_AfterValueChangedBehindOurBack_RaisesChangedOnce" methodname="OnValidate_AfterValueChangedBehindOurBack_RaisesChangedOnce" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="385071185" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000922" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1026" name="Raise_PlainEvent_ReachesListeners" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Raise_PlainEvent_ReachesListeners" methodname="Raise_PlainEvent_ReachesListeners" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="636182900" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000365" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1025" name="Raise_ReachesTypedAndGenericListeners" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Raise_ReachesTypedAndGenericListeners" methodname="Raise_ReachesTypedAndGenericListeners" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="1412912016" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001207" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="Range_ClampsToLimits" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Range_ClampsToLimits" methodname="Range_ClampsToLimits" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="780504575" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000984" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1032" name="Range_MidValue_FiresNoLimitEvents" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Range_MidValue_FiresNoLimitEvents" methodname="Range_MidValue_FiresNoLimitEvents" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="1046702014" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000626" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1031" name="Range_MinMaxReached_FireOnReachAndOvershoot" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Range_MinMaxReached_FireOnReachAndOvershoot" methodname="Range_MinMaxReached_FireOnReachAndOvershoot" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="1887049379" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000746" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="Sender_Awake_RaisesEvent" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Sender_Awake_RaisesEvent" methodname="Sender_Awake_RaisesEvent" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="427131101" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.002300" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="Sender_Manual_SendRaisesEvent" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Sender_Manual_SendRaisesEvent" methodname="Sender_Manual_SendRaisesEvent" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="353717615" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001704" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="Variable_SettingEqualValue_DoesNothing" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Variable_SettingEqualValue_DoesNothing" methodname="Variable_SettingEqualValue_DoesNothing" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="2026812326" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000433" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1027" name="Variable_SettingValue_RaisesChanged" fullname="Toolbox.Core.Tests.PlayMode.GameEventTests.Variable_SettingValue_RaisesChanged" methodname="Variable_SettingValue_RaisesChanged" classname="Toolbox.Core.Tests.PlayMode.GameEventTests" runstate="Runnable" seed="2012286660" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000471" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1057" name="LifecycleDestroyHideTests" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.610843" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1058" name="DestroyAfterTime_DestroysAfterTheDelay_NotBefore" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests.DestroyAfterTime_DestroysAfterTheDelay_NotBefore" methodname="DestroyAfterTime_DestroysAfterTheDelay_NotBefore" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" seed="1617187325" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.603175" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="DestroyOnAwake_DestroysTheObject" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests.DestroyOnAwake_DestroysTheObject" methodname="DestroyOnAwake_DestroysTheObject" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" seed="396386813" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.002006" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1062" name="DisableInBuild_PostprocessDeactivatesEnabledComponents_AndSkipsDisabledOnes" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests.DisableInBuild_PostprocessDeactivatesEnabledComponents_AndSkipsDisabledOnes" methodname="DisableInBuild_PostprocessDeactivatesEnabledComponents_AndSkipsDisabledOnes" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" seed="1845763561" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001519" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1061" name="DisableInRelease_StaysActiveInTheEditor" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests.DisableInRelease_StaysActiveInTheEditor" methodname="DisableInRelease_StaysActiveInTheEditor" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" seed="1883930485" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000567" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1060" name="HideOnAwake_DeactivatesTheObject" fullname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests.HideOnAwake_DeactivatesTheObject" methodname="HideOnAwake_DeactivatesTheObject" classname="Toolbox.Core.Tests.PlayMode.LifecycleDestroyHideTests" runstate="Runnable" seed="953039614" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001607" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1063" name="LifecycleRandomTests" fullname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" classname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.026239" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1067" name="RandomObjectSelection_EmptyOrNullEntries_DoNotThrow" fullname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests.RandomObjectSelection_EmptyOrNullEntries_DoNotThrow" methodname="RandomObjectSelection_EmptyOrNullEntries_DoNotThrow" classname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" runstate="Runnable" seed="105082390" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001630" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="RandomObjectSelection_ExactlyOneActive_EachEnable_AndEveryObjectGetsPicked" fullname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests.RandomObjectSelection_ExactlyOneActive_EachEnable_AndEveryObjectGetsPicked" methodname="RandomObjectSelection_ExactlyOneActive_EachEnable_AndEveryObjectGetsPicked" classname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" runstate="Runnable" seed="740122172" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.003518" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1064" name="ShowRandomly_ChanceZero_HidesAll_ChanceOne_ShowsAll" fullname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests.ShowRandomly_ChanceZero_HidesAll_ChanceOne_ShowsAll" methodname="ShowRandomly_ChanceZero_HidesAll_ChanceOne_ShowsAll" classname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" runstate="Runnable" seed="559382377" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.003840" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="ShowRandomly_HalfChance_SplitsRoughlyEvenly_AndIsRepeatableWithSameSeed" fullname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests.ShowRandomly_HalfChance_SplitsRoughlyEvenly_AndIsRepeatableWithSameSeed" methodname="ShowRandomly_HalfChance_SplitsRoughlyEvenly_AndIsRepeatableWithSameSeed" classname="Toolbox.Core.Tests.PlayMode.LifecycleRandomTests" runstate="Runnable" seed="1399415627" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.015305" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1068" name="PauseOnEnableTests" fullname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests" classname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.006637" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1071" name="DestroyedWhileEnabled_RestoresTimeScale" fullname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests.DestroyedWhileEnabled_RestoresTimeScale" methodname="DestroyedWhileEnabled_RestoresTimeScale" classname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests" runstate="Runnable" seed="1449161897" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.003384" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1069" name="Enable_SetsTimeScale_AndDisableRestoresIt" fullname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests.Enable_SetsTimeScale_AndDisableRestoresIt" methodname="Enable_SetsTimeScale_AndDisableRestoresIt" classname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests" runstate="Runnable" seed="1724852245" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000693" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="StackedPauses_NewestWins_AndRemovingOldestKeepsNewest" fullname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests.StackedPauses_NewestWins_AndRemovingOldestKeepsNewest" methodname="StackedPauses_NewestWins_AndRemovingOldestKeepsNewest" classname="Toolbox.Core.Tests.PlayMode.PauseOnEnableTests" runstate="Runnable" seed="87635939" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000594" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1074" name="ResetOnPlayTests" fullname="Toolbox.Core.Tests.PlayMode.ResetOnPlayTests" classname="Toolbox.Core.Tests.PlayMode.ResetOnPlayTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.005491" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1075" name="Play_StartsWithInitialValueAndNoOldListeners" fullname="Toolbox.Core.Tests.PlayMode.ResetOnPlayTests.Play_StartsWithInitialValueAndNoOldListeners" methodname="Play_StartsWithInitialValueAndNoOldListeners" classname="Toolbox.Core.Tests.PlayMode.ResetOnPlayTests" runstate="Runnable" seed="43674379" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.004123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1076" name="RuntimeSetTests" fullname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests" classname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.005419" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1077" name="Add_StoresOnceAndRaisesOnAddOnce" fullname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests.Add_StoresOnceAndRaisesOnAddOnce" methodname="Add_StoresOnceAndRaisesOnAddOnce" classname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests" runstate="Runnable" seed="194362315" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.002190" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1079" name="EnablingAndDisablingAnItem_AddsAndRemovesIt" fullname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests.EnablingAndDisablingAnItem_AddsAndRemovesIt" methodname="EnablingAndDisablingAnItem_AddsAndRemovesIt" classname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests" runstate="Runnable" seed="1648602878" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001008" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1078" name="Remove_DeletesOnceAndRaisesOnRemoveOnce" fullname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests.Remove_DeletesOnceAndRaisesOnRemoveOnce" methodname="Remove_DeletesOnceAndRaisesOnRemoveOnce" classname="Toolbox.Core.Tests.PlayMode.RuntimeSetTests" runstate="Runnable" seed="661201129" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000634" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1080" name="SingletonPlayTests" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:52Z" duration="0.841662" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1081" name="AppTracker_ReportsPlayingAndNotQuitting" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.AppTracker_ReportsPlayingAndNotQuitting" methodname="AppTracker_ReportsPlayingAndNotQuitting" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="40273056" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000691" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1090" name="AppTrackerInstance_Destroyed_RaisesEventAndSetsQuitting" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.AppTrackerInstance_Destroyed_RaisesEventAndSetsQuitting" methodname="AppTrackerInstance_Destroyed_RaisesEventAndSetsQuitting" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="12058879" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.004299" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1086" name="Duplicate_LogsErrorsForBothSingletons" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Duplicate_LogsErrorsForBothSingletons" methodname="Duplicate_LogsErrorsForBothSingletons" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="692182653" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.005606" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Singleton] Something went really wrong. Duplicate PlaySingleton singleton found. Original singleton: first
+[Singleton] Duplicate singleton: second
+]]></output>
+                </test-case>
+                <test-case id="1082" name="Instance_CreatesOnceAndReturnsSame" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Instance_CreatesOnceAndReturnsSame" methodname="Instance_CreatesOnceAndReturnsSame" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="1039220984" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.000999" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1083" name="Instance_FindsExistingSceneObject" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Instance_FindsExistingSceneObject" methodname="Instance_FindsExistingSceneObject" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="1154388274" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:51Z" duration="0.001882" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Singleton] Using instance already created: existing
+]]></output>
+                </test-case>
+                <test-case id="1085" name="Instance_LoadsPrefabFromResourcesWithSameName" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Instance_LoadsPrefabFromResourcesWithSameName" methodname="Instance_LoadsPrefabFromResourcesWithSameName" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="1257567531" result="Passed" start-time="2026-11-29 23:24:51Z" end-time="2026-11-29 23:24:52Z" duration="0.803823" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="Instance_NeverCreatesDuringQuit" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Instance_NeverCreatesDuringQuit" methodname="Instance_NeverCreatesDuringQuit" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="822529434" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.002002" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Singleton] Instance 'Toolbox.Core.Tests.PlayMode.SingletonPlayTests+PlaySingleton' already destroyed on application quit. Won't create again - returning null.
+]]></output>
+                </test-case>
+                <test-case id="1087" name="QuitHandler_WithLiveTracker_RaisesEventAndBlocksCreation" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.QuitHandler_WithLiveTracker_RaisesEventAndBlocksCreation" methodname="QuitHandler_WithLiveTracker_RaisesEventAndBlocksCreation" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="1646030371" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.017586" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Singleton] Instance 'Toolbox.Core.Tests.PlayMode.SingletonPlayTests+PlaySingleton' already destroyed on application quit. Won't create again - returning null.
+]]></output>
+                </test-case>
+                <test-case id="1088" name="Reset_AllowsCreatingAgainAfterQuit" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Reset_AllowsCreatingAgainAfterQuit" methodname="Reset_AllowsCreatingAgainAfterQuit" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="825999659" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.000623" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1089" name="Reset_DropsStaleInstance" fullname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests.Reset_DropsStaleInstance" methodname="Reset_DropsStaleInstance" classname="Toolbox.Core.Tests.PlayMode.SingletonPlayTests" runstate="Runnable" seed="708227924" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.000982" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1091" name="SmokeTests" fullname="Toolbox.Core.Tests.PlayMode.SmokeTests" classname="Toolbox.Core.Tests.PlayMode.SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.081505" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <output><![CDATA[Asset changes: 2 imported, 2 deleted, 0 moved
+
+Imported:
+Assets/Resources
+Assets/Resources/PrefabSingleton.prefab
+
+Deleted:
+Assets/Resources/PrefabSingleton.prefab
+Assets/Resources
+
+]]></output>
+                <test-case id="1092" name="AssembliesUnderTestLoad" fullname="Toolbox.Core.Tests.PlayMode.SmokeTests.AssembliesUnderTestLoad" methodname="AssembliesUnderTestLoad" classname="Toolbox.Core.Tests.PlayMode.SmokeTests" runstate="Runnable" seed="1260971352" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:52Z" duration="0.001695" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1072" name="TriggerEventsTests" fullname="Toolbox.Core.Tests.PlayMode.TriggerEventsTests" classname="Toolbox.Core.Tests.PlayMode.TriggerEventsTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:53Z" duration="0.424732" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1073" name="EnteringAndLeavingTheTrigger_RaisesOnEnterAndOnExit" fullname="Toolbox.Core.Tests.PlayMode.TriggerEventsTests.EnteringAndLeavingTheTrigger_RaisesOnEnterAndOnExit" methodname="EnteringAndLeavingTheTrigger_RaisesOnEnterAndOnExit" classname="Toolbox.Core.Tests.PlayMode.TriggerEventsTests" runstate="Runnable" seed="1200057898" result="Passed" start-time="2026-11-29 23:24:52Z" end-time="2026-11-29 23:24:53Z" duration="0.419302" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1129" name="UnityEventsTests" fullname="Toolbox.Core.Tests.PlayMode.UnityEventsTests" classname="Toolbox.Core.Tests.PlayMode.UnityEventsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004103" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1130" name="EnableAndDisable_RaiseTheirEvents" fullname="Toolbox.Core.Tests.PlayMode.UnityEventsTests.EnableAndDisable_RaiseTheirEvents" methodname="EnableAndDisable_RaiseTheirEvents" classname="Toolbox.Core.Tests.PlayMode.UnityEventsTests" runstate="Runnable" seed="1773287881" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.001573" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1131" name="TypedEvents_PassTheirArguments" fullname="Toolbox.Core.Tests.PlayMode.UnityEventsTests.TypedEvents_PassTheirArguments" methodname="TypedEvents_PassTheirArguments" classname="Toolbox.Core.Tests.PlayMode.UnityEventsTests" runstate="Runnable" seed="1932458452" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.001339" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1132" name="UnityUtilsPlayTests" fullname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" classname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.009422" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1134" name="DestroyAllChildren_WhilePlaying_RemovesChildrenByEndOfFrame" fullname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests.DestroyAllChildren_WhilePlaying_RemovesChildrenByEndOfFrame" methodname="DestroyAllChildren_WhilePlaying_RemovesChildrenByEndOfFrame" classname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" runstate="Runnable" seed="977511469" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.001834" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1133" name="DestroyObject_WhilePlaying_DefersTheDestroy" fullname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests.DestroyObject_WhilePlaying_DefersTheDestroy" methodname="DestroyObject_WhilePlaying_DefersTheDestroy" classname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" runstate="Runnable" seed="1324369133" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.001164" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1135" name="WaitUntil_RunsTheActionOnceTheTestPasses" fullname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests.WaitUntil_RunsTheActionOnceTheTestPasses" methodname="WaitUntil_RunsTheActionOnceTheTestPasses" classname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" runstate="Runnable" seed="885314762" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.002455" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1136" name="WaitWhile_RunsTheActionOnceTheTestFails" fullname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests.WaitWhile_RunsTheActionOnceTheTestFails" methodname="WaitWhile_RunsTheActionOnceTheTestFails" classname="Toolbox.Core.Tests.PlayMode.UnityUtilsPlayTests" runstate="Runnable" seed="130852355" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.002325" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1137" name="WaitTests" fullname="Toolbox.Core.Tests.PlayMode.WaitTests" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.351295" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1143" name="Cancel_DestroyedGameObjectToken_Throws" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.Cancel_DestroyedGameObjectToken_Throws" methodname="Cancel_DestroyedGameObjectToken_Throws" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="1742701135" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.011025" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1144" name="CompletionSource_ManualCompletionWorks" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.CompletionSource_ManualCompletionWorks" methodname="CompletionSource_ManualCompletionWorks" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="1922245292" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004582" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1141" name="Frames_WaitsRequestedFrameCount" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.Frames_WaitsRequestedFrameCount" methodname="Frames_WaitsRequestedFrameCount" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="1614420894" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004513" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1142" name="RealSeconds_CompletesWhileTimeScaleIsZero" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.RealSeconds_CompletesWhileTimeScaleIsZero" methodname="RealSeconds_CompletesWhileTimeScaleIsZero" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="113960554" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.107056" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1138" name="Until_ResolvesWhenConditionTurnsTrue" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.Until_ResolvesWhenConditionTurnsTrue" methodname="Until_ResolvesWhenConditionTurnsTrue" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="970391592" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.007525" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1139" name="Until_WithTimeLimit_ReturnsFalseOnTimeout" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.Until_WithTimeLimit_ReturnsFalseOnTimeout" methodname="Until_WithTimeLimit_ReturnsFalseOnTimeout" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="699598301" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.209104" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1140" name="Until_WithTimeLimit_ReturnsTrueWhenMet" fullname="Toolbox.Core.Tests.PlayMode.WaitTests.Until_WithTimeLimit_ReturnsTrueWhenMet" methodname="Until_WithTimeLimit_ReturnsTrueWhenMet" classname="Toolbox.Core.Tests.PlayMode.WaitTests" runstate="Runnable" seed="1690519313" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004985" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestSuite" id="1149" name="Runtime" fullname="Toolbox.Core.Tests.Runtime" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.002375" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="InspectorAttributeTests" fullname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests" classname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.001860" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="ReadOnly_IsAPropertyAttributeOnTheField" fullname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests.ReadOnly_IsAPropertyAttributeOnTheField" methodname="ReadOnly_IsAPropertyAttributeOnTheField" classname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests" runstate="Runnable" seed="1325165600" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.000595" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="ToggleButton_IsAPropertyAttributeOnTheField" fullname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests.ToggleButton_IsAPropertyAttributeOnTheField" methodname="ToggleButton_IsAPropertyAttributeOnTheField" classname="Toolbox.Core.Tests.Runtime.InspectorAttributeTests" runstate="Runnable" seed="1331476154" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.000303" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1153" name="Toolbox.Tools.Tests.PlayMode.dll" fullname="C:/GitHub/Toolbox/.claude/worktrees/agent-a50bae401bdee2a24/Library/ScriptAssemblies/Toolbox.Tools.Tests.PlayMode.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004586" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28092" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1154" name="Toolbox" fullname="Toolbox" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.004219" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1155" name="Tools" fullname="Toolbox.Tools" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.003925" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1156" name="Tests" fullname="Toolbox.Tools.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.003443" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1157" name="PlayMode" fullname="Toolbox.Tools.Tests.PlayMode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.003161" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1151" name="SmokeTests" fullname="Toolbox.Tools.Tests.PlayMode.SmokeTests" classname="Toolbox.Tools.Tests.PlayMode.SmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.002868" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1152" name="AssembliesUnderTestLoad" fullname="Toolbox.Tools.Tests.PlayMode.SmokeTests.AssembliesUnderTestLoad" methodname="AssembliesUnderTestLoad" classname="Toolbox.Tools.Tests.PlayMode.SmokeTests" runstate="Runnable" seed="886820704" result="Passed" start-time="2026-11-29 23:24:53Z" end-time="2026-11-29 23:24:53Z" duration="0.002005" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/micha/AppData/LocalLow/DefaultCompany/Toolbox\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
