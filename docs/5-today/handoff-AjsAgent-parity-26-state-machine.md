@@ -11,7 +11,7 @@ Tests: the builder's own runs each needed a fix (EditMode run 1 had 3 failures, 
 I read the draft against the round 3 rules and the code. Step 6 was wrong: Next on the last state does nothing (Run stays active), and Previous with nothing active goes to the first state. Both match CoreUtils exactly, so I fixed the steps, not the code. I also added `git switch master` to the clean-up. Pushed; pull request #83 opened (MERGEABLE). #26 labelled needs review.
 
 ## The next step
-Done. The owner merged #83 as 2593da6c (2026-12-01); #26 is closed with the AjsAgent completed this label and an evidence comment. Left: removing the builder worktree .claude/worktrees/agent-ac27906cbb4d523a8, only with the owner's yes.
+Done. The owner merged #83 as 2593da6c (2026-12-01); #26 is closed with the AjsAgent completed this label and an evidence comment. The builder worktree was removed with the owner's yes (2026-12-01); the branch AjsAgent/parity-26-state-machine is kept.
 
 ## What is unverified
 - The manual-check steps in an open editor: the inspector's look and button tints, wrapping at different widths.
