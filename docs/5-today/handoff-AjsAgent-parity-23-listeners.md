@@ -9,7 +9,7 @@ Built by a builder in worktree .claude/worktrees/agent-a8fcb1c8771baa356 (now de
 I read the draft against docs/plans/round3-builder-rules.md and checked three expected results against the code: the warning text `TriggerSound has no clip to play.` (TriggerSound.cs:153), the cube hidden at Play start (EnableOnBool applies the value in Awake), and the Test button shown only in Play mode. I changed two wordings to match #80's checks: step 1a now says "File > New Scene, pick the Basic template, and click Create", and clean-up now discards the scene with Don't Save and then deletes the two check files. Pushed; pull request #81 opened (MERGEABLE, no CI checks, first line "Refs #23 (part of #12)", no footer). #23 labelled needs review.
 
 ## The next step
-The owner's manual check of #81. Ask the owner about one design choice: most listeners subscribe from Awake to OnDestroy instead of OnEnable to OnDisable, so a hidden object still hears the event that shows it again. Before the check: merge origin/master into the branch if master moved, then run EditMode and PlayMode twice. After the merge: close #23 with the AjsAgent completed this label and an evidence comment, and ask about removing the builder worktree.
+The owner's manual check of #81. The owner confirmed (2026-11-30) that most listeners subscribe from Awake to OnDestroy, so a hidden object still hears the event that shows it again (Decisions.md). Before the check: merge origin/master into the branch if master moved, then run EditMode and PlayMode twice. After the merge: close #23 with the AjsAgent completed this label and an evidence comment, and ask about removing the builder worktree.
 
 ## What is unverified
 - The manual-check steps in an open editor.

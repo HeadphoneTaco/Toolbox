@@ -195,4 +195,4 @@
 - Owner set the plugin's owner-account setting to HeadphoneTaco in their own Claude Code settings (the plugin refuses agent edits to that key). Checked: the file is valid JSON and the session-start check now reports the repo as owned by HeadphoneTaco.
 - #23 built (9bb69f2f): EditMode 535/536 twice (1 skipped), PlayMode 151/151 twice, result files name the builder's worktree. Draft read against the round 3 rules, two wordings aligned with #80's checks. PR #81 opened, #23 needs review.
 - #24 built (dfbf7bc5): EditMode 534/535 twice (1 skipped), PlayMode 162/162 twice, result files name the builder's worktree; adds two Input System references to the PlayMode test asmdef. Draft corrected (new scene first, no guessed colour, Ctrl+K Search note, Don't Save clean-up). PR #82 opened, #24 needs review. Both PRs MERGEABLE, no shared files between them. Both branches released; builder worktrees kept until after the merges.
-
+- Owner kept #23's choice that most listeners listen from Awake to OnDestroy; logged in Decisions.md and noted on #81.

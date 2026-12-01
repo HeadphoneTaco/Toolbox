@@ -104,3 +104,14 @@ In the editor, Escape frees the cursor but a click in the Game view locks it aga
 **Why.** The owner owns the repo, so the plugin's "someone else's repo" default does not fit here. Keeping every tier on one branch keeps the notes in one place.
 
 **Status.** Standing.
+
+## 2026-11-30: Listener components listen for their whole lifetime (#23)
+
+**Context.** The #23 builder made most of the rebuilt listener components (EnableOnBool, OnGameEventSetActive, OnGameVariableSetActive, OnGameVariableSetEnabled, OnGameVariableToggle, OnVariableBoolEvents, OnVariableFloatEvents and TriggerSound) subscribe in Awake and unsubscribe in OnDestroy, not OnEnable and OnDisable. Pull request #81 asked the owner to confirm.
+
+**Decision.** The owner chose to keep it ("Yes, keep it"). OnFloatEventToBool, OnVariableStringEvents and QuitEventHandler keep OnEnable and OnDisable, as in the draft.
+
+**Why.** These components usually hide their own object. With OnEnable and OnDisable, a hidden object stops listening and never hears the event that should show it again. Every listener still unsubscribes when destroyed, and the tests check that no listener is left behind.
+
+**Status.** Standing.
+
