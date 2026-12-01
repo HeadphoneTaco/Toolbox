@@ -11,7 +11,7 @@ Design choices in the draft: bindings use Input System `Key` and `MouseButton` t
 I read the draft against the round 3 rules and checked step 2's list text (KeyAction.ToString is "<key label>: <name>", ordered by key) and the log line order (the action runs, then "<key> Down: <name>" is logged). I changed four things: step 1 now opens a new Basic scene first (the helper builds objects in the open scene); step 2b no longer guesses a grey colour and describes the box as a dimmed display-only text box near the bottom left; step 7c notes that Ctrl+K is also Unity's Search shortcut; clean-up discards the scene with Don't Save. Pushed; pull request #82 opened (MERGEABLE, no CI checks, first line "Refs #24 (part of #12)", no footer). #24 labelled needs review.
 
 ## The next step
-Done. The owner merged #82 as 99817239 (2026-12-01); #24 is closed with the AjsAgent completed this label and an evidence comment. Left: removing the builder worktree .claude/worktrees/agent-a9ce4d5ea5f1a2773, only with the owner's yes.
+Done. The owner merged #82 as 99817239 (2026-12-01); #24 is closed with the AjsAgent completed this label and an evidence comment. The builder worktree was removed with the owner's yes (2026-12-01); the branch AjsAgent/parity-24-input is kept.
 
 ## What is unverified
 - The on-screen list drawing, touch and pen pointers, pressing on UI in global mode, EscapeQuit really leaving Play mode, and RaiseGameEventOnInput against the project-wide actions asset.
