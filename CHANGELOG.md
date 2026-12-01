@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Notes: #39 is built and in review as pull request #85.
 - Adds the motion and visual effect components and the Look At Target inspector (#84 for #27, `f34966eb`).
 - Adds the state machine and its inspectors (#83 for #26, `2593da6c`).
 - Notes: #26 and #27 are built and in review as pull requests #83 and #84.
