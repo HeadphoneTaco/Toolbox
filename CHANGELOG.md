@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Adds the editor title changer on Unity's own title hook, showing the git branch (#85 for #39, `bc559441`).
 - Notes: #39 is built and in review as pull request #85.
 - Adds the motion and visual effect components and the Look At Target inspector (#84 for #27, `f34966eb`).
 - Adds the state machine and its inspectors (#83 for #26, `2593da6c`).
