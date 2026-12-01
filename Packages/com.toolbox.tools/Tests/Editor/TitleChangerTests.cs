@@ -1,0 +1,126 @@
+#nullable enable
+using System.IO;
+using NUnit.Framework;
+using Toolbox.Tools.Editor.TitleChanger;
+
+namespace Toolbox.Tools.Tests.Editor
+{
+    public class TitleChangerTests
+    {
+        private string _dir = string.Empty;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _dir = Path.Combine(Path.GetTempPath(), "toolbox-title-" + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(_dir);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Directory.Delete(_dir, true);
+        }
+
+        [Test]
+        public void Build_WithoutVc_IsFolderAndVersion()
+        {
+            Assert.AreEqual("Game - Unity 6000.3.15f1", TitleText.Build("Game", "6000.3.15f1", false, "ignored"));
+        }
+
+        [Test]
+        public void Build_WithVc_AppendsInfo()
+        {
+            Assert.AreEqual("Game - Unity 6000.3.15f1 - main", TitleText.Build("Game", "6000.3.15f1", true, "main"));
+        }
+
+        [Test]
+        public void ProjectFolderName_PlainPath_IsLastFolder()
+        {
+            Assert.AreEqual("Game", TitleText.ProjectFolderName("C:/Work/Game"));
+        }
+
+        [Test]
+        public void ProjectFolderName_ClientFolder_KeepsParent()
+        {
+            Assert.AreEqual("Game/client", TitleText.ProjectFolderName("C:/Work/Game/client"));
+            Assert.AreEqual("Game/Client/Unity_Client", TitleText.ProjectFolderName("C:/Work/Game/Client/Unity_Client"));
+        }
+
+        [Test]
+        public void ProjectFolderName_RepeatedFolderName_IsNotJoinedFromTheFirstMatch()
+        {
+            // CoreUtils returned "Game/Game" here because IndexOf found the first "Game".
+            Assert.AreEqual("Game", TitleText.ProjectFolderName("C:/Game/Game"));
+        }
+
+        [Test]
+        public void ProjectFolderName_EveryPieceHasClient_ReturnsWholePath()
+        {
+            Assert.AreEqual("client/client", TitleText.ProjectFolderName("client/client"));
+        }
+
+        [Test]
+        public void ProjectRootFromDataPath_OnlyStripsTheLastAssetsFolder()
+        {
+            Assert.AreEqual("C:/Assets/Game", TitleText.ProjectRootFromDataPath("C:/Assets/Game/Assets"));
+            Assert.AreEqual("C:/Work/Game", TitleText.ProjectRootFromDataPath("C:/Work/Game/Assets"));
+        }
+
+        [Test]
+        public void ParseHead_Branch_ReturnsName()
+        {
+            Assert.AreEqual("AjsAgent/x", GitBranchReader.ParseHead("ref: refs/heads/AjsAgent/x\n"));
+        }
+
+        [Test]
+        public void ParseHead_Detached_ReturnsShortId()
+        {
+            Assert.AreEqual("f34966e", GitBranchReader.ParseHead("f34966eb0000000000000000000000000000abcd\n"));
+        }
+
+        [Test]
+        public void ParseHead_Empty_ReturnsNull()
+        {
+            Assert.IsNull(GitBranchReader.ParseHead("  \n"));
+        }
+
+        [Test]
+        public void Read_NormalRepo_ReturnsBranch()
+        {
+            Directory.CreateDirectory(Path.Combine(_dir, ".git"));
+            File.WriteAllText(Path.Combine(_dir, ".git", "HEAD"), "ref: refs/heads/main\n");
+            Assert.AreEqual("main", GitBranchReader.Read(_dir));
+        }
+
+        [Test]
+        public void Read_WorktreeGitFile_FollowsRelativePointer()
+        {
+            string real = Path.Combine(_dir, "meta", "wt");
+            Directory.CreateDirectory(real);
+            File.WriteAllText(Path.Combine(real, "HEAD"), "ref: refs/heads/feature\n");
+            string project = Path.Combine(_dir, "project");
+            Directory.CreateDirectory(project);
+            File.WriteAllText(Path.Combine(project, ".git"), "gitdir: ../meta/wt\n");
+            Assert.AreEqual("feature", GitBranchReader.Read(project));
+        }
+
+        [Test]
+        public void Read_WorktreeGitFile_FollowsAbsolutePointer()
+        {
+            string real = Path.Combine(_dir, "abs");
+            Directory.CreateDirectory(real);
+            File.WriteAllText(Path.Combine(real, "HEAD"), "0123456789abcdef0123456789abcdef01234567\n");
+            string project = Path.Combine(_dir, "project");
+            Directory.CreateDirectory(project);
+            File.WriteAllText(Path.Combine(project, ".git"), "gitdir: " + real + "\n");
+            Assert.AreEqual("0123456", GitBranchReader.Read(project));
+        }
+
+        [Test]
+        public void Read_NoRepo_ReturnsNull()
+        {
+            Assert.IsNull(GitBranchReader.Read(_dir));
+        }
+    }
+}
