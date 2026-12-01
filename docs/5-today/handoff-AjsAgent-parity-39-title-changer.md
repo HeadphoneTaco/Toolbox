@@ -11,7 +11,7 @@ Tests: EditMode total 568, passed 567, skipped 1, twice (builder's run on 3279c5
 Draft checks: the editor reports Version Control mode "Visible Meta Files" with no plugin, so the git branch shows; Unity 6000.3.15f1; the folder rule gives "Toolbox" for this project. I wrote the exact titles into steps 2, 3, 4 and 5, added Don't Save to step 4's new scene, made the clean-up's `git switch master` unconditional, and rewrote two example paths without a drive letter. Pushed; pull request #85 opened (MERGEABLE). #39 labelled needs review.
 
 ## Decisions for the owner (in the draft)
-- The git branch shown when Unity has no version control plugin (CoreUtils showed "[no version control]").
+- Settled 2026-12-01: the git branch is shown when Unity has no version control plugin (owner's choice, Decisions.md). No code change.
 
 ## The next step
 The owner's manual check of #85. Read Editor.log before any test run. After the merge: close #39 with the AjsAgent completed this label and an evidence comment, and ask about removing the builder worktree.

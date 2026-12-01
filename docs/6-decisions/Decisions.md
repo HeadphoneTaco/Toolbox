@@ -125,3 +125,13 @@ In the editor, Escape frees the cursor but a click in the Game view locks it aga
 
 **Status.** Standing.
 
+## 2026-12-01: The title changer shows the git branch (#39)
+
+**Context.** CoreUtils' editor title changer only knew Unity's version control plugins, such as Perforce, so in a git project it showed `[no version control]`. The #39 rebuild reads the current branch from `.git/HEAD` when Unity has no version control plugin. Pull request #85 asked the owner to confirm.
+
+**Decision.** The owner chose "Show the git branch". When Unity has no plugin and the project folder holds a git repository, the title ends with the branch name, or the short commit id on a detached HEAD. `[no version control]` remains for a project with no repository.
+
+**Why.** This project uses git with Unity's Version Control mode set to Visible Meta Files, so CoreUtils' text would carry no information here.
+
+**Status.** Standing.
+
