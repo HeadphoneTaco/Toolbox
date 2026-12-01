@@ -22,7 +22,7 @@ namespace Toolbox.Core
         [FormerlySerializedAs("m_Targets")]
         [SerializeField] private Renderer?[]? _targets;
 
-        private readonly MaterialPropertyBlock _block = new MaterialPropertyBlock();
+        private MaterialPropertyBlock? _block;
 
         private void Reset()
         {
@@ -53,6 +53,7 @@ namespace Toolbox.Core
                     target.sharedMaterial = shared;
                 }
 
+                _block ??= new MaterialPropertyBlock();
                 target.GetPropertyBlock(_block);
                 _block.SetColor(property, tint);
                 target.SetPropertyBlock(_block);

@@ -303,6 +303,7 @@ namespace Toolbox.Core.Tests.PlayMode
             go.SetActive(false);
             Material original = Track(new Material(Shader.Find("UI/Default")));
             CanvasRenderer renderer = go.GetComponent<CanvasRenderer>();
+            renderer.materialCount = 1;
             renderer.SetMaterial(original, 0);
             return (go, renderer, original);
         }
