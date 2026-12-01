@@ -199,3 +199,4 @@
 
 ## 2026-12-01
 - #81 merged by the owner (6a3495f0); #23 closed with evidence and the AjsAgent completed this label (needs review removed). #82 still MERGEABLE with the new master. Asked the owner about removing the #23 builder worktree.
+- #23 builder worktree agent-a8fcb1c8771baa356 removed with the owner's approval. Branch AjsAgent/parity-23-listeners kept (the owner's main folder is on it). Left: the #24 builder worktree, kept until #82 merges.

@@ -9,7 +9,7 @@ Built by a builder in worktree .claude/worktrees/agent-a8fcb1c8771baa356 (now de
 I read the draft against docs/plans/round3-builder-rules.md and checked three expected results against the code: the warning text `TriggerSound has no clip to play.` (TriggerSound.cs:153), the cube hidden at Play start (EnableOnBool applies the value in Awake), and the Test button shown only in Play mode. I changed two wordings to match #80's checks: step 1a now says "File > New Scene, pick the Basic template, and click Create", and clean-up now discards the scene with Don't Save and then deletes the two check files. Pushed; pull request #81 opened (MERGEABLE, no CI checks, first line "Refs #23 (part of #12)", no footer). #23 labelled needs review.
 
 ## The next step
-Done. The owner merged #81 as 6a3495f0 (2026-12-01); #23 is closed with the AjsAgent completed this label and an evidence comment. Left: removing the builder worktree .claude/worktrees/agent-a8fcb1c8771baa356, only with the owner's yes.
+Done. The owner merged #81 as 6a3495f0 (2026-12-01); #23 is closed with the AjsAgent completed this label and an evidence comment. The builder worktree was removed with the owner's yes (2026-12-01); the branch AjsAgent/parity-23-listeners is kept.
 
 ## What is unverified
 - The manual-check steps in an open editor.
