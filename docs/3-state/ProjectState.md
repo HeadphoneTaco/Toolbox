@@ -21,8 +21,9 @@ Measured on 2026-12-01 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
   on the new Input System (#82), #25 UI bindings (#80), #26 state machine (#83), #27 motion and visual effects (#84), #39 editor title changer (#85),
   #28 lifecycle and scene components (#79), #34 Find Missing Scripts (#76), #43 Create C# Editor
   Script (#77).
-- **Being built:** #31 Asset Usages, by a builder in its own worktree, started 2026-12-01, with SQLite
-  3.54.1 for x64 and ARM64 (Decisions.md).
+- **In review:** #31 Asset Usages (pull request #87), tested twice, with SQLite 3.54.1 for x64 and
+  ARM64 (Decisions.md), waiting for the owner's manual check. The ARM64 library has never loaded
+  here (the editor is x64 under emulation).
 
 ## Milestone 5: Parity round 4
 
