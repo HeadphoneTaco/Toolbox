@@ -135,3 +135,13 @@ In the editor, Escape frees the cursor but a click in the Game view locks it aga
 
 **Status.** Standing.
 
+## 2026-12-01: Asset Usages uses SQLite 3.54.1 for both CPUs (#31)
+
+**Context.** Choice B (2026-11-27) said to ship an ARM64 SQLite library beside CoreUtils' x64 one, each loading only on its own CPU, with the ARM64 file and its source confirmed before any download. Checking first showed that CoreUtils' `sqlite3.dll` is SQLite 3.6.23 from March 2010, x64 only. It also showed that the Unity editor on the owner's machine is an x64 program running under emulation on Windows ARM64, so it loads the x64 library.
+
+**Decision.** The owner chose option 1: replace CoreUtils' 2010 library with SQLite 3.54.1 for both CPUs, x64 and ARM64, each set to load only in the Editor on its own CPU. With the owner's go-ahead, both official builds were downloaded from sqlite.org and matched the page's sizes and SHA3-256 hashes. They are kept in `_downloads/sqlite-3.54.1` in the owner's project folder, with a README.
+
+**Why.** The alternatives were to keep the 2010 library and add only ARM64 (two versions side by side, one of them 16 years old), or to ship only x64 for now (which would reverse choice B). SQLite's C interface, which CoreUtils' wrapper calls by name, is still present in current builds, and SQLite is in the public domain.
+
+**Status.** Standing. It refines choice B (same layout, current versions), so choice B's entry stays.
+

@@ -21,8 +21,8 @@ Measured on 2026-12-01 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
   on the new Input System (#82), #25 UI bindings (#80), #26 state machine (#83), #27 motion and visual effects (#84), #39 editor title changer (#85),
   #28 lifecycle and scene components (#79), #34 Find Missing Scripts (#76), #43 Create C# Editor
   Script (#77).
-- **Blocked:** #31 Asset Usages waits on the owner's confirmation of the ARM64 SQLite file and its
-  source, before anything is downloaded.
+- **Not started, unblocked:** #31 Asset Usages. SQLite was settled on 2026-12-01: 3.54.1 for x64 and
+  ARM64, downloaded and verified (Decisions.md).
 
 ## Milestone 5: Parity round 4
 
