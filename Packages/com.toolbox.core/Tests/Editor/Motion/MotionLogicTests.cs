@@ -136,7 +136,7 @@ namespace Toolbox.Core.Tests.Editor
         }
 
         [Test]
-        public void LookAtTarget_WithoutATarget_FacesTheUtilCamera()
+        public void LookAtTarget_WithoutATarget_DoesNothing_EvenWithACamera()
         {
             _root = new GameObject("looker");
             GameObject cam = new GameObject("cam");
@@ -145,11 +145,13 @@ namespace Toolbox.Core.Tests.Editor
                 cam.AddComponent<Camera>();
                 cam.transform.position = new Vector3(0, 0, 10);
                 UnityUtils.SetUtilCamera(cam.GetComponent<Camera>());
+                Quaternion before = Quaternion.Euler(30, 60, 0);
+                _root.transform.rotation = before;
                 LookAtTarget look = _root.AddComponent<LookAtTarget>();
 
                 look.UpdateLook();
 
-                Assert.Less(Vector3.Angle(_root.transform.forward, Vector3.forward), 0.01f);
+                Assert.Less(Quaternion.Angle(_root.transform.rotation, before), 0.01f, "An empty target must leave the rotation alone, as in CoreUtils.");
             }
             finally
             {
