@@ -14,7 +14,7 @@ Draft checks: the editor reports Version Control mode "Visible Meta Files" with 
 - Settled 2026-12-01: the git branch is shown when Unity has no version control plugin (owner's choice, Decisions.md). No code change.
 
 ## The next step
-Done. The owner merged #85 as bc559441 (2026-12-01); #39 is closed with the AjsAgent completed this label and an evidence comment. Follow-up: issue #86, options to show the scene name and the build target. Left: removing the builder worktree .claude/worktrees/agent-a9a732094c550e69a, only with the owner's yes.
+Done. The owner merged #85 as bc559441 (2026-12-01); #39 is closed with the AjsAgent completed this label and an evidence comment. Follow-up: issue #86, options to show the scene name and the build target. The builder worktree was removed with the owner's yes (2026-12-01); the branch AjsAgent/parity-39-title-changer is kept.
 
 ## What is unverified
 - The real title bar text (a test cannot read the window title); the manual check covers it.
