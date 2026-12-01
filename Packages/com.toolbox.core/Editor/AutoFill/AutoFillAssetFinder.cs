@@ -13,6 +13,44 @@ namespace Toolbox.Core.Editor
     {
         internal const string NoneName = "None";
 
+        /// <summary>
+        /// Optional fast search a package can set (the Tools package sets it to its reference database). Given a component
+        /// type it returns the GUIDs of the prefabs that may hold it, or null for "no answer, search normally". Only used when
+        /// the field has no custom filter and no search folder.
+        /// </summary>
+        internal static Func<Type, IReadOnlyList<string>?>? ComponentPrefabSearch;
+
+        private static string[]? AskComponentPrefabSearch(Type componentType)
+        {
+            Func<Type, IReadOnlyList<string>?>? search = ComponentPrefabSearch;
+            if (search == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                IReadOnlyList<string>? answer = search(componentType);
+                if (answer == null)
+                {
+                    return null;
+                }
+
+                string[] guids = new string[answer.Count];
+                for (int i = 0; i < guids.Length; i++)
+                {
+                    guids[i] = answer[i];
+                }
+
+                return guids;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning($"Auto Fill: the fast prefab search failed, searching normally instead. {exception.Message}");
+                return null;
+            }
+        }
+
         /// <summary>Builds the AssetDatabase filter. The type is auto-added unless the custom filter has its own 't:'.</summary>
         internal static string BuildFilter(Type assetType, string? customFilter)
         {
@@ -35,9 +73,15 @@ namespace Toolbox.Core.Editor
         {
             string filter = BuildFilter(assetType, customFilter);
             string[] folders = string.IsNullOrEmpty(searchFolder) ? Array.Empty<string>() : new[] { searchFolder! };
-            string[] guids = AssetDatabase.FindAssets(filter, folders);
-            List<string> result = new List<string>(guids.Length);
             bool isComponent = IsComponent(assetType);
+            string[]? guids = null;
+            if (isComponent && string.IsNullOrEmpty(customFilter) && string.IsNullOrEmpty(searchFolder))
+            {
+                guids = AskComponentPrefabSearch(assetType);
+            }
+
+            guids ??= AssetDatabase.FindAssets(filter, folders);
+            List<string> result = new List<string>(guids.Length);
             foreach (string guid in guids)
             {
                 if (!isComponent || LoadAsset(guid, assetType) != null)
