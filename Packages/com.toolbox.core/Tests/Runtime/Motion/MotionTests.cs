@@ -374,5 +374,42 @@ namespace Toolbox.Core.Tests.PlayMode
 
             Assert.AreEqual(withCopy - 1, MaterialCount);
         }
+
+        [UnityTest]
+        public IEnumerator LookAtTarget_InPlayMode_KeepsFacingATargetThatMoves()
+        {
+            GameObject target = Track(new GameObject("look target"));
+            target.transform.position = new Vector3(5, 0, 0);
+            GameObject looker = Track(new GameObject("looker"));
+            LookAtTarget look = looker.AddComponent<LookAtTarget>();
+            UiTestUtils.Set(look, "_target", target.transform);
+
+            yield return Frames(2);
+            Assert.Less(Vector3.Angle(looker.transform.forward, Vector3.right), 0.1f, "faces the target on its first frames");
+
+            target.transform.position = new Vector3(0, 3, -5);
+            yield return Frames(2);
+            Vector3 toTarget = (target.transform.position - looker.transform.position).normalized;
+            Assert.Less(Vector3.Angle(looker.transform.forward, toTarget), 0.1f, "turns to follow once the target moves");
+        }
+
+        [UnityTest]
+        public IEnumerator LookAtTarget_InPlayMode_WithFlip_KeepsItsBackToATargetThatMoves()
+        {
+            GameObject target = Track(new GameObject("look target"));
+            target.transform.position = new Vector3(0, 0, 5);
+            GameObject looker = Track(new GameObject("looker"));
+            LookAtTarget look = looker.AddComponent<LookAtTarget>();
+            UiTestUtils.Set(look, "_target", target.transform);
+            UiTestUtils.Set(look, "_flip", true);
+
+            yield return Frames(2);
+            Assert.Less(Vector3.Angle(looker.transform.forward, Vector3.back), 0.1f, "faces away on its first frames");
+
+            target.transform.position = new Vector3(-4, 2, 0);
+            yield return Frames(2);
+            Vector3 away = (looker.transform.position - target.transform.position).normalized;
+            Assert.Less(Vector3.Angle(looker.transform.forward, away), 0.1f, "keeps facing away once the target moves");
+        }
     }
 }
