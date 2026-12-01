@@ -31,6 +31,8 @@ Manual checks, the owner's rules (all of them matter):
 - If the helper creates scene objects, the first numbered step opens a new scene ("Choose `File > New Scene`, pick the Basic template, and click Create.") and the clean-up step discards it ("Choose `File > New Scene`, and when Unity asks to save the changes to the open scene, choose Don't Save."), so nothing lands in the owner's own scenes (#82).
 - A key the owner presses in Play mode must not be a Unity editor shortcut: Ctrl+K opened Unity's Search window in #82's check and the binding never ran. Free Ctrl+letter combinations in the owner's editor (measured 2026-12-01): Ctrl+E, H, J, L, M, Q. Plain letters and Space were fine.
 - A check that counts Unity objects to prove nothing leaks must count only the scene's own objects. `Resources.FindObjectsOfTypeAll<Material>()` also returns material files and about 110 of Unity's hidden render and editor materials, which come and go by themselves (#84's count drifted from 161 to 157). Skip `EditorUtility.IsPersistent` objects, `HideFlags.DontSave` objects and names starting with "Hidden/".
+- A manual check covers what only a person can judge. Leave out anything an automated test already proves (#84's grid step added nothing), and include the component's main job as it runs in Play mode (#84 had no step or test for Look At Target following a moving target).
+- Test a component's every-frame behaviour in PlayMode, over several frames with the input changing, not only by calling its update method directly.
 - End with a clean-up step. Warn first if anything cannot be undone.
 
 ## Committing
