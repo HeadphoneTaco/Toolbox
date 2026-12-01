@@ -28,6 +28,8 @@ Manual checks, the owner's rules (all of them matter):
 - Undo steps: use Edit > Undo History. Clicking an entry returns the scene to the state right after that entry ran, so to undo a command say "click the entry recorded just before <command entry name>" and add "(below it with Show Latest Action First, above it with Show Latest Action Last)". To redo, click the command's own entry. Never say "below" or "above" alone. Hierarchy selection changes are undo steps too.
 - Describe what the owner will actually see, and never guess colours. In Unity 6, a UI Toolkit `HelpBox` (and IMGUI `EditorGUILayout.HelpBox`) is a grey box with an icon: Info is a "!" in a speech bubble, Warning a yellow triangle, Error a red circle. The box itself is not blue, yellow or red.
 - Avoid wording a literal name could make look like a typo; avoid terminal commands where a UI action does the job (the owner's File Explorer does not open PowerShell from the address bar).
+- If the helper creates scene objects, the first numbered step opens a new scene ("Choose `File > New Scene`, pick the Basic template, and click Create.") and the clean-up step discards it ("Choose `File > New Scene`, and when Unity asks to save the changes to the open scene, choose Don't Save."), so nothing lands in the owner's own scenes (#82).
+- A key the owner presses in Play mode must not be a Unity editor shortcut: Ctrl+K opened Unity's Search window in #82's check and the binding never ran. Free Ctrl+letter combinations in the owner's editor (measured 2026-12-01): Ctrl+E, H, J, L, M, Q. Plain letters and Space were fine.
 - End with a clean-up step. Warn first if anything cannot be undone.
 
 ## Committing
