@@ -18,11 +18,11 @@ I checked the draft's expected values against the code: the grid line (-0.50, 0.
 - The RotateRigidbody regression test may not prove its fix.
 
 ## The next step
-The owner's manual check of #84. After the merge: close #27 with the label and an evidence comment; move the long comment block in Runtime/Motion/ColorOffset.cs (lines 7 to 13) to a docs page, as the plugin's comment hook asked; ask about removing the builder worktree.
+Done. The owner merged #84 as f34966eb (2026-12-01); #27 is closed with the AjsAgent completed this label and an evidence comment. Left: moving the long comment block in Runtime/Motion/ColorOffset.cs (lines 7 to 13) to a docs page, as the plugin's comment hook asked (needs its own branch and pull request), and removing the builder worktree .claude/worktrees/agent-ae977d76c77412d60, only with the owner's yes.
 
 ## What is unverified
 - The manual-check steps in an open editor, including the pulse under URP with the Sprites/Default shader the helper uses.
 - AlwaysOnTop in a real canvas.
 
 ## The issue numbers
-Parity parent #12. This branch: #27 via pull request #84. Also in review: #26 (#83).
+Parity parent #12. This branch: #27 via pull request #84, merged and closed. #26 (#83) is merged and closed too.

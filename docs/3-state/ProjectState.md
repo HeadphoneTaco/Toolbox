@@ -1,16 +1,16 @@
 # Project state
 
 Measured on 2026-12-01 against [the roadmap](../2-roadmap/Roadmap.md), from GitHub's issue list and
-`master` at `2593da6c`.
+`master` at `f34966eb`.
 
-**Headline: 66%.** 33 of the 50 planned issues are closed with their acceptance checked.
+**Headline: 68%.** 34 of the 50 planned issues are closed with their acceptance checked.
 
 | Milestone | Closed | Status |
 |---|---|---|
 | 1. Foundation | 6 of 6 | Done |
 | 2. Parity round 1 | 3 of 3 | Done |
 | 3. Parity round 2 | 16 of 16 | Done, x64 VM check passed 2026-11-29 |
-| 4. Parity round 3 | 8 of 11 | In progress |
+| 4. Parity round 3 | 9 of 11 | In progress |
 | 5. Parity round 4 | 0 of 2 | Not started; waits on Asset Buckets (done) and round 3 |
 | 6. Follow-ups and final re-check | 0 of 12 | Not started |
 | 7. Installable release | not counted | Not defined |
@@ -18,11 +18,9 @@ Measured on 2026-12-01 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
 ## Milestone 4: Parity round 3
 
 - **Built and merged:** #20 Asset Buckets (#78), #23 listener components (#81), #24 input components
-  on the new Input System (#82), #25 UI bindings (#80), #26 state machine (#83),
+  on the new Input System (#82), #25 UI bindings (#80), #26 state machine (#83), #27 motion and visual effects (#84),
   #28 lifecycle and scene components (#79), #34 Find Missing Scripts (#76), #43 Create C# Editor
   Script (#77).
-- **In review:** #27 motion and visual effects (pull request #84), tested twice on its final code,
-  waiting for the owner's manual check.
 - **Not started:** #39 editor title changer.
 - **Blocked:** #31 Asset Usages waits on the owner's confirmation of the ARM64 SQLite file and its
   source, before anything is downloaded.
