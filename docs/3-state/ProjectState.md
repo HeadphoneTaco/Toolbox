@@ -21,8 +21,8 @@ Measured on 2026-12-01 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
   on the new Input System (#82), #25 UI bindings (#80),
   #28 lifecycle and scene components (#79), #34 Find Missing Scripts (#76), #43 Create C# Editor
   Script (#77).
-- **Being built:** #26 state machine and #27 motion and visual effects, each by a builder in its own
-  worktree, started 2026-12-01.
+- **In review:** #26 state machine (pull request #83) and #27 motion and visual effects (pull request
+  #84), both tested twice on their final code, waiting for the owner's manual check.
 - **Not started:** #39 editor title changer.
 - **Blocked:** #31 Asset Usages waits on the owner's confirmation of the ARM64 SQLite file and its
   source, before anything is downloaded.

@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Notes: #26 and #27 are built and in review as pull requests #83 and #84.
 - Adds the input components on the new Input System: key bindings, key-press and input events, Escape Quit, mouse-down events (#82 for #24, `99817239`).
 - Adds the event and variable listener components (#81 for #23, `6a3495f0`).
 - Notes: #23 and #24 are built and in review as pull requests #81 and #82.
