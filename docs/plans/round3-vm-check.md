@@ -1,0 +1,21 @@
+# Round 3 x64 VM check
+
+The end-of-round check from section 4 of `docs/plans/parity-build-plan.html`, for round 3. The owner runs it on the school's x64 Windows VM, where Claude cannot run, and replies with the results.
+
+**What it tests:** master at `0656054c` (the merge of pull request #87, the last round 3 issue). That code is identical to `35ce3ff1`, which passed on the owner's ARM64 PC: EditMode 606 of 607 (1 skipped in batch runs) and PlayMode 218 of 218, twice each. The VM is the first real x64 processor to run round 3, and the first to run the x64 SQLite library natively.
+
+## Steps
+
+1. **Update the Toolbox folder to master.** On the VM, open the Toolbox folder you cloned in round 2 (the one that holds `Assets`, `Packages` and `ProjectSettings`). Right-click an empty part of the folder window and choose *Open in Terminal*, then run `git pull origin master`. Expect the output to end with a summary of changed files, and `git log -1 --oneline` to show `0656054c Merge pull request #87`.
+2. **Open the project.** In Unity Hub, open the Toolbox project and wait for the import to finish. If Unity offers Safe Mode, choose Ignore and copy the first red Console error into your reply. On the first open after this update, a progress bar titled "Refreshing Guid Reference Database" may appear: that is Asset Usages building its database, so wait until it closes.
+3. **EditMode tests.** Open `Window > General > Test Runner`, select the EditMode tab and press Run All. Expect 607 passed and 0 failed. On the PC, `PickingThroughTheRealDropdownWindowReportsThatEntry` skips itself in batch runs; in the Test Runner window it runs, and it passed on the VM in round 2.
+4. **PlayMode tests.** Select the PlayMode tab and press Run All. Expect 218 passed and 0 failed.
+5. **VM-only step for #31, Asset Usages.** In the Project window, open `Assets/Settings`, right-click `PC_Renderer` and choose `Find All Uses in Project`. Expect a window titled "Asset Usages" whose left list is headed "Referenced by 1 asset:" with one button, `Settings/PC_RPAsset.asset`, and whose right list ("Referencing ... assets:") is not empty. This shows the x64 SQLite library working on a real x64 processor; the EditMode tests `QueriesRunOnTheCurrentSqliteLibrary` and `QueriesGoThroughTheBundledSqlite` check its version, 3.54.1.
+6. **VM-only step for #39, the title changer.** Choose `Edit > Project Settings`, then `Toolbox` in the left list. Under "This machine only", tick "Override Window Name", then "Include VC Info". Expect the main window's title to read `Toolbox - Unity 6000.3.15f1 - master` (the first part is the project folder's name, `Toolbox` if git named it, which is its default). Untick both again afterwards; the title returns to Unity's own.
+7. **Reply** with the passed, failed and skipped counts for EditMode and PlayMode, the names of any failed tests, and what steps 5 and 6 showed.
+
+## Unverified before the run
+
+- Step 1's command and output are untested: Claude cannot run on the VM.
+- The VM's clone folder name, which decides the first part of the title in step 6.
+- The exact "Referencing" count in step 5 on a clean master: counting referenced GUIDs in the file gives a different number from Unity's own, so only the stable parts are stated.

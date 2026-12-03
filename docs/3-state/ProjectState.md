@@ -10,7 +10,7 @@ Measured on 2026-12-03 against [the roadmap](../2-roadmap/Roadmap.md), from GitH
 | 1. Foundation | 6 of 6 | Done |
 | 2. Parity round 1 | 3 of 3 | Done |
 | 3. Parity round 2 | 16 of 16 | Done, x64 VM check passed 2026-11-29 |
-| 4. Parity round 3 | 11 of 11 | All closed; whether round 3 ends with an x64 VM check, as round 2 did, is not recorded |
+| 4. Parity round 3 | 11 of 11 | All closed; x64 VM check sent to the owner 2026-12-03 (docs/plans/round3-vm-check.md) |
 | 5. Parity round 4 | 0 of 2 | Not started; unblocked (Asset Buckets and round 3 are done) |
 | 6. Follow-ups and final re-check | 0 of 12 | Not started |
 | 7. Installable release | not counted | Not defined |
