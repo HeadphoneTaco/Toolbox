@@ -252,3 +252,4 @@
 - #93 merged (57aa73cb); #21 closed with label and evidence comment. Owner checking #94 in the main folder; OptionStackCheck.cs placed, editor recompiled with 0 errors. Master to be merged into #94 after the check.
 - #94 merged (722b098f); #22 closed with label and evidence. Combined master: EditMode 643/644 (1 skip), PlayMode 237/237. Round 4 left: x64 VM check.
 - Owner approved: round 4 builder worktrees moved to _to_delete/round4-20261203 and pruned; main folder switched to master 722b098f; editor recompiled with 0 errors.
+- Round 4 x64 VM check written: docs/plans/round4-vm-check.md (waiting for the owner).
