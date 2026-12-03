@@ -43,3 +43,5 @@ Parity parent #12. Done: #13, #14, #15, #20, #23, #24, #25, #26, #27, #31, #39, 
 2026-12-03: the round 3 x64 VM check passed in the editor (EditMode 607/607, PlayMode 218/218; Asset Usages and the title changer working). Its built-player run found an editor-only test missing its mark: issue #89, pull request #90 open, waiting for one player run on the VM. Player test runs crash on this ARM64 PC inside UnityPlayer.dll, so they stay on the VM. Round 4 (#21, #22) starts after #90.
 
 Also open: #92 (#91, TextMesh Pro essentials committed). After it merges, folders that already hold Assets/TextMesh Pro untracked must move it aside before pulling (steps in #92). Round 4 waits for #90 and #92.
+
+2026-12-03: #92 (#91 TextMesh Pro essentials, 7595d1b1) merged and #91 closed. Open: #90 (#89), waiting for one player run on the VM. Round 4 starts after #90.
