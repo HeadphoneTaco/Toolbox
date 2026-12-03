@@ -53,7 +53,10 @@ namespace Toolbox.Core.Tests.PlayMode
             Assert.IsTrue(Cursor.visible);
         }
 
+        // Editor only: in the editor the cursor counts as locked only after a Game view click. A player has no Game
+        // view and counts a locked cursor in a focused window as locked, so there the listed behaviour starts enabled.
         [Test]
+        [UnityPlatform(RuntimePlatform.WindowsEditor, RuntimePlatform.OSXEditor, RuntimePlatform.LinuxEditor)]
         public void ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore()
         {
             ForceCursorLock lockComponent = MakeLock(null, out Animator listed);
