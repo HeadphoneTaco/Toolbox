@@ -36,3 +36,4 @@ The end-of-round check from section 4 of `docs/plans/parity-build-plan.html`, fo
 - The player build log also warned that `System.Windows.Forms.dll` "is referenced by user code". None of Toolbox's eight compiled assemblies references it; the references are in code-analysis libraries inside Unity's AI Assistant (`com.unity.ai.assistant`) and Pipeline (`com.unity.pipeline`) packages. No Toolbox change needed. The rest of the player log is warnings that tests trigger on purpose, and the C# nullable warnings that #66 tracks.
 - The fix's player run could not be done on the ARM64 PC: the x64 player crashed in UnityPlayer.dll during start-up, before any test ran. Pull request #90's manual check is that player run on the VM.
 - With the #89 fix (pull request #90, b628409e), the player run on the VM passed: total=197 passed=195 failed=0 skipped=2. Round 3's VM check is complete once #90 merges.
+- 2026-12-03: #90 merged (b7121077). The round 3 VM check is complete.

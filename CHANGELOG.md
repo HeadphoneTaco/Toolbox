@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Makes the Force Cursor Lock start test editor-only so player test runs pass (#90 for #89, `b7121077`). Round 3's x64 VM check passed.
 - Adds the TextMesh Pro essential resources to the project, so fresh copies need no import (#92 for #91, `7595d1b1`).
 - Notes: the TextMesh Pro essentials are in review as pull request #92 (#91); the editor-only cursor test fix as #90 (#89).
 - Adds Asset Usages and its reference database on SQLite 3.54.1 for x64 and ARM64 (#87 for #31, `0656054c`). Round 3 complete.

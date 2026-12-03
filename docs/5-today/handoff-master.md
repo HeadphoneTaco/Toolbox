@@ -45,3 +45,5 @@ Parity parent #12. Done: #13, #14, #15, #20, #23, #24, #25, #26, #27, #31, #39, 
 Also open: #92 (#91, TextMesh Pro essentials committed). After it merges, folders that already hold Assets/TextMesh Pro untracked must move it aside before pulling (steps in #92). Round 4 waits for #90 and #92.
 
 2026-12-03: #92 (#91 TextMesh Pro essentials, 7595d1b1) merged and #91 closed. Open: #90 (#89), waiting for one player run on the VM. Round 4 starts after #90.
+
+2026-12-03: #90 (#89, b7121077) and #92 (#91, 7595d1b1) merged and closed. Round 3 and its x64 VM check are complete. No pull requests are open, no builders running. Next: round 4 (#21 saving game variables, #22 option stack and variable initializer). Later: #86, #88.
