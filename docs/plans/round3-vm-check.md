@@ -23,3 +23,5 @@ The end-of-round check from section 4 of `docs/plans/parity-build-plan.html`, fo
 ## Status
 
 2026-12-03: blocked before step 1. The school had removed Unity Hub from the VM, and the current Hub installer (`UnityHubSetup-x64.msix`) fails on the VM with Windows' "Invalid value for registry" message. Unity's page "Install a deprecated Hub version" (https://docs.unity.com/en-us/hub/install-legacy-hub) offers Unity Hub 3.22.6 as an ordinary `.exe` (`UnityHubSetup-3.22.6-x64.exe`), which does not need App Installer. Reinstalling either Hub may need the school's permission.
+
+2026-12-03, later: the owner got Unity Hub working on the VM and is running the steps.
