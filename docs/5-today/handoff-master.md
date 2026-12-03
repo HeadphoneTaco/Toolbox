@@ -39,3 +39,5 @@ Parity parent #12. Done: #13, #14, #15, #20, #23, #24, #25, #26, #27, #31, #39, 
 2026-12-01: #87 (#31 Asset Usages, f9daf42c) is open, MERGEABLE and waiting for the owner's manual check; see handoff-AjsAgent-parity-31-asset-usages.md. It is the last round 3 issue. No builders are running. #86 waits.
 
 2026-12-03: #87 (#31 Asset Usages, 0656054c) is merged and #31 closed, so round 3 is complete. No pull requests are open and no builders are running. Next by the roadmap: round 4 (#21, #22). Waiting for later: #86 (title bar options) and #88 (test everything in the native ARM64 editor, after the owner's final assignments).
+
+2026-12-03: the round 3 x64 VM check passed in the editor (EditMode 607/607, PlayMode 218/218; Asset Usages and the title changer working). Its built-player run found an editor-only test missing its mark: issue #89, pull request #90 open, waiting for one player run on the VM. Player test runs crash on this ARM64 PC inside UnityPlayer.dll, so they stay on the VM. Round 4 (#21, #22) starts after #90.
