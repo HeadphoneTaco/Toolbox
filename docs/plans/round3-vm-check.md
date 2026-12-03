@@ -19,3 +19,7 @@ The end-of-round check from section 4 of `docs/plans/parity-build-plan.html`, fo
 - Step 1's command and output are untested: Claude cannot run on the VM.
 - The VM's clone folder name, which decides the first part of the title in step 6.
 - The exact "Referencing" count in step 5 on a clean master: counting referenced GUIDs in the file gives a different number from Unity's own, so only the stable parts are stated.
+
+## Status
+
+2026-12-03: blocked before step 1. The school had removed Unity Hub from the VM, and the current Hub installer (`UnityHubSetup-x64.msix`) fails on the VM with Windows' "Invalid value for registry" message. Unity's page "Install a deprecated Hub version" (https://docs.unity.com/en-us/hub/install-legacy-hub) offers Unity Hub 3.22.6 as an ordinary `.exe` (`UnityHubSetup-3.22.6-x64.exe`), which does not need App Installer. Reinstalling either Hub may need the school's permission.
