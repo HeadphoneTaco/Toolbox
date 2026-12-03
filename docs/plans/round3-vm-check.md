@@ -25,3 +25,13 @@ The end-of-round check from section 4 of `docs/plans/parity-build-plan.html`, fo
 2026-12-03: blocked before step 1. The school had removed Unity Hub from the VM, and the current Hub installer (`UnityHubSetup-x64.msix`) fails on the VM with Windows' "Invalid value for registry" message. Unity's page "Install a deprecated Hub version" (https://docs.unity.com/en-us/hub/install-legacy-hub) offers Unity Hub 3.22.6 as an ordinary `.exe` (`UnityHubSetup-3.22.6-x64.exe`), which does not need App Installer. Reinstalling either Hub may need the school's permission.
 
 2026-12-03, later: the owner got Unity Hub working on the VM and is running the steps.
+
+## Results (2026-12-03, from the owner's result files and Unity log)
+
+- EditMode: total=607 passed=607 failed=0 skipped=0. The dropdown test that skips itself in batch runs ran and passed.
+- PlayMode in the editor: total=218 passed=218 failed=0.
+- Step 5, Asset Usages: working (owner's report), so the x64 SQLite library runs on a real x64 processor.
+- Step 6, title changer: working (owner's report).
+- Extra, PlayMode in a built Windows player (as in round 2): total=197 passed=195 failed=1 skipped=1. The skip is `ResetOnPlayTests.Play_StartsWithInitialValueAndNoOldListeners`, editor-only by design, as in round 2. The failure is `CursorLockAndSceneLoaderTests.ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore` ("nothing has clicked a Game view"): an editor-only test missing its editor-only mark, because in a player a locked cursor in a focused window counts as locked (the #28 design). Fix: issue #89, branch AjsAgent/fix-89-cursor-test-player, commit 08594110.
+- The player build log also warned that `System.Windows.Forms.dll` "is referenced by user code". None of Toolbox's eight compiled assemblies references it; the references are in code-analysis libraries inside Unity's AI Assistant (`com.unity.ai.assistant`) and Pipeline (`com.unity.pipeline`) packages. No Toolbox change needed. The rest of the player log is warnings that tests trigger on purpose, and the C# nullable warnings that #66 tracks.
+
