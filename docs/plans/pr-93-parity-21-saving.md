@@ -191,7 +191,7 @@ Both helper files were compiled in a clean copy of this branch during the second
 
    b. Expect one Console line `Set up. Storage file: ` followed by a path that ends in `/Saves/ManualCheck.json`.
 
-   c. Note that path. In a build or in the Editor it sits under the `persistentDataPath` folder, which for this project (company `DefaultCompany`, product `Toolbox`) is the `AppData\LocalLow\DefaultCompany\Toolbox` folder inside your Windows user folder, so the file is `Saves\ManualCheck.json` in there. The Console line from step 2b shows the full path. It is not inside `Assets`. If your Company Name or Product Name in `Edit > Project Settings > Player` differ, the folder names follow them.
+   c. Note that path. In a build or in the Editor it sits under the `persistentDataPath` folder, which for this project (company `DefaultCompany`, product `Toolbox`) is the `AppData\LocalLow\DefaultCompany\Toolbox` folder inside your Windows user folder, so the file is `Saves\ManualCheck.json` in there. The Console line from step 2b shows the full path. It is not inside `Assets`. The `Saves` folder and the file do not exist yet: Storage writes them the first time a value changes in Play mode (step 3), so an empty `Toolbox` folder at this point is expected. If your Company Name or Product Name in `Edit > Project Settings > Player` differ, the folder names follow them.
 
    d. In the Hierarchy window, expect a `SaveCheck` object with a Storage component; in the Inspector its Saved Variables list shows CheckScore then CheckLabel.
 
