@@ -15,7 +15,7 @@ Twelve CoreUtils bugs fixed, each with a regression test: parameterised queries 
 My draft changes: the helper's menu moved to Tools/Toolbox/Manual Checks/Asset Usages/ (a text constant only), step 3's right-hand counts marked as measured on a clean master (the owner's folder has uncommitted Assets/Settings changes), step 7 asks the owner to report if the Hierarchy filter does not narrow to Check Holder (no test or run has shown it), and clean-up now names both helper files and ends with `git switch master`. Pushed; pull request #87 opened (MERGEABLE). #31 labelled needs review.
 
 ## The next step
-Done. The owner merged #87 as 0656054c (2026-12-03); #31 is closed with the AjsAgent completed this label and an evidence comment. Round 3 is complete. Testing in the native ARM64 editor is issue #88. Left: removing the builder worktree .claude/worktrees/agent-a18ce6ea27641472a, only with the owner's yes.
+Done. The owner merged #87 as 0656054c (2026-12-03); #31 is closed with the AjsAgent completed this label and an evidence comment. Round 3 is complete. Testing in the native ARM64 editor is issue #88. The builder worktree was removed with the owner's yes (2026-12-03); the branch AjsAgent/parity-31-asset-usages is kept.
 
 ## What is unverified
 - The ARM64 library has never loaded or run a query (the editor here is x64 under emulation).
