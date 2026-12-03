@@ -35,6 +35,7 @@ Manual checks, the owner's rules (all of them matter):
 - Test a component's every-frame behaviour in PlayMode, over several frames with the input changing, not only by calling its update method directly.
 - A helper that makes a material which must use a texture: use `Universal Render Pipeline/Unlit` and set `_BaseMap`. `Sprites/Default` marks `_MainTex` as `PerRendererData`, so the material never saves the texture (#87's check showed no users for that reason).
 - Count values in a check from the same call the feature uses (for example `AssetDatabase.GetDependencies(path, false)` for direct uses, not the recursive form), and say when the owner's folder may differ from a clean master.
+- When master changes while a pull request waits for the owner's check (for example a commit that adds project assets), merge master into the branch whenever master changes, before the owner runs the check, or the check runs without them (#90 lacked #92's TextMesh Pro files).
 - End with a clean-up step. Warn first if anything cannot be undone.
 
 ## Committing
