@@ -50,6 +50,8 @@ project, and several things are listed as unverified: a real `.cs` import throug
 
 ## Cross-cutting issues that belong to no milestone
 
+- Compile warnings still appear on every recompile, all in older files: CS8604 in `Packages/com.toolbox.core/Editor/AssetBuckets/AssetBucketWatcher.cs(282,73)` and several in older test files (InspectorTestBase, CollectionUtilsTests, UnityUtilsTests). Issue #66 tracks Console warnings.
+
 - **Whether `AppTracker` exists in a real game.** No package code creates it, so the quit flag may not
   turn on during a player quit. Not checked; see
   [singletons and app lifecycle](../4-systems/singletons-and-lifecycle.md).

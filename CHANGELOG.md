@@ -5,6 +5,7 @@ Built from `master`'s history on 2026-11-30; pull request numbers are GitHub's.
 
 ## Unreleased
 
+- Fixes Auto Fill's search button being clipped in a narrow Inspector (on the #31 branch, `35ce3ff1`, for pull request #87).
 - Notes: #31 is built and in review as pull request #87.
 - Adds the editor title changer on Unity's own title hook, showing the git branch (#85 for #39, `bc559441`).
 - Notes: #39 is built and in review as pull request #85.
