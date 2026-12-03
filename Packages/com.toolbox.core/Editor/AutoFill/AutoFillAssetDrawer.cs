@@ -50,11 +50,16 @@ namespace Toolbox.Core.Editor
                 allowSceneObjects = false
             };
             field.AddToClassList(ObjectField.alignedFieldUssClassName);
+            // The field must be allowed to shrink below the width of its text, or a narrow Inspector pushes the
+            // button out of the row, where it is clipped and cannot be clicked.
             field.style.flexGrow = 1;
+            field.style.flexShrink = 1;
+            field.style.minWidth = 0;
             field.BindProperty(property);
             row.Add(field);
 
             Button button = new Button { text = "v", tooltip = "Search matching assets" };
+            button.style.flexShrink = 0;
             button.clicked += () =>
             {
                 AssetDropdown dropdown = new AssetDropdown(items, item => Assign(property, item, assetType));
