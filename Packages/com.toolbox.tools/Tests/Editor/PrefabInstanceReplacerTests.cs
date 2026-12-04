@@ -161,14 +161,16 @@ namespace Toolbox.Tools.Tests.Editor
             GameObject target = Make("Target", parent.transform);
             Make("Next", parent.transform);
             SetLocal(target, new Vector3(4, 5, 6), new Vector3(0, 0, 90), new Vector3(3, 3, 3));
+            // Taken before the alive check: testing target for null leaves it maybe-null to the compiler (CS8602).
+            Transform targetTransform = target.transform;
 
             GameObject instance = PrefabInstanceReplacer.Replace(_prefab, new[] { target }, false)[0];
 
             Assert.IsTrue(target, "the original should be kept");
-            Assert.AreEqual(0, target.transform.GetSiblingIndex());
+            Assert.AreEqual(0, targetTransform.GetSiblingIndex());
             Assert.AreEqual(1, instance.transform.GetSiblingIndex());
             Assert.AreEqual("Next", parent.transform.GetChild(2).name);
-            AssertSameLocal(target.transform, instance.transform);
+            AssertSameLocal(targetTransform, instance.transform);
         }
 
         [Test]
