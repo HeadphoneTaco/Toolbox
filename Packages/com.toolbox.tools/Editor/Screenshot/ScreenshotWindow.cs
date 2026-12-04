@@ -109,6 +109,23 @@ namespace Toolbox.Tools.Editor
                 _options.Folder = evt.newValue;
                 Changed();
             });
+            folder.RegisterCallback<DragUpdatedEvent>(evt =>
+            {
+                bool ok = ScreenshotFolderDrop.Resolve(DragAndDrop.paths, Directory.Exists) != null;
+                DragAndDrop.visualMode = ok ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected;
+                evt.StopPropagation();
+            });
+            folder.RegisterCallback<DragPerformEvent>(evt =>
+            {
+                string? dropped = ScreenshotFolderDrop.Resolve(DragAndDrop.paths, Directory.Exists);
+                if (dropped != null)
+                {
+                    DragAndDrop.AcceptDrag();
+                    folder.value = dropped;
+                }
+
+                evt.StopPropagation();
+            });
             root.Add(folder);
             root.Add(new Button(() =>
             {
