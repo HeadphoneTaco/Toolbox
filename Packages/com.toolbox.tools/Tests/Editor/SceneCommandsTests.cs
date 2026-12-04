@@ -299,6 +299,118 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.Less(rootA.transform.GetSiblingIndex(), rootB.transform.GetSiblingIndex());
         }
 
+        [Test]
+        public void SortSiblingsAndChildren_SortsEveryLevelBelowTheSiblings()
+        {
+            GameObject parent = Make("Parent");
+            GameObject b = Make("B", Vector3.zero, parent.transform);
+            GameObject a = Make("A", Vector3.zero, parent.transform);
+            Make("Z", Vector3.zero, b.transform);
+            GameObject by = Make("Y", Vector3.zero, b.transform);
+            GameObject deepD = Make("D", Vector3.zero, by.transform);
+            Make("C", Vector3.zero, by.transform);
+            Make("Q", Vector3.zero, deepD.transform);
+            Make("P", Vector3.zero, deepD.transform);
+            Make("N", Vector3.zero, a.transform);
+            Make("M", Vector3.zero, a.transform);
+
+            SceneCommands.SortSiblingsAndChildren(T(b));
+
+            Assert.AreEqual(new[] { "A", "B" }, ChildNames(parent.transform));
+            Assert.AreEqual(new[] { "M", "N" }, ChildNames(a.transform));
+            Assert.AreEqual(new[] { "Y", "Z" }, ChildNames(b.transform));
+            Assert.AreEqual(new[] { "C", "D" }, ChildNames(by.transform));
+            Assert.AreEqual(new[] { "P", "Q" }, ChildNames(deepD.transform));
+        }
+
+        [Test]
+        public void SortSiblings_OneLevelCommandLeavesDeeperLevelsAlone()
+        {
+            GameObject parent = Make("Parent");
+            GameObject b = Make("B", Vector3.zero, parent.transform);
+            Make("A", Vector3.zero, parent.transform);
+            Make("Z", Vector3.zero, b.transform);
+            Make("Y", Vector3.zero, b.transform);
+
+            SceneCommands.SortSiblings(T(b));
+
+            Assert.AreEqual(new[] { "A", "B" }, ChildNames(parent.transform));
+            Assert.AreEqual(new[] { "Z", "Y" }, ChildNames(b.transform));
+        }
+
+        [Test]
+        public void SortSiblingsAndChildren_IncludesInactiveObjects()
+        {
+            GameObject parent = Make("Parent");
+            GameObject child = Make("Child", Vector3.zero, parent.transform);
+            child.SetActive(false);
+            GameObject inactiveB = Make("B", Vector3.zero, child.transform);
+            inactiveB.SetActive(false);
+            Make("A", Vector3.zero, child.transform);
+            Make("Grand2", Vector3.zero, inactiveB.transform);
+            Make("Grand0", Vector3.zero, inactiveB.transform);
+
+            SceneCommands.SortSiblingsAndChildren(T(child));
+
+            Assert.AreEqual(new[] { "A", "B" }, ChildNames(child.transform));
+            Assert.AreEqual(new[] { "Grand0", "Grand2" }, ChildNames(inactiveB.transform));
+        }
+
+        [Test]
+        public void SortSiblingsAndChildren_EqualNamesKeepTheirOrderAtEveryLevel()
+        {
+            GameObject parent = Make("Parent");
+            GameObject dup1 = Make("Dup", new Vector3(1, 0, 0), parent.transform);
+            GameObject dup2 = Make("Dup", new Vector3(2, 0, 0), parent.transform);
+            GameObject inner1 = Make("Same", new Vector3(1, 0, 0), dup2.transform);
+            GameObject inner2 = Make("Same", new Vector3(2, 0, 0), dup2.transform);
+            Make("Aaa", Vector3.zero, dup2.transform);
+
+            SceneCommands.SortSiblingsAndChildren(T(dup1));
+
+            Assert.AreSame(dup1.transform, parent.transform.GetChild(0));
+            Assert.AreSame(dup2.transform, parent.transform.GetChild(1));
+            Assert.AreEqual(new[] { "Aaa", "Same", "Same" }, ChildNames(dup2.transform));
+            Assert.AreSame(inner1.transform, dup2.transform.GetChild(1));
+            Assert.AreSame(inner2.transform, dup2.transform.GetChild(2));
+        }
+
+        [Test]
+        public void SortSiblingsAndChildren_SortsSceneRootsAndTheirChildren()
+        {
+            GameObject rootB = Make("ZZ_DeepRootB");
+            GameObject rootA = Make("ZZ_DeepRootA");
+            Make("Y", Vector3.zero, rootB.transform);
+            Make("X", Vector3.zero, rootB.transform);
+
+            SceneCommands.SortSiblingsAndChildren(T(rootB));
+
+            Assert.Less(rootA.transform.GetSiblingIndex(), rootB.transform.GetSiblingIndex());
+            Assert.AreEqual(new[] { "X", "Y" }, ChildNames(rootB.transform));
+        }
+
+        [Test]
+        public void SortSiblingsAndChildren_IsOneUndoStepRestoringEveryLevelAndIsNamedAfterTheCommand()
+        {
+            GameObject parent = Make("Parent");
+            GameObject b = Make("B", Vector3.zero, parent.transform);
+            Make("A", Vector3.zero, parent.transform);
+            GameObject y = Make("Y", Vector3.zero, b.transform);
+            Make("X", Vector3.zero, b.transform);
+            Make("W", Vector3.zero, y.transform);
+            Make("V", Vector3.zero, y.transform);
+            Undo.IncrementCurrentGroup();
+
+            SceneCommands.SortSiblingsAndChildren(T(b));
+            Assert.AreEqual("Sort Siblings And Children By Name (All Levels)", Undo.GetCurrentGroupName());
+            Assert.AreEqual(new[] { "V", "W" }, ChildNames(y.transform));
+            Undo.PerformUndo();
+
+            Assert.AreEqual(new[] { "B", "A" }, ChildNames(parent.transform));
+            Assert.AreEqual(new[] { "Y", "X" }, ChildNames(b.transform));
+            Assert.AreEqual(new[] { "W", "V" }, ChildNames(y.transform));
+        }
+
         private static string[] ChildNames(Transform parent)
         {
             string[] names = new string[parent.childCount];
