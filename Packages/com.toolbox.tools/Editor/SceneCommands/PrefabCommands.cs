@@ -7,8 +7,9 @@ using Object = UnityEngine.Object;
 namespace Toolbox.Tools.Editor
 {
     /// <summary>
-    /// The prefab instance commands (break, find source, reset transform overrides). Apply and revert were dropped: Unity's own Overrides dropdown applies or reverts several selected instances (owner's decision, #96). Each takes its
-    /// targets as arguments, so it can be tested without a selection.
+    /// The prefab instance command that resets child transform overrides. It takes its targets as arguments, so it
+    /// can be tested without a selection. Apply and revert were dropped: Unity's own Overrides dropdown applies or
+    /// reverts several selected instances (owner's decision, pull request #96).
     /// </summary>
     public static class PrefabCommands
     {
