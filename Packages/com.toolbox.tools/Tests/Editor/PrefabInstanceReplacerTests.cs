@@ -164,7 +164,7 @@ namespace Toolbox.Tools.Tests.Editor
 
             GameObject instance = PrefabInstanceReplacer.Replace(_prefab, new[] { target }, false)[0];
 
-            Assert.IsTrue(target != null);
+            Assert.IsTrue(target, "the original should be kept");
             Assert.AreEqual(0, target.transform.GetSiblingIndex());
             Assert.AreEqual(1, instance.transform.GetSiblingIndex());
             Assert.AreEqual("Next", parent.transform.GetChild(2).name);

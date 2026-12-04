@@ -124,12 +124,12 @@ namespace Toolbox.Core.Tests.Editor
             {
                 calls++;
                 return Make("Made");
-            });
+            })!;
             GameObject second = UnityUtils.GetOrSet(ref field, () =>
             {
                 calls++;
                 return Make("Again");
-            });
+            })!;
 
             Assert.AreSame(first, second);
             Assert.AreEqual(1, calls);
@@ -139,7 +139,7 @@ namespace Toolbox.Core.Tests.Editor
             {
                 calls++;
                 return Make("Replacement");
-            });
+            })!;
             Assert.AreEqual(2, calls);
             Assert.AreEqual("Replacement", third.name);
         }

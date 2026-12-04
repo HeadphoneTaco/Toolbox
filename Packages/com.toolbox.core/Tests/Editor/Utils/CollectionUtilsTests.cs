@@ -67,6 +67,13 @@ namespace Toolbox.Core.Tests.Editor
         }
 
         [Test]
+        public void ShuffleInto_NullDestination_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() => CollectionUtils.ShuffleInto(new[] { 1 }, null!));
+            Assert.Throws<ArgumentNullException>(() => CollectionUtils.ShuffleInto(1, null!));
+        }
+
+        [Test]
         public void PruneDestroyed_RemovesDestroyedObjectsFromCollection()
         {
             GameObject alive = new GameObject("alive");
@@ -107,8 +114,8 @@ namespace Toolbox.Core.Tests.Editor
         [Test]
         public void FindHighestScore_ReturnsBestOrNull()
         {
-            string?[] words = { "a", "abc", "ab" };
-            Assert.AreEqual("abc", CollectionUtils.FindHighestScore(words, w => w!.Length));
+            string[] words = { "a", "abc", "ab" };
+            Assert.AreEqual("abc", CollectionUtils.FindHighestScore(words, w => w.Length));
             Assert.IsNull(CollectionUtils.FindHighestScore(new string[0], w => w.Length));
         }
 

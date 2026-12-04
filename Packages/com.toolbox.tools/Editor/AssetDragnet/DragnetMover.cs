@@ -76,7 +76,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             }
 
             string? folder = Path.GetDirectoryName(change.FullDestinationPath)?.Replace('\\', '/');
-            if (!string.IsNullOrEmpty(folder) && !ops.FolderExists(folder))
+            if (folder is { Length: > 0 } && !ops.FolderExists(folder))
             {
                 string? folderError = ops.CreateFolder(folder);
                 if (folderError != null)
@@ -106,7 +106,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             foreach (DragnetChange change in moved)
             {
                 string? folder = Path.GetDirectoryName(change.FullSourcePath)?.Replace('\\', '/');
-                while (!string.IsNullOrEmpty(folder) && folder.Length > root.Length && folder.StartsWith(root + "/", StringComparison.OrdinalIgnoreCase))
+                while (folder is { Length: > 0 } && folder.Length > root.Length && folder.StartsWith(root + "/", StringComparison.OrdinalIgnoreCase))
                 {
                     candidates.Add(folder);
                     folder = Path.GetDirectoryName(folder)?.Replace('\\', '/');

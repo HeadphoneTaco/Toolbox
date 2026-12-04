@@ -7,5 +7,8 @@ namespace Toolbox.Core.Tests.Editor
     public class InspectorTestBase : ScriptableObject
     {
         [SerializeField] private int _basePrivate = 7;
+
+        /// <summary>Reads the private field, so the compiler sees it used; the tests reach it by reflection.</summary>
+        public int BasePrivateValue => _basePrivate;
     }
 }
