@@ -22,8 +22,8 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("Tools/Toolbox/Group Selected Objects %#&g", ToolsMenuPaths.Group);
             Assert.AreEqual("Tools/Toolbox/Revert Selected Overrides", ToolsMenuPaths.Revert);
             Assert.AreEqual("Tools/Toolbox/Ungroup Selected Objects #&g", ToolsMenuPaths.Ungroup);
-            Assert.AreEqual("Tools/Toolbox/Zero Selected Objects %#z", ToolsMenuPaths.Zero);
-            Assert.AreEqual("Tools/Toolbox/Zero Selected Objects To Children Center", ToolsMenuPaths.ZeroToCenter);
+            Assert.AreEqual("Tools/Toolbox/Reset Transform, Keep Children In Place %#z", ToolsMenuPaths.Zero);
+            Assert.AreEqual("Tools/Toolbox/Move Pivot To Children Center, Keep Children In Place", ToolsMenuPaths.ZeroToCenter);
             Assert.AreEqual("Tools/Toolbox/Sort Siblings", ToolsMenuPaths.SortSiblings);
         }
 
@@ -32,8 +32,8 @@ namespace Toolbox.Tools.Tests.Editor
         {
             Assert.AreEqual("Group Selected Objects", SceneCommands.GroupUndoName);
             Assert.AreEqual("Ungroup Selected Objects", SceneCommands.UngroupUndoName);
-            Assert.AreEqual("Zero Selected Objects", SceneCommands.ZeroUndoName);
-            Assert.AreEqual("Zero Selected Objects To Children Center", SceneCommands.ZeroToCenterUndoName);
+            Assert.AreEqual("Reset Transform, Keep Children In Place", SceneCommands.ZeroUndoName);
+            Assert.AreEqual("Move Pivot To Children Center, Keep Children In Place", SceneCommands.ZeroToCenterUndoName);
             Assert.AreEqual("Revert Selected Overrides", PrefabCommands.RevertUndoName);
         }
 
@@ -58,14 +58,14 @@ namespace Toolbox.Tools.Tests.Editor
         public void Zero_RecordsTheNewUndoName()
         {
             SceneCommands.Zero(T(Make("A", new Vector3(1, 0, 0))));
-            Assert.AreEqual("Zero Selected Objects", Undo.GetCurrentGroupName());
+            Assert.AreEqual("Reset Transform, Keep Children In Place", Undo.GetCurrentGroupName());
         }
 
         [Test]
         public void ZeroToChildrenCenter_RecordsTheNewUndoName()
         {
             SceneCommands.ZeroToChildrenCenter(T(Make("A", new Vector3(1, 0, 0))));
-            Assert.AreEqual("Zero Selected Objects To Children Center", Undo.GetCurrentGroupName());
+            Assert.AreEqual("Move Pivot To Children Center, Keep Children In Place", Undo.GetCurrentGroupName());
         }
 
         [Test]

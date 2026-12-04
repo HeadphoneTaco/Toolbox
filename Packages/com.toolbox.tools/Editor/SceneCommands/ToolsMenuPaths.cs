@@ -18,8 +18,8 @@ namespace Toolbox.Tools.Editor
         // Parent, Shader Graph and the AI Assistant's Generate (owner's decision, 2026-11-28).
         public const string Group = Root + "/Group Selected Objects %#&g";
         public const string Ungroup = Root + "/Ungroup Selected Objects #&g";
-        public const string Zero = Root + "/Zero Selected Objects %#z";
-        public const string ZeroToCenter = Root + "/Zero Selected Objects To Children Center";
+        public const string Zero = Root + "/Reset Transform, Keep Children In Place %#z";
+        public const string ZeroToCenter = Root + "/Move Pivot To Children Center, Keep Children In Place";
         public const string SortSiblings = Root + "/Sort Siblings";
         public const string Apply = Root + "/Apply Selected Overrides %#a";
         public const string Revert = Root + "/Revert Selected Overrides";

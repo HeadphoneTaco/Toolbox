@@ -15,8 +15,8 @@ namespace Toolbox.Tools.Editor
     {
         internal const string GroupUndoName = "Group Selected Objects";
         internal const string UngroupUndoName = "Ungroup Selected Objects";
-        internal const string ZeroUndoName = "Zero Selected Objects";
-        internal const string ZeroToCenterUndoName = "Zero Selected Objects To Children Center";
+        internal const string ZeroUndoName = "Reset Transform, Keep Children In Place";
+        internal const string ZeroToCenterUndoName = "Move Pivot To Children Center, Keep Children In Place";
         private const string SortUndoName = "Sort Siblings";
 
         /// <summary>
