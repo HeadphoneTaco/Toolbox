@@ -27,6 +27,15 @@ Runs on `9a4bfe4d` (branch at master `d99a0c18` plus this commit), each one alon
 
 The skipped test is `AssetDropdownSelectionTests.PickingThroughTheRealDropdownWindowReportsThatEntry`, skipped on purpose. The 12 new tests are the 8 combinations of the three switches, 3 empty-value cases and 1 settings round trip. An earlier PlayMode run, made while another Unity test run was going on the same machine, had 2 failures in Core storage tests this change does not touch (`SaveLoadVariablesPlayTests.Awake_LoadsSavedValues`, `StoragePlayTests.BadSavedText_WarnsAndStillLoadsTheOthers`); both use the shared `ToolboxTests` save folder, and they passed in both runs above.
 
+After master `4816a48a` (Sort Siblings depth, #102) was merged into this branch as `fe67ae7d`, all four suites were run again on `fe67ae7d`, one at a time:
+
+- EditMode run 1: `total=675 passed=674 failed=0 skipped=1`
+- EditMode run 2: `total=675 passed=674 failed=0 skipped=1`
+- PlayMode run 1: `total=237 passed=237 failed=0`
+- PlayMode run 2: `total=237 passed=237 failed=0`
+
+The 6 extra EditMode tests come from master's Sort Siblings change; the skipped test is the same one as above.
+
 ## Not covered by tests
 
 The real window title, and whether Unity already calls the title hook on scene and target changes (the refresh requests are there regardless). Only the manual check shows these.
@@ -102,3 +111,4 @@ The expected titles use the project folder `Toolbox`, the Windows, Mac, Linux bu
    b. In the Project window, double-click `New Scene` in `Assets` to go back to your own scene.
 
    c. In the Project window, select `TitleCheckA` and `TitleCheckB` in `Assets`, right-click, choose Delete, and confirm.
+
