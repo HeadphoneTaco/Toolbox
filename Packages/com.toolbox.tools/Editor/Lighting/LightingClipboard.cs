@@ -4,6 +4,13 @@ namespace Toolbox.Tools.Editor
     public static class LightingClipboard
     {
         private static LightingSnapshot _snapshot;
+        private static string _sourceSceneName = string.Empty;
+
+        /// <summary>Name of the scene the current copy came from (empty for an unsaved scene).</summary>
+        public static string SourceSceneName => _sourceSceneName;
+
+        /// <summary>Name of the active scene (empty for an unsaved scene).</summary>
+        public static string ActiveSceneName => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
 
         /// <summary>True once something has been copied.</summary>
         public static bool HasCopy => _snapshot != null;
@@ -12,6 +19,7 @@ namespace Toolbox.Tools.Editor
         public static void Copy()
         {
             _snapshot = LightingSnapshot.Capture();
+            _sourceSceneName = ActiveSceneName;
         }
 
         /// <summary>Pastes into the active scene. Returns false, changing nothing, if nothing was copied.</summary>
@@ -30,6 +38,7 @@ namespace Toolbox.Tools.Editor
         public static void Clear()
         {
             _snapshot = null;
+            _sourceSceneName = string.Empty;
         }
     }
 }
