@@ -62,6 +62,12 @@ namespace Toolbox.Tools.Editor
         [MenuItem(ToolsMenuPaths.SortSiblings, false, ToolsMenuPaths.Priority)]
         private static void SortSiblings() => SceneCommands.SortSiblings(SelectedTransforms);
 
+        [MenuItem(ToolsMenuPaths.SortSiblingsDeep, true, ToolsMenuPaths.Priority)]
+        private static bool CanSortSiblingsDeep() => SelectedTransforms.Length > 0;
+
+        [MenuItem(ToolsMenuPaths.SortSiblingsDeep, false, ToolsMenuPaths.Priority)]
+        private static void SortSiblingsDeep() => SceneCommands.SortSiblingsAndChildren(SelectedTransforms);
+
         [MenuItem(ToolsMenuPaths.ResetChildTransformOverrides, true, ToolsMenuPaths.Priority)]
         private static bool CanResetOverrides() => AnyInstance;
 

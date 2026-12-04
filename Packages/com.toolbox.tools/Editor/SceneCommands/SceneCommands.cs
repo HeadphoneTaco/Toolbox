@@ -17,7 +17,8 @@ namespace Toolbox.Tools.Editor
         internal const string UngroupUndoName = "Ungroup Selected Objects";
         internal const string ZeroUndoName = "Reset Transform, Keep Children In Place";
         internal const string ZeroToCenterUndoName = "Move Pivot To Children Center, Keep Children In Place";
-        private const string SortUndoName = "Sort Siblings";
+        internal const string SortUndoName = "Sort Siblings By Name (One Level)";
+        internal const string SortDeepUndoName = "Sort Siblings And Children By Name (All Levels)";
 
         /// <summary>
         /// Wraps the targets in a new empty object named "[active] Group", placed where the active target was.
@@ -133,10 +134,26 @@ namespace Toolbox.Tools.Editor
         }
 
         /// <summary>
-        /// Sorts the siblings of every target by name, each set of siblings on its own: children of one parent
-        /// together, scene roots per scene. Equal names keep their order. Reordering below a parent can be undone.
+        /// Sorts the siblings of every target by name, one level only, each set of siblings on its own: children of
+        /// one parent together, scene roots per scene. Equal names keep their order. Reordering below a parent can
+        /// be undone.
         /// </summary>
         public static void SortSiblings(IReadOnlyList<Transform?> targets)
+        {
+            SortTargets(targets, false, SortUndoName);
+        }
+
+        /// <summary>
+        /// Sorts the siblings of every target by name as <see cref="SortSiblings"/> does, then every level below each
+        /// of those siblings (children, grandchildren, and so on, inactive objects included). Equal names keep their
+        /// order. One undo step restores every level below a parent.
+        /// </summary>
+        public static void SortSiblingsAndChildren(IReadOnlyList<Transform?> targets)
+        {
+            SortTargets(targets, true, SortDeepUndoName);
+        }
+
+        private static void SortTargets(IReadOnlyList<Transform?> targets, bool allLevels, string undoName)
         {
             List<(Transform? Parent, Scene Scene)> done = new List<(Transform? Parent, Scene Scene)>();
 
@@ -158,26 +175,43 @@ namespace Toolbox.Tools.Editor
                 }
 
                 done.Add((parent, scene));
-                List<Transform> siblings = SiblingsOf(parent, scene);
-                if (parent != null)
-                {
-                    Undo.RegisterChildrenOrderUndo(parent, SortUndoName);
-                }
-
-                // List.Sort is not stable, so ties are broken by the current index.
-                List<Transform> sorted = new List<Transform>(siblings);
-                sorted.Sort((a, b) =>
-                {
-                    int byName = string.Compare(a.name, b.name, StringComparison.CurrentCulture);
-                    return byName != 0 ? byName : siblings.IndexOf(a).CompareTo(siblings.IndexOf(b));
-                });
-                for (int i = 0; i < sorted.Count; i++)
-                {
-                    sorted[i].SetSiblingIndex(i);
-                }
+                SortLevel(SiblingsOf(parent, scene), parent, allLevels, undoName);
             }
 
-            FinishUndo(undoGroup, SortUndoName);
+            FinishUndo(undoGroup, undoName);
+        }
+
+        private static void SortLevel(List<Transform> siblings, Transform? parent, bool allLevels, string undoName)
+        {
+            if (parent != null)
+            {
+                Undo.RegisterChildrenOrderUndo(parent, undoName);
+            }
+
+            // List.Sort is not stable, so ties are broken by the current index.
+            List<Transform> sorted = new List<Transform>(siblings);
+            sorted.Sort((a, b) =>
+            {
+                int byName = string.Compare(a.name, b.name, StringComparison.CurrentCulture);
+                return byName != 0 ? byName : siblings.IndexOf(a).CompareTo(siblings.IndexOf(b));
+            });
+            for (int i = 0; i < sorted.Count; i++)
+            {
+                sorted[i].SetSiblingIndex(i);
+            }
+
+            if (!allLevels)
+            {
+                return;
+            }
+
+            foreach (Transform sibling in sorted)
+            {
+                if (sibling.childCount > 0)
+                {
+                    SortLevel(ChildrenOf(sibling), sibling, true, undoName);
+                }
+            }
         }
 
         private static void Reposition(IReadOnlyList<Transform?> targets, bool toCenter, string undoName, Action<Transform> reset)

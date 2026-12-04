@@ -68,13 +68,13 @@ namespace Toolbox.Tools.Tests.Editor
                 .Select(a => a.menuItem)
                 .ToList();
 
-            Assert.AreEqual(6 * 2, paths.Count, "six commands, each with a validator");
+            Assert.AreEqual(7 * 2, paths.Count, "seven commands, each with a validator");
             string[] constants = typeof(ToolsMenuPaths)
                 .GetFields(BindingFlags.Static | BindingFlags.Public)
                 .Where(f => f.IsLiteral && f.FieldType == typeof(string) && f.Name != "Root")
                 .Select(f => (string)f.GetRawConstantValue()!)
                 .ToArray();
-            Assert.AreEqual(6, constants.Length);
+            Assert.AreEqual(7, constants.Length);
             foreach (string path in paths)
             {
                 Assert.Contains(path, constants);

@@ -20,7 +20,8 @@ namespace Toolbox.Tools.Editor
         public const string Ungroup = Root + "/Ungroup Selected Objects #&g";
         public const string Zero = Root + "/Reset Transform, Keep Children In Place %#z";
         public const string ZeroToCenter = Root + "/Move Pivot To Children Center, Keep Children In Place";
-        public const string SortSiblings = Root + "/Sort Siblings";
+        public const string SortSiblings = Root + "/Sort Siblings By Name (One Level)";
+        public const string SortSiblingsDeep = Root + "/Sort Siblings And Children By Name (All Levels)";
         public const string ResetChildTransformOverrides = Root + "/Reset Child Transform Overrides";
     }
 }
