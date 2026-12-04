@@ -7,73 +7,17 @@ using Object = UnityEngine.Object;
 namespace Toolbox.Tools.Editor
 {
     /// <summary>
-    /// The prefab instance commands (apply, revert, break, find source, reset transform overrides). Each takes its
+    /// The prefab instance commands (break, find source, reset transform overrides). Apply and revert were dropped: Unity's own Overrides dropdown applies or reverts several selected instances (owner's decision, #96). Each takes its
     /// targets as arguments, so it can be tested without a selection.
     /// </summary>
     public static class PrefabCommands
     {
-        internal const string RevertUndoName = "Revert Selected Overrides";
         private const string ResetOverridesUndoName = "Reset Child Transform Overrides";
 
         /// <summary>True when the object is, or is inside, a prefab instance (not a prefab asset itself).</summary>
         public static bool IsInstance(GameObject? go)
         {
             return go != null && OutermostRoot(go) != null;
-        }
-
-        /// <summary>
-        /// Applies every override of each target's outermost prefab instance to its source prefab asset, then
-        /// saves the assets. Targets that are not in an instance are skipped.
-        /// </summary>
-        /// <returns>The asset path of each prefab that was applied to.</returns>
-        public static List<string> Apply(IEnumerable<GameObject?> targets)
-        {
-            List<string> applied = new List<string>();
-            foreach (GameObject root in OutermostRoots(targets))
-            {
-                GameObject? source = PrefabUtility.GetCorrespondingObjectFromSource(root);
-                if (source == null)
-                {
-                    Debug.LogWarning($"Can't apply '{root.name}': its source prefab is missing.", root);
-                    continue;
-                }
-
-                PrefabUtility.ApplyPrefabInstance(root, InteractionMode.UserAction);
-                applied.Add(AssetDatabase.GetAssetPath(source));
-            }
-
-            AssetDatabase.SaveAssets();
-            return applied;
-        }
-
-        /// <summary>
-        /// Reverts every override of each target's outermost prefab instance, except that the root keeps its local
-        /// position, rotation and scale. One undo step.
-        /// </summary>
-        /// <returns>How many instances were reverted.</returns>
-        public static int Revert(IEnumerable<GameObject?> targets)
-        {
-            Undo.IncrementCurrentGroup();
-            int undoGroup = Undo.GetCurrentGroup();
-
-            int count = 0;
-            foreach (GameObject root in OutermostRoots(targets))
-            {
-                Transform transform = root.transform;
-                Vector3 position = transform.localPosition;
-                Quaternion rotation = transform.localRotation;
-                Vector3 scale = transform.localScale;
-                PrefabUtility.RevertPrefabInstance(root, InteractionMode.UserAction);
-                Undo.RecordObject(transform, RevertUndoName);
-                transform.localPosition = position;
-                transform.localRotation = rotation;
-                transform.localScale = scale;
-                count++;
-            }
-
-            Undo.SetCurrentGroupName(RevertUndoName);
-            Undo.CollapseUndoOperations(undoGroup);
-            return count;
         }
 
         /// <summary>
@@ -152,26 +96,6 @@ namespace Toolbox.Tools.Editor
         private static GameObject? OutermostRoot(GameObject go)
         {
             return PrefabUtility.GetOutermostPrefabInstanceRoot(go);
-        }
-
-        private static List<GameObject> OutermostRoots(IEnumerable<GameObject?> targets)
-        {
-            List<GameObject> roots = new List<GameObject>();
-            foreach (GameObject? target in targets)
-            {
-                if (target == null)
-                {
-                    continue;
-                }
-
-                GameObject? root = OutermostRoot(target);
-                if (root != null && !roots.Contains(root))
-                {
-                    roots.Add(root);
-                }
-            }
-
-            return roots;
         }
     }
 }

@@ -28,66 +28,6 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void Apply_WritesTheInstanceOverridesIntoThePrefabAsset()
-        {
-            GameObject instance = MakePrefabInstance();
-            instance.GetComponent<BoxCollider>().size = new Vector3(3, 4, 5);
-            Assert.AreEqual(Vector3.one, LoadPrefabAsset().GetComponent<BoxCollider>().size);
-
-            List<string> applied = PrefabCommands.Apply(G(instance.transform.Find("Child").gameObject, instance));
-
-            Assert.AreEqual(1, applied.Count, "the instance is applied once however many of its objects are selected");
-            Assert.AreEqual("Assets/ToolboxSceneCommandsTestPrefab.prefab", applied[0]);
-            Assert.AreEqual(new Vector3(3, 4, 5), LoadPrefabAsset().GetComponent<BoxCollider>().size);
-        }
-
-        [Test]
-        public void Apply_SkipsObjectsThatAreNotInstances()
-        {
-            Assert.AreEqual(0, PrefabCommands.Apply(G(Make("Plain"))).Count);
-        }
-
-        [Test]
-        public void Revert_RestoresOverridesButKeepsTheRootTransform()
-        {
-            GameObject instance = MakePrefabInstance();
-            instance.GetComponent<BoxCollider>().size = new Vector3(3, 4, 5);
-            instance.transform.position = new Vector3(8, 0, 0);
-            instance.transform.localScale = new Vector3(2, 2, 2);
-
-            int count = PrefabCommands.Revert(G(instance));
-
-            Assert.AreEqual(1, count);
-            Assert.AreEqual(Vector3.one, instance.GetComponent<BoxCollider>().size);
-            AssertNear(new Vector3(8, 0, 0), instance.transform.position);
-            AssertNear(new Vector3(2, 2, 2), instance.transform.localScale);
-        }
-
-        [Test]
-        public void Revert_OfAChildRevertsTheWholeInstance()
-        {
-            GameObject instance = MakePrefabInstance();
-            instance.GetComponent<BoxCollider>().size = new Vector3(3, 4, 5);
-
-            PrefabCommands.Revert(G(instance.transform.Find("Child").gameObject));
-
-            Assert.AreEqual(Vector3.one, instance.GetComponent<BoxCollider>().size);
-        }
-
-        [Test]
-        public void Revert_IsOneUndoStep()
-        {
-            GameObject instance = MakePrefabInstance();
-            instance.GetComponent<BoxCollider>().size = new Vector3(3, 4, 5);
-            Undo.IncrementCurrentGroup();
-
-            PrefabCommands.Revert(G(instance));
-            Undo.PerformUndo();
-
-            Assert.AreEqual(new Vector3(3, 4, 5), instance.GetComponent<BoxCollider>().size);
-        }
-
-        [Test]
         public void ResetTransformOverrides_RevertsActiveAndInactiveChildrenOnly()
         {
             GameObject instance = MakePrefabInstance();

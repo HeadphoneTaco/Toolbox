@@ -18,9 +18,7 @@ namespace Toolbox.Tools.Tests.Editor
         [Test]
         public void MenuPaths_UseTheNewNamesAndKeepTheirShortcuts()
         {
-            Assert.AreEqual("Tools/Toolbox/Apply Selected Overrides %#a", ToolsMenuPaths.Apply);
             Assert.AreEqual("Tools/Toolbox/Group Selected Objects %#&g", ToolsMenuPaths.Group);
-            Assert.AreEqual("Tools/Toolbox/Revert Selected Overrides", ToolsMenuPaths.Revert);
             Assert.AreEqual("Tools/Toolbox/Ungroup Selected Objects #&g", ToolsMenuPaths.Ungroup);
             Assert.AreEqual("Tools/Toolbox/Reset Transform, Keep Children In Place %#z", ToolsMenuPaths.Zero);
             Assert.AreEqual("Tools/Toolbox/Move Pivot To Children Center, Keep Children In Place", ToolsMenuPaths.ZeroToCenter);
@@ -34,7 +32,6 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("Ungroup Selected Objects", SceneCommands.UngroupUndoName);
             Assert.AreEqual("Reset Transform, Keep Children In Place", SceneCommands.ZeroUndoName);
             Assert.AreEqual("Move Pivot To Children Center, Keep Children In Place", SceneCommands.ZeroToCenterUndoName);
-            Assert.AreEqual("Revert Selected Overrides", PrefabCommands.RevertUndoName);
         }
 
         [Test]
@@ -66,15 +63,6 @@ namespace Toolbox.Tools.Tests.Editor
         {
             SceneCommands.ZeroToChildrenCenter(T(Make("A", new Vector3(1, 0, 0))));
             Assert.AreEqual("Move Pivot To Children Center, Keep Children In Place", Undo.GetCurrentGroupName());
-        }
-
-        [Test]
-        public void Revert_RecordsTheNewUndoName()
-        {
-            GameObject instance = MakePrefabInstance();
-            instance.transform.localScale = new Vector3(2, 2, 2);
-            PrefabCommands.Revert(new List<GameObject?> { instance });
-            Assert.AreEqual("Revert Selected Overrides", Undo.GetCurrentGroupName());
         }
     }
 }

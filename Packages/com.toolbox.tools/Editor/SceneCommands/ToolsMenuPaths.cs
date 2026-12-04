@@ -21,8 +21,6 @@ namespace Toolbox.Tools.Editor
         public const string Zero = Root + "/Reset Transform, Keep Children In Place %#z";
         public const string ZeroToCenter = Root + "/Move Pivot To Children Center, Keep Children In Place";
         public const string SortSiblings = Root + "/Sort Siblings";
-        public const string Apply = Root + "/Apply Selected Overrides %#a";
-        public const string Revert = Root + "/Revert Selected Overrides";
         public const string ResetChildTransformOverrides = Root + "/Reset Child Transform Overrides";
     }
 }
