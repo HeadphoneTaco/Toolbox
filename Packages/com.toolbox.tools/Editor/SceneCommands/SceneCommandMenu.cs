@@ -62,22 +62,6 @@ namespace Toolbox.Tools.Editor
         [MenuItem(ToolsMenuPaths.SortSiblings, false, ToolsMenuPaths.Priority)]
         private static void SortSiblings() => SceneCommands.SortSiblings(SelectedTransforms);
 
-        [MenuItem(ToolsMenuPaths.Apply, true, ToolsMenuPaths.Priority)]
-        private static bool CanApply() => AnyInstance;
-
-        [MenuItem(ToolsMenuPaths.Apply, false, ToolsMenuPaths.Priority)]
-        private static void Apply()
-        {
-            List<string> applied = PrefabCommands.Apply(SelectedObjects);
-            Debug.Log($"Applied changes to {applied.Count} prefabs.\n{string.Join("\n", applied)}");
-        }
-
-        [MenuItem(ToolsMenuPaths.Revert, true, ToolsMenuPaths.Priority)]
-        private static bool CanRevert() => AnyInstance;
-
-        [MenuItem(ToolsMenuPaths.Revert, false, ToolsMenuPaths.Priority)]
-        private static void Revert() => PrefabCommands.Revert(SelectedObjects);
-
         [MenuItem(ToolsMenuPaths.ResetChildTransformOverrides, true, ToolsMenuPaths.Priority)]
         private static bool CanResetOverrides() => AnyInstance;
 
