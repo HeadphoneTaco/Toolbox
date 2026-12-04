@@ -2,7 +2,7 @@ Refs #68, #69, #70, #72, #73, #74 (part of #12)
 
 ## What this adds
 
-Six Tools > Toolbox menu items are renamed so each says what it acts on. Each shortcut suffix is kept exactly. Each command's Undo History entry uses the same words as its menu item. Zero Selected Objects To Children Center used to record the Zero entry; it now records its own name. Sort Siblings (#71) is not touched.
+Six Tools > Toolbox menu items are renamed so each says what it acts on. Each shortcut suffix is kept exactly. Each command's Undo History entry uses the same words as its menu item. The two Zero commands were renamed further during the owner's manual check, because "Zero" did not say that the parent moves while its children stay where they are: `Reset Transform, Keep Children In Place` resets the selected object's position, rotation and scale; `Move Pivot To Children Center, Keep Children In Place` moves the selected object to the centre of the meshes below it and resets its rotation and scale. The second used to record the Zero entry; it now records its own name. Sort Siblings (#71) is not touched.
 
 ## Renames
 
@@ -12,8 +12,8 @@ Six Tools > Toolbox menu items are renamed so each says what it acts on. Each sh
 | Group Selected | Group Selected Objects | Ctrl+Shift+Alt+G | Group Selected Objects |
 | Revert Selected | Revert Selected Overrides | none | Revert Selected Overrides |
 | Ungroup Selected | Ungroup Selected Objects | Shift+Alt+G | Ungroup Selected Objects |
-| Zero Selected | Zero Selected Objects | Ctrl+Shift+Z | Zero Selected Objects |
-| Zero Selected To Children Center | Zero Selected Objects To Children Center | none | Zero Selected Objects To Children Center |
+| Zero Selected | Reset Transform, Keep Children In Place | Ctrl+Shift+Z | Reset Transform, Keep Children In Place |
+| Zero Selected To Children Center | Move Pivot To Children Center, Keep Children In Place | none | Move Pivot To Children Center, Keep Children In Place |
 
 ## Evidence
 
@@ -51,11 +51,13 @@ Open the project folder (the folder that holds `Assets`, `Packages` and `Project
 
    c. In the Hierarchy, right-click `GameObject (2)` and choose `3D Object > Cube`. The Cube appears as its child.
 
+   d. Unity may place new objects away from the origin. In the Inspector, set `GameObject (2)`'s Position to 0, 0, 0, then select the Cube and set its Position to 0, 0, 0 too, so the numbers below match.
+
 2. See the new names.
 
    a. Open the `Tools > Toolbox` menu.
 
-   b. Expect these entries: `Apply Selected Overrides`, `Group Selected Objects`, `Revert Selected Overrides`, `Ungroup Selected Objects`, `Zero Selected Objects`, `Zero Selected Objects To Children Center`.
+   b. Expect these entries: `Apply Selected Overrides`, `Group Selected Objects`, `Revert Selected Overrides`, `Ungroup Selected Objects`, `Reset Transform, Keep Children In Place`, `Move Pivot To Children Center, Keep Children In Place`.
 
    c. Expect no entry named `Apply Selected`, `Group Selected`, `Revert Selected`, `Ungroup Selected`, `Zero Selected` or `Zero Selected To Children Center`.
 
@@ -77,19 +79,21 @@ Open the project folder (the folder that holds `Assets`, `Packages` and `Project
 
    c. In `Edit > Undo History`, expect an entry named `Ungroup Selected Objects`.
 
-5. Zero the selected objects.
+5. Reset a parent's Transform without moving its child.
 
    a. In the Hierarchy, select `GameObject (2)` (the Cube's parent). In the Inspector, set its Transform Position X to 5.
 
-   b. Choose `Tools > Toolbox > Zero Selected Objects`.
+   b. Choose `Tools > Toolbox > Reset Transform, Keep Children In Place`.
 
-   c. In the Inspector, expect Position 0, 0, 0, and in `Edit > Undo History` an entry named `Zero Selected Objects`.
+   c. In the Inspector, expect `GameObject (2)` at Position 0, 0, 0. In the Scene view, the Cube has not moved: select it in the Hierarchy and expect its Position X to read 5, because it is now measured from its parent at 0. In `Edit > Undo History`, expect an entry named `Reset Transform, Keep Children In Place`.
 
-6. Zero the selected objects to the children centre.
+6. Move a parent's pivot to its child without moving the child.
 
-   a. With `GameObject (2)` still selected, set its Position X to 5 again, then choose `Tools > Toolbox > Zero Selected Objects To Children Center`.
+   a. In the Hierarchy, select `GameObject (2)` again. Its Position is 0, 0, 0 and the Cube sits at X 5 in the world.
 
-   b. In `Edit > Undo History`, expect an entry named `Zero Selected Objects To Children Center`.
+   b. Choose `Tools > Toolbox > Move Pivot To Children Center, Keep Children In Place`.
+
+   c. In the Inspector, expect `GameObject (2)` at Position 5, 0, 0, the centre of the Cube. The Cube has not moved in the Scene view: select it and expect Position 0, 0, 0, because it now sits exactly on its parent. In `Edit > Undo History`, expect an entry named `Move Pivot To Children Center, Keep Children In Place`.
 
 7. Apply and revert overrides.
 
@@ -107,7 +111,7 @@ Open the project folder (the folder that holds `Assets`, `Packages` and `Project
 
    b. With the group selected press Shift+Alt+G; expect it to ungroup.
 
-   c. Press Ctrl+Shift+Z on a moved object; expect it zeroed. Press Ctrl+Shift+A on an overridden prefab instance; expect the override applied.
+   c. Select `GameObject (2)`, set its Position X to 3, then press Ctrl+Shift+Z; expect its Position back at 0, 0, 0. Press Ctrl+Shift+A on an overridden prefab instance; expect the override applied.
 
 9. Clean up.
 
