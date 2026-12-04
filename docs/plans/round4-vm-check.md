@@ -34,3 +34,11 @@ On the owner's ARM64 PC, this exact commit passed EditMode 643 of 644 (1 skipped
 ## Status
 
 2026-12-03: written, waiting for the owner's run.
+
+## Results (2026-12-03, from the owner's three result files)
+
+- Step 3, EditMode: total=644 passed=644 failed=0 skipped=0. The dropdown test that skips itself in batch runs ran and passed.
+- Step 4, PlayMode in the editor: total=237 passed=237 failed=0 skipped=0.
+- Step 5, PlayMode in a built Windows player: total=216 passed=214 failed=0 skipped=2, exactly the worked-out expectation. The two skips are the editor-only tests `ResetOnPlayTests.Play_StartsWithInitialValueAndNoOldListeners` and `CursorLockAndSceneLoaderTests.ForceCursorLock_NoOverride_ListedDisabledAtStart_EvenIfTickedBefore` (the #89 fix). All 19 round 4 tests (`StoragePlayTests`, `SaveLoadVariablesPlayTests`, `OptionStackBoolPlayTests`) ran in the player and passed.
+- Step 6, save file: written to `AppData/LocalLow/DefaultCompany/Toolbox/Saves/ManualCheck.json` inside the owner's Windows user folder on the VM, outside the project's `Assets` folder.
+- The round 4 x64 VM check is complete. Round 4 is done.
