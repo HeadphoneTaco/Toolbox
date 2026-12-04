@@ -8,10 +8,32 @@ namespace Toolbox.Tools.Editor.TitleChanger
     {
         public const string NoVersionControl = "[no version control]";
 
-        /// <summary>"folder - Unity version", plus " - info" when version control info is wanted.</summary>
-        public static string Build(string projectFolderName, string unityVersion, bool includeVersionControl, string versionControlInfo)
+        /// <summary>
+        /// "folder", then the scene name and build target when wanted and not empty (Unity's own order), then
+        /// "Unity version", then " - info" when version control info is wanted.
+        /// </summary>
+        public static string Build(
+            string projectFolderName,
+            string unityVersion,
+            bool includeVersionControl,
+            string versionControlInfo,
+            bool includeSceneName = false,
+            string sceneName = "",
+            bool includeBuildTarget = false,
+            string targetName = "")
         {
-            string title = $"{projectFolderName} - Unity {unityVersion}";
+            string title = projectFolderName;
+            if (includeSceneName && !string.IsNullOrEmpty(sceneName))
+            {
+                title += $" - {sceneName}";
+            }
+
+            if (includeBuildTarget && !string.IsNullOrEmpty(targetName))
+            {
+                title += $" - {targetName}";
+            }
+
+            title += $" - Unity {unityVersion}";
             return includeVersionControl ? $"{title} - {versionControlInfo}" : title;
         }
 

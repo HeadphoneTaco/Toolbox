@@ -10,6 +10,8 @@ namespace Toolbox.Tools.Editor.TitleChanger
     {
         [SerializeField] private bool _overrideWindowName;
         [SerializeField] private bool _includeVersionControlInfo;
+        [SerializeField] private bool _includeSceneName;
+        [SerializeField] private bool _includeBuildTarget;
 
         public bool OverrideWindowName
         {
@@ -21,6 +23,18 @@ namespace Toolbox.Tools.Editor.TitleChanger
         {
             get => _includeVersionControlInfo;
             set => _includeVersionControlInfo = value;
+        }
+
+        public bool IncludeSceneName
+        {
+            get => _includeSceneName;
+            set => _includeSceneName = value;
+        }
+
+        public bool IncludeBuildTarget
+        {
+            get => _includeBuildTarget;
+            set => _includeBuildTarget = value;
         }
 
         public void SaveSettings()
