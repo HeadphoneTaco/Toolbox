@@ -12,7 +12,7 @@ namespace Toolbox.Tools.Editor
     /// </summary>
     public static class PrefabCommands
     {
-        private const string RevertUndoName = "Revert Selected";
+        internal const string RevertUndoName = "Revert Selected Overrides";
         private const string ResetOverridesUndoName = "Reset Child Transform Overrides";
 
         /// <summary>True when the object is, or is inside, a prefab instance (not a prefab asset itself).</summary>

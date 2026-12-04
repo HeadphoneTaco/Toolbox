@@ -13,9 +13,10 @@ namespace Toolbox.Tools.Editor
     /// </summary>
     public static class SceneCommands
     {
-        private const string GroupUndoName = "Group Selected";
-        private const string UngroupUndoName = "Ungroup Selected";
-        private const string ZeroUndoName = "Zero Selected";
+        internal const string GroupUndoName = "Group Selected Objects";
+        internal const string UngroupUndoName = "Ungroup Selected Objects";
+        internal const string ZeroUndoName = "Zero Selected Objects";
+        internal const string ZeroToCenterUndoName = "Zero Selected Objects To Children Center";
         private const string SortUndoName = "Sort Siblings";
 
         /// <summary>
@@ -110,7 +111,7 @@ namespace Toolbox.Tools.Editor
         /// </summary>
         public static void Zero(IReadOnlyList<Transform?> targets)
         {
-            Reposition(targets, false, t =>
+            Reposition(targets, false, ZeroUndoName, t =>
             {
                 t.localPosition = Vector3.zero;
                 t.localRotation = Quaternion.identity;
@@ -124,7 +125,7 @@ namespace Toolbox.Tools.Editor
         /// </summary>
         public static void ZeroToChildrenCenter(IReadOnlyList<Transform?> targets)
         {
-            Reposition(targets, true, t =>
+            Reposition(targets, true, ZeroToCenterUndoName, t =>
             {
                 t.localRotation = Quaternion.identity;
                 t.localScale = Vector3.one;
@@ -179,7 +180,7 @@ namespace Toolbox.Tools.Editor
             FinishUndo(undoGroup, SortUndoName);
         }
 
-        private static void Reposition(IReadOnlyList<Transform?> targets, bool toCenter, Action<Transform> reset)
+        private static void Reposition(IReadOnlyList<Transform?> targets, bool toCenter, string undoName, Action<Transform> reset)
         {
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
@@ -197,16 +198,16 @@ namespace Toolbox.Tools.Editor
                     center = found;
                 }
 
-                Undo.RecordObject(target, ZeroUndoName);
+                Undo.RecordObject(target, undoName);
                 List<(Transform Child, Vector3 Position, Quaternion Rotation)> pinned =
                     new List<(Transform Child, Vector3 Position, Quaternion Rotation)>();
                 List<Transform> children = ChildrenOf(target);
                 foreach (Transform child in children)
                 {
-                    Undo.RecordObject(child, ZeroUndoName);
+                    Undo.RecordObject(child, undoName);
                     if (CanReparent(child))
                     {
-                        Undo.SetTransformParent(child, null, ZeroUndoName);
+                        Undo.SetTransformParent(child, null, undoName);
                     }
                     else
                     {
@@ -224,7 +225,7 @@ namespace Toolbox.Tools.Editor
                 {
                     if (child.parent == null)
                     {
-                        Undo.SetTransformParent(child, target, ZeroUndoName);
+                        Undo.SetTransformParent(child, target, undoName);
                     }
                 }
 
@@ -235,7 +236,7 @@ namespace Toolbox.Tools.Editor
                 }
             }
 
-            FinishUndo(undoGroup, ZeroUndoName);
+            FinishUndo(undoGroup, undoName);
         }
 
         /// <summary>A child inside a prefab instance cannot be re-parented away from the instance.</summary>

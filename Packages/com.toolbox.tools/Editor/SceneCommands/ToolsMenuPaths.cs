@@ -16,13 +16,13 @@ namespace Toolbox.Tools.Editor
         // Shortcut characters: % is Ctrl, # is Shift, & is Alt.
         // Group and Ungroup moved off CoreUtils' Ctrl+G and Ctrl+Shift+G, which clash with Unity's Create Empty
         // Parent, Shader Graph and the AI Assistant's Generate (owner's decision, 2026-11-28).
-        public const string Group = Root + "/Group Selected %#&g";
-        public const string Ungroup = Root + "/Ungroup Selected #&g";
-        public const string Zero = Root + "/Zero Selected %#z";
-        public const string ZeroToCenter = Root + "/Zero Selected To Children Center";
+        public const string Group = Root + "/Group Selected Objects %#&g";
+        public const string Ungroup = Root + "/Ungroup Selected Objects #&g";
+        public const string Zero = Root + "/Zero Selected Objects %#z";
+        public const string ZeroToCenter = Root + "/Zero Selected Objects To Children Center";
         public const string SortSiblings = Root + "/Sort Siblings";
-        public const string Apply = Root + "/Apply Selected %#a";
-        public const string Revert = Root + "/Revert Selected";
+        public const string Apply = Root + "/Apply Selected Overrides %#a";
+        public const string Revert = Root + "/Revert Selected Overrides";
         public const string ResetChildTransformOverrides = Root + "/Reset Child Transform Overrides";
     }
 }
