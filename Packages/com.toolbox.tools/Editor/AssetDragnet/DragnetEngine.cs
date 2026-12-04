@@ -14,7 +14,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
         /// <summary>Normalises a root folder to forward slashes with no trailing slash. A leading slash is kept.</summary>
         public static string NormalizeRoot(string? root)
         {
-            return string.IsNullOrEmpty(root) ? "" : root.Replace('\\', '/').TrimEnd('/');
+            return root is { Length: > 0 } ? root.Replace('\\', '/').TrimEnd('/') : "";
         }
 
         /// <summary>Keeps the paths that sit inside <paramref name="root"/> (a whole folder name, not a name prefix) and returns them relative to it.</summary>
