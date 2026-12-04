@@ -13,6 +13,7 @@ namespace Toolbox.Tools.Editor
         private static void Copy()
         {
             LightingClipboard.Copy();
+            Report(LightingMessages.Copied(LightingClipboard.SourceSceneName));
         }
 
         [MenuItem(PastePath)]
@@ -20,12 +21,21 @@ namespace Toolbox.Tools.Editor
         {
             try
             {
-                LightingClipboard.Paste();
+                if (LightingClipboard.Paste())
+                {
+                    Report(LightingMessages.Pasted(LightingClipboard.SourceSceneName, LightingClipboard.ActiveSceneName));
+                }
             }
             catch (InvalidOperationException e)
             {
                 Debug.LogError(e.Message);
             }
+        }
+
+        private static void Report(string message)
+        {
+            Debug.Log(message);
+            SceneView.lastActiveSceneView?.ShowNotification(new GUIContent(message));
         }
 
         [MenuItem(PastePath, true)]
