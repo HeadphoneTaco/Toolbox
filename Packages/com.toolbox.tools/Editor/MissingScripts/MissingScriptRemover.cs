@@ -56,7 +56,7 @@ namespace Toolbox.Tools.Editor.MissingScripts
             foreach (MissingScriptRoot root in report.Roots)
             {
                 string? path = root.AssetPath;
-                if (string.IsNullOrEmpty(path))
+                if (path is not { Length: > 0 })
                 {
                     continue;
                 }

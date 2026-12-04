@@ -60,7 +60,10 @@ namespace Toolbox.Core
 
         public static void ShuffleInto<T>(IEnumerable<T>? source, IList<T> destination)
         {
-            Debug.Assert(destination != null, "Destination cannot be null");
+            if (destination == null)
+            {
+                throw new ArgumentNullException(nameof(destination));
+            }
             if (source == null)
             {
                 return;
@@ -74,7 +77,10 @@ namespace Toolbox.Core
 
         public static void ShuffleInto<T>(T item, IList<T> destination)
         {
-            Debug.Assert(destination != null, "Destination cannot be null");
+            if (destination == null)
+            {
+                throw new ArgumentNullException(nameof(destination));
+            }
 
             if (item == null)
             {
@@ -102,6 +108,12 @@ namespace Toolbox.Core
             return destination;
         }
 
+        // A method call (not an inline null test) keeps the compiler from marking the declared non-null element as maybe-null.
+        private static bool IsNullOrDestroyed(Object? obj)
+        {
+            return !obj;
+        }
+
         /// <summary>Removes destroyed (fake-null) Unity objects from the collection.</summary>
         public static void PruneDestroyed<T>(ICollection<T>? collection) where T : Object
         {
@@ -113,7 +125,7 @@ namespace Toolbox.Core
             List<T>? toPrune = null;
             foreach (T item in collection)
             {
-                if (item == null)
+                if (IsNullOrDestroyed(item))
                 {
                     toPrune ??= new List<T>();
                     toPrune.Add(item);
@@ -141,7 +153,7 @@ namespace Toolbox.Core
             foreach (KeyValuePair<TKey, TValue> kvp in dictionary)
             {
                 TKey item = kvp.Key;
-                if (item == null)
+                if (IsNullOrDestroyed(item))
                 {
                     toPrune ??= new List<TKey>();
                     toPrune.Add(item);

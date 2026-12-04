@@ -16,7 +16,12 @@ namespace Toolbox.Core
 
         public LazyAssetReference(Object? asset, string name, string guid, string? userData)
         {
-            AssetRef = new LazyLoadReference<Object> { asset = asset };
+            AssetRef = default;
+            if (asset is not null)
+            {
+                AssetRef.asset = asset;
+            }
+
             Name = name;
             Guid = guid;
             UserData = userData;

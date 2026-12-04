@@ -279,7 +279,7 @@ namespace Toolbox.Core.Editor
         {
             string? path = GetParentDirectory(filePath);
 
-            while (!string.IsNullOrEmpty(path) && !changePaths.Contains(path))
+            while (path is { Length: > 0 } && !changePaths.Contains(path))
             {
                 changePaths.Add(path);
                 path = GetParentDirectory(path);
