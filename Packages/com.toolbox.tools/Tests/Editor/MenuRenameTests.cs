@@ -22,7 +22,8 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("Tools/Toolbox/Ungroup Selected Objects #&g", ToolsMenuPaths.Ungroup);
             Assert.AreEqual("Tools/Toolbox/Reset Transform, Keep Children In Place %#z", ToolsMenuPaths.Zero);
             Assert.AreEqual("Tools/Toolbox/Move Pivot To Children Center, Keep Children In Place", ToolsMenuPaths.ZeroToCenter);
-            Assert.AreEqual("Tools/Toolbox/Sort Siblings", ToolsMenuPaths.SortSiblings);
+            Assert.AreEqual("Tools/Toolbox/Sort Siblings By Name (One Level)", ToolsMenuPaths.SortSiblings);
+            Assert.AreEqual("Tools/Toolbox/Sort Siblings And Children By Name (All Levels)", ToolsMenuPaths.SortSiblingsDeep);
         }
 
         [Test]
@@ -32,6 +33,8 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("Ungroup Selected Objects", SceneCommands.UngroupUndoName);
             Assert.AreEqual("Reset Transform, Keep Children In Place", SceneCommands.ZeroUndoName);
             Assert.AreEqual("Move Pivot To Children Center, Keep Children In Place", SceneCommands.ZeroToCenterUndoName);
+            Assert.AreEqual("Sort Siblings By Name (One Level)", SceneCommands.SortUndoName);
+            Assert.AreEqual("Sort Siblings And Children By Name (All Levels)", SceneCommands.SortDeepUndoName);
         }
 
         [Test]
