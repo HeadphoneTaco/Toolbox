@@ -59,3 +59,5 @@ Also open: #92 (#91, TextMesh Pro essentials committed). After it merges, folder
 2026-12-03: #92 (#91 TextMesh Pro essentials, 7595d1b1) merged and #91 closed. Open: #90 (#89), waiting for one player run on the VM. Round 4 starts after #90.
 
 2026-12-03: #90 (#89, b7121077) and #92 (#91, 7595d1b1) merged and closed. Round 3 and its x64 VM check are complete. No pull requests are open, no builders running. Next: round 4 (#21 saving game variables, #22 option stack and variable initializer). Later: #86, #88.
+
+2026-12-04 (later): step 1 is done. master fc53ad1e tested in the #96 worktree (agent-aae200894c2303dd5, same files as f461dee5): EditMode 644/645 twice (1 skipped on purpose), PlayMode 237/237 twice, 0 failed. #68, #69, #70, #72, #73 and #74 are closed with the AjsAgent completed this label and an evidence comment; needs review removed. That worktree is no longer needed (ask the owner before removing it). Next is step 2: merge master into #97, #98 and #99, rerun both suites on each, then set up the owner's checks.
