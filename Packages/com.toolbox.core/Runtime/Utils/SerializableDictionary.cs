@@ -360,14 +360,15 @@ namespace Toolbox.Core
                 throw new ArgumentNullException(nameof(key));
             }
 
-            if (_buckets == null || _buckets.Length == 0)
+            int[] buckets = _buckets;
+            if (buckets == null || buckets.Length == 0)
             {
-                Initialize(0);
+                buckets = Initialize(0);
             }
 
             int hash = _comparer.GetHashCode(key) & 2147483647;
-            int index = hash % _buckets.Length;
-            for (int i = _buckets[index]; i >= 0; i = _next[i])
+            int index = hash % buckets.Length;
+            for (int i = buckets[index]; i >= 0; i = _next[i])
             {
                 if (_hashCodes[i] == hash && _comparer.Equals(_keys[i], key))
                 {
@@ -409,15 +410,17 @@ namespace Toolbox.Core
             _version++;
         }
 
-        private void Initialize(int capacity)
+        private int[] Initialize(int capacity)
         {
             int prime = PrimeHelper.GetPrime(capacity);
 
-            _buckets = new int[prime];
-            for (int i = 0; i < _buckets.Length; i++)
+            int[] buckets = new int[prime];
+            for (int i = 0; i < buckets.Length; i++)
             {
-                _buckets[i] = -1;
+                buckets[i] = -1;
             }
+
+            _buckets = buckets;
 
             _keys = new TKey[prime];
             _values = new TValue[prime];
@@ -425,6 +428,7 @@ namespace Toolbox.Core
             _next = new int[prime];
 
             _freeList = -1;
+            return buckets;
         }
 
         private int FindIndex(TKey key)
