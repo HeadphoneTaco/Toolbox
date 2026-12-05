@@ -10,6 +10,31 @@ namespace Toolbox.Tools.Editor.TitleChanger
     {
         [SerializeField] private bool _overrideWindowName;
         [SerializeField] private bool _includeVersionControlInfo;
+        [SerializeField] private bool _includeSceneName;
+        [SerializeField] private bool _includeBuildTarget;
+        // On by default, so a saved file from before these switches existed keeps the title it had.
+        [SerializeField] private bool _includeProjectName = true;
+        [SerializeField] private bool _includeUnityVersion = true;
+        [SerializeField] private bool _includeGraphicsApi = true;
+
+        /// <summary>Off hides Unity's graphics API tag (such as "&lt;DX12&gt;"). Windows only; see WindowsTitleBar.</summary>
+        public bool IncludeGraphicsApi
+        {
+            get => _includeGraphicsApi;
+            set => _includeGraphicsApi = value;
+        }
+
+        public bool IncludeProjectName
+        {
+            get => _includeProjectName;
+            set => _includeProjectName = value;
+        }
+
+        public bool IncludeUnityVersion
+        {
+            get => _includeUnityVersion;
+            set => _includeUnityVersion = value;
+        }
 
         public bool OverrideWindowName
         {
@@ -21,6 +46,18 @@ namespace Toolbox.Tools.Editor.TitleChanger
         {
             get => _includeVersionControlInfo;
             set => _includeVersionControlInfo = value;
+        }
+
+        public bool IncludeSceneName
+        {
+            get => _includeSceneName;
+            set => _includeSceneName = value;
+        }
+
+        public bool IncludeBuildTarget
+        {
+            get => _includeBuildTarget;
+            set => _includeBuildTarget = value;
         }
 
         public void SaveSettings()

@@ -34,6 +34,83 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("Game - Unity 6000.3.15f1 - main", TitleText.Build("Game", "6000.3.15f1", true, "main"));
         }
 
+        private const string Scene = "New Scene";
+        private const string Target = "Windows, Mac, Linux";
+
+        [TestCase(false, false, false, "Toolbox - Unity 6000.3.15f1")]
+        [TestCase(false, false, true, "Toolbox - Unity 6000.3.15f1 - master")]
+        [TestCase(true, false, false, "Toolbox - New Scene - Unity 6000.3.15f1")]
+        [TestCase(true, false, true, "Toolbox - New Scene - Unity 6000.3.15f1 - master")]
+        [TestCase(false, true, false, "Toolbox - Windows, Mac, Linux - Unity 6000.3.15f1")]
+        [TestCase(false, true, true, "Toolbox - Windows, Mac, Linux - Unity 6000.3.15f1 - master")]
+        [TestCase(true, true, false, "Toolbox - New Scene - Windows, Mac, Linux - Unity 6000.3.15f1")]
+        [TestCase(true, true, true, "Toolbox - New Scene - Windows, Mac, Linux - Unity 6000.3.15f1 - master")]
+        public void Build_EveryCombination_FollowsUnitysOrder(bool scene, bool target, bool vc, string expected)
+        {
+            Assert.AreEqual(expected, TitleText.Build("Toolbox", "6000.3.15f1", vc, "master", scene, Scene, target, Target));
+        }
+
+        [TestCase("", "", "Toolbox - Unity 6000.3.15f1 - master")]
+        [TestCase("", Target, "Toolbox - Windows, Mac, Linux - Unity 6000.3.15f1 - master")]
+        [TestCase(Scene, "", "Toolbox - New Scene - Unity 6000.3.15f1 - master")]
+        public void Build_EmptyValues_AddNothing(string scene, string target, string expected)
+        {
+            Assert.AreEqual(expected, TitleText.Build("Toolbox", "6000.3.15f1", true, "master", true, scene, true, target));
+        }
+
+        [TestCase(true, true, "Toolbox - New Scene - Unity 6000.3.15f1 - master")]
+        [TestCase(false, true, "New Scene - Unity 6000.3.15f1 - master")]
+        [TestCase(true, false, "Toolbox - New Scene - master")]
+        [TestCase(false, false, "New Scene - master")]
+        public void Build_ProjectNameAndUnityVersionSwitches_DropTheirPart(bool project, bool version, string expected)
+        {
+            Assert.AreEqual(expected, TitleText.Build("Toolbox", "6000.3.15f1", true, "master", true, Scene, false, Target, project, version));
+        }
+
+        [Test]
+        public void Build_OnlyUnityVersion_HasNoLeadingSeparator()
+        {
+            Assert.AreEqual("Unity 6000.3.15f1", TitleText.Build("Toolbox", "6000.3.15f1", false, "master", false, Scene, false, Target, false, true));
+        }
+
+        [Test]
+        public void Build_EveryPartOff_IsEmptyForABlankTitleBar()
+        {
+            Assert.AreEqual(string.Empty, TitleText.Build("Toolbox", "6000.3.15f1", false, "master", false, Scene, false, Target, false, false));
+        }
+
+        [Test]
+        public void Settings_ProjectNameUnityVersionAndGraphicsApi_HoldTheirValues()
+        {
+            TitleChangerSettings settings = TitleChangerSettings.instance;
+            bool project = settings.IncludeProjectName;
+            bool version = settings.IncludeUnityVersion;
+            bool graphics = settings.IncludeGraphicsApi;
+            settings.IncludeProjectName = !project;
+            settings.IncludeUnityVersion = !version;
+            settings.IncludeGraphicsApi = !graphics;
+            Assert.AreEqual(!project, settings.IncludeProjectName);
+            Assert.AreEqual(!version, settings.IncludeUnityVersion);
+            Assert.AreEqual(!graphics, settings.IncludeGraphicsApi);
+            settings.IncludeProjectName = project;
+            settings.IncludeUnityVersion = version;
+            settings.IncludeGraphicsApi = graphics;
+        }
+
+        [Test]
+        public void Settings_NewSwitchesHoldTheirValues()
+        {
+            TitleChangerSettings settings = TitleChangerSettings.instance;
+            bool scene = settings.IncludeSceneName;
+            bool target = settings.IncludeBuildTarget;
+            settings.IncludeSceneName = !scene;
+            settings.IncludeBuildTarget = !target;
+            Assert.AreEqual(!scene, settings.IncludeSceneName);
+            Assert.AreEqual(!target, settings.IncludeBuildTarget);
+            settings.IncludeSceneName = scene;
+            settings.IncludeBuildTarget = target;
+        }
+
         [Test]
         public void ProjectFolderName_PlainPath_IsLastFolder()
         {
