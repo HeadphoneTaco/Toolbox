@@ -149,3 +149,7 @@ In the editor, Escape frees the cursor but a click in the Game view locks it aga
 ## 2026-12-04: Native ARM64 editor tests move to this weekend
 
 The owner changed the timing of #88 (test every feature in the native Windows ARM64 Unity editor): it was set for after the owner's final assignments, a few weeks from 2026-12-03, and is now this weekend, 2026-12-05 and 2026-12-06. The owner has another machine at home for work outside this project, so this ARM64 PC can have its Unity install changed. Everything else in #88 stands, including confirming from Unity's documentation whether the x64 Hub and editor must be uninstalled first. Recorded on #88.
+
+## 2026-12-04: ARM64 tests start from a clean Unity install
+
+For #88, the owner will uninstall the x64 Unity Hub and editor before installing the ARM64 ones, whether or not Unity requires it, so the test starts from a clean point on an architecture CoreUtils never supported. This settles the open question in #88 of whether the uninstall is needed (Unity's documentation did not say). Recorded on #88.
