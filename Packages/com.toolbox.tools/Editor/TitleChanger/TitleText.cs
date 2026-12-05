@@ -12,7 +12,8 @@ namespace Toolbox.Tools.Editor.TitleChanger
         /// <summary>
         /// The wanted parts in Unity's own order, joined with " - ": project folder, scene name, build target,
         /// "Unity version", then version control info. A part that is switched off or empty adds nothing, so
-        /// there is never a doubled " - ". Returns an empty string when every part is off or empty.
+        /// there is never a doubled " - ". Returns an empty string when every part is off or empty, which
+        /// gives a blank title bar.
         /// </summary>
         public static string Build(
             string projectFolderName,

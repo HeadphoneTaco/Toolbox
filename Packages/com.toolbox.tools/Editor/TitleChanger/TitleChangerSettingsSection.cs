@@ -35,6 +35,10 @@ namespace Toolbox.Tools.Editor.TitleChanger
                     settings.IncludeUnityVersion, value => settings.IncludeUnityVersion = value),
                 PartToggle("Include VC Info", "Adds version control info (or the git branch) to the window title.",
                     settings.IncludeVersionControlInfo, value => settings.IncludeVersionControlInfo = value),
+                PartToggle("Include Graphics API", WindowsTitleBar.IsSupported
+                        ? "Keeps Unity's graphics API tag, such as <DX12>, at the end of the window title. Off hides it."
+                        : "Hiding Unity's graphics API tag works on Windows only.",
+                    settings.IncludeGraphicsApi, value => settings.IncludeGraphicsApi = value, WindowsTitleBar.IsSupported),
             };
 
             overrideName.RegisterValueChangedCallback(evt =>
@@ -43,27 +47,33 @@ namespace Toolbox.Tools.Editor.TitleChanger
                 settings.SaveSettings();
                 foreach (Toggle part in parts)
                 {
-                    part.SetEnabled(evt.newValue);
+                    part.SetEnabled(evt.newValue && IsUsable(part));
                 }
 
-                UnityEditorTitleChanger.Refresh();
+                UnityEditorTitleChanger.ForceRefresh();
             });
             parent.Add(overrideName);
             foreach (Toggle part in parts)
             {
-                part.SetEnabled(settings.OverrideWindowName);
+                part.SetEnabled(settings.OverrideWindowName && IsUsable(part));
                 parent.Add(part);
             }
         }
 
-        private static Toggle PartToggle(string label, string tooltip, bool value, System.Action<bool> store)
+        private static bool IsUsable(Toggle part)
         {
-            Toggle toggle = new Toggle(label) { value = value, tooltip = tooltip };
+            return part.userData is not false;
+        }
+
+        /// <param name="isUsable">False greys the switch out for good, for a part this platform cannot change.</param>
+        private static Toggle PartToggle(string label, string tooltip, bool value, System.Action<bool> store, bool isUsable = true)
+        {
+            Toggle toggle = new Toggle(label) { value = value, tooltip = tooltip, userData = isUsable };
             toggle.RegisterValueChangedCallback(evt =>
             {
                 store(evt.newValue);
                 TitleChangerSettings.instance.SaveSettings();
-                UnityEditorTitleChanger.Refresh();
+                UnityEditorTitleChanger.ForceRefresh();
             });
             return toggle;
         }

@@ -74,23 +74,27 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void Build_EveryPartOff_IsEmptySoUnitysTitleStays()
+        public void Build_EveryPartOff_IsEmptyForABlankTitleBar()
         {
             Assert.AreEqual(string.Empty, TitleText.Build("Toolbox", "6000.3.15f1", false, "master", false, Scene, false, Target, false, false));
         }
 
         [Test]
-        public void Settings_ProjectNameAndUnityVersion_HoldTheirValues()
+        public void Settings_ProjectNameUnityVersionAndGraphicsApi_HoldTheirValues()
         {
             TitleChangerSettings settings = TitleChangerSettings.instance;
             bool project = settings.IncludeProjectName;
             bool version = settings.IncludeUnityVersion;
+            bool graphics = settings.IncludeGraphicsApi;
             settings.IncludeProjectName = !project;
             settings.IncludeUnityVersion = !version;
+            settings.IncludeGraphicsApi = !graphics;
             Assert.AreEqual(!project, settings.IncludeProjectName);
             Assert.AreEqual(!version, settings.IncludeUnityVersion);
+            Assert.AreEqual(!graphics, settings.IncludeGraphicsApi);
             settings.IncludeProjectName = project;
             settings.IncludeUnityVersion = version;
+            settings.IncludeGraphicsApi = graphics;
         }
 
         [Test]

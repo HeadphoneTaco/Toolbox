@@ -15,6 +15,14 @@ namespace Toolbox.Tools.Editor.TitleChanger
         // On by default, so a saved file from before these switches existed keeps the title it had.
         [SerializeField] private bool _includeProjectName = true;
         [SerializeField] private bool _includeUnityVersion = true;
+        [SerializeField] private bool _includeGraphicsApi = true;
+
+        /// <summary>Off hides Unity's graphics API tag (such as "&lt;DX12&gt;"). Windows only; see WindowsTitleBar.</summary>
+        public bool IncludeGraphicsApi
+        {
+            get => _includeGraphicsApi;
+            set => _includeGraphicsApi = value;
+        }
 
         public bool IncludeProjectName
         {

@@ -12,6 +12,15 @@ namespace Toolbox.Tools.Editor.TitleChanger
     /// </summary>
     internal static class UnityEditorTitleChanger
     {
+        // How often the Windows title is checked when the graphics API tag is hidden, in case Unity rewrites it
+        // without calling the title hook. Reading a window title is cheap.
+        private const double WindowsTitleCheckSeconds = 1.0;
+
+        // The exact text the window should show while the graphics API tag is hidden; null when Unity's own text stands.
+        private static string? _windowsTitle;
+        private static double _nextWindowsTitleCheck;
+        private static bool _isForcingRewrite;
+
         [InitializeOnLoadMethod]
         private static void Initialize()
         {
@@ -22,6 +31,8 @@ namespace Toolbox.Tools.Editor.TitleChanger
             EditorSceneManager.activeSceneChangedInEditMode += OnSceneChanged;
             EditorSceneManager.sceneOpened -= OnSceneOpened;
             EditorSceneManager.sceneOpened += OnSceneOpened;
+            EditorApplication.update -= CheckWindowsTitle;
+            EditorApplication.update += CheckWindowsTitle;
             AssemblyReloadEvents.beforeAssemblyReload -= Unsubscribe;
             AssemblyReloadEvents.beforeAssemblyReload += Unsubscribe;
             EditorApplication.UpdateMainWindowTitle();
@@ -32,6 +43,7 @@ namespace Toolbox.Tools.Editor.TitleChanger
             EditorApplication.updateMainWindowTitle -= OnUpdateTitle;
             EditorSceneManager.activeSceneChangedInEditMode -= OnSceneChanged;
             EditorSceneManager.sceneOpened -= OnSceneOpened;
+            EditorApplication.update -= CheckWindowsTitle;
             AssemblyReloadEvents.beforeAssemblyReload -= Unsubscribe;
         }
 
@@ -50,6 +62,8 @@ namespace Toolbox.Tools.Editor.TitleChanger
             TitleChangerSettings settings = TitleChangerSettings.instance;
             if (!settings.OverrideWindowName)
             {
+                _windowsTitle = null;
+                MarkForcedRewrite(descriptor);
                 return; // Leave Unity's own title untouched.
             }
 
@@ -58,13 +72,68 @@ namespace Toolbox.Tools.Editor.TitleChanger
             string title = TitleText.Build(TitleText.ProjectFolderName(root), Application.unityVersion, settings.IncludeVersionControlInfo, info,
                 settings.IncludeSceneName, descriptor.activeSceneName, settings.IncludeBuildTarget, descriptor.targetName,
                 settings.IncludeProjectName, settings.IncludeUnityVersion);
-            if (title.Length > 0)
+            descriptor.title = title; // Empty when every part is off, which leaves the title bar blank.
+            MarkForcedRewrite(descriptor);
+
+            // Unity adds its graphics API tag after this hook returns, so hiding it means rewriting the window
+            // title through Windows once Unity has finished.
+            _windowsTitle = !settings.IncludeGraphicsApi && WindowsTitleBar.IsSupported ? title : null;
+            if (_windowsTitle != null)
             {
-                descriptor.title = title; // With every part off, Unity's own title stays rather than a blank one.
+                EditorApplication.delayCall -= ApplyWindowsTitle;
+                EditorApplication.delayCall += ApplyWindowsTitle;
             }
         }
 
-        /// <summary>Re-applies the title after a setting changed.</summary>
+        private static void ApplyWindowsTitle()
+        {
+            if (_windowsTitle != null)
+            {
+                WindowsTitleBar.SetIfDifferent(_windowsTitle);
+            }
+        }
+
+        private static void CheckWindowsTitle()
+        {
+            if (_windowsTitle == null || EditorApplication.timeSinceStartup < _nextWindowsTitleCheck)
+            {
+                return;
+            }
+
+            _nextWindowsTitleCheck = EditorApplication.timeSinceStartup + WindowsTitleCheckSeconds;
+            ApplyWindowsTitle();
+        }
+
+        // A throwaway trailing space, so the first of ForceRefresh's two passes differs from the second.
+        private static void MarkForcedRewrite(ApplicationTitleDescriptor descriptor)
+        {
+            if (_isForcingRewrite)
+            {
+                descriptor.title += " ";
+            }
+        }
+
+        /// <summary>
+        /// Re-applies the title after a setting changed, making Unity write the window title again even when its
+        /// own title text is unchanged. Unity skips the window when its text is the same, and then a graphics API tag
+        /// hidden through Windows would not come back (measured in the 6000.3.15f1 editor).
+        /// </summary>
+        public static void ForceRefresh()
+        {
+            _isForcingRewrite = true;
+            try
+            {
+                EditorApplication.UpdateMainWindowTitle();
+            }
+            finally
+            {
+                _isForcingRewrite = false;
+            }
+
+            EditorApplication.UpdateMainWindowTitle();
+        }
+
+        /// <summary>Re-applies the title after something Unity shows in it changed.</summary>
         public static void Refresh()
         {
             EditorApplication.UpdateMainWindowTitle();
