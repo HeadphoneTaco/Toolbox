@@ -153,3 +153,7 @@ The owner changed the timing of #88 (test every feature in the native Windows AR
 ## 2026-12-04: ARM64 tests start from a clean Unity install
 
 For #88, the owner will uninstall the x64 Unity Hub and editor before installing the ARM64 ones, whether or not Unity requires it, so the test starts from a clean point on an architecture CoreUtils never supported. This settles the open question in #88 of whether the uninstall is needed (Unity's documentation did not say). Recorded on #88.
+
+## 2026-12-05: Toolbox settings keep both sections, now explained (revisits Foundation choice D)
+
+The owner asked why the Toolbox settings page has a Shared section (#107). Choice D (2026-11-27) kept CoreUtils' two scopes without saying what they meant, and the two shared files had never been committed here, so nothing was actually shared. The owner chose option A: keep "Shared" (saved in `ProjectSettings/`, travels through git to a team or to the owner's second machine) and "This machine only" (saved in the per-user preferences folder). Each heading gets a line saying where it is saved, and `ProjectSettings/ToolboxAssetUsages.asset` and `ProjectSettings/ToolboxAssetResaver.asset` are committed with their default values. Rejected: B (everything per machine) and C (everything shared, which would push the title switches onto everyone).
