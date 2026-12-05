@@ -6,14 +6,15 @@ Two new per-machine switches under Project Settings > Toolbox > "This machine on
 
 The scene name and the build target come straight from the `ApplicationTitleDescriptor` that Unity passes to `EditorApplication.updateMainWindowTitle` (`activeSceneName`, `targetName`), so they match what Unity shows. The changer's existing parts and wording are kept. The new parts go in Unity's order (the owner's decision on #86): project name, scene name, build target, "Unity <version>", then the VC branch. An empty scene name or target adds nothing, so there is no double " - ".
 
-The title also refreshes on scene change (`activeSceneChangedInEditMode`, `sceneOpened`) and build target change (`activeBuildTargetChanged`); all handlers are removed before an assembly reload.
+The title also refreshes on scene change (`activeSceneChangedInEditMode`, `sceneOpened`) and build target change (`IActiveBuildTargetChanged`, which Unity calls by itself); the scene handlers are removed before an assembly reload.
 
 ## What changed
 
 - `TitleText.Build` takes four extra parameters (defaults keep the old behaviour); still a pure function.
 - `TitleChangerSettings` gains `IncludeSceneName` and `IncludeBuildTarget`.
 - `TitleChangerSettingsSection` adds the two toggles.
-- `UnityEditorTitleChanger` passes the descriptor values in and subscribes the refresh events.
+- `UnityEditorTitleChanger` passes the descriptor values in and subscribes the scene refresh events.
+- `TitleChangerBuildTargetListener` (new) refreshes the title on a build target change through Unity's `IActiveBuildTargetChanged` callback.
 - Nothing dropped.
 
 ## Evidence
@@ -35,6 +36,17 @@ After master `4816a48a` (Sort Siblings depth, #102) was merged into this branch 
 - PlayMode run 2: `total=237 passed=237 failed=0`
 
 The 6 extra EditMode tests come from master's Sort Siblings change; the skipped test is the same one as above.
+
+### Fix from the manual check
+
+The owner's check passed for the title, scene change and build target change, but recompiling showed three CS0618 warnings: `EditorUserBuildSettings.activeBuildTargetChanged` is obsolete in Unity 6.3. `4e91923f` replaces it with a small `IActiveBuildTargetChanged` class. In the owner's editor: recompile 0 errors, 0 warnings; `TypeCache` lists `TitleChangerBuildTargetListener` among the build target listeners.
+
+Runs on `4e91923f`, one at a time:
+
+- EditMode run 1: `total=675 passed=674 failed=0 skipped=1`
+- EditMode run 2: `total=675 passed=674 failed=0 skipped=1`
+- PlayMode run 1: `total=237 passed=237 failed=0`
+- PlayMode run 2: `total=237 passed=237 failed=0`
 
 ## Not covered by tests
 
@@ -111,4 +123,5 @@ The expected titles use the project folder `Toolbox`, the Windows, Mac, Linux bu
    b. In the Project window, double-click `New Scene` in `Assets` to go back to your own scene.
 
    c. In the Project window, select `TitleCheckA` and `TitleCheckB` in `Assets`, right-click, choose Delete, and confirm.
+
 
