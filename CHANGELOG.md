@@ -10,6 +10,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 ### 2026-12-04
 
+- The editor title changer gets a switch for each part of the title: project name, scene name, build target, Unity version, version control info and, on Windows, Unity's graphics tag such as `<DX12>`. With every switch off the title bar is blank (#103, issue #86).
 - Sort Siblings now says how deep it sorts, and a new item sorts every level (#102, issue #71).
 - The Instant Screenshot window's Save Folder field accepts a folder dropped from the Project window or File Explorer (#99, issue #64).
 - Copy and Paste Lighting Settings names the scenes it copies from and to, with a Console line and a Scene view note (#98, issue #67).
