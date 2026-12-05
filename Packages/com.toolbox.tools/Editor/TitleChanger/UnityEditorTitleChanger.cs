@@ -17,13 +17,11 @@ namespace Toolbox.Tools.Editor.TitleChanger
         {
             EditorApplication.updateMainWindowTitle -= OnUpdateTitle;
             EditorApplication.updateMainWindowTitle += OnUpdateTitle;
-            // Unity may not rebuild the title itself on every scene or target change, so ask for it.
+            // Unity may not rebuild the title itself on every scene change, so ask for it. TitleChangerBuildTargetListener does the same for build target changes.
             EditorSceneManager.activeSceneChangedInEditMode -= OnSceneChanged;
             EditorSceneManager.activeSceneChangedInEditMode += OnSceneChanged;
             EditorSceneManager.sceneOpened -= OnSceneOpened;
             EditorSceneManager.sceneOpened += OnSceneOpened;
-            EditorUserBuildSettings.activeBuildTargetChanged -= Refresh;
-            EditorUserBuildSettings.activeBuildTargetChanged += Refresh;
             AssemblyReloadEvents.beforeAssemblyReload -= Unsubscribe;
             AssemblyReloadEvents.beforeAssemblyReload += Unsubscribe;
             EditorApplication.UpdateMainWindowTitle();
@@ -34,7 +32,6 @@ namespace Toolbox.Tools.Editor.TitleChanger
             EditorApplication.updateMainWindowTitle -= OnUpdateTitle;
             EditorSceneManager.activeSceneChangedInEditMode -= OnSceneChanged;
             EditorSceneManager.sceneOpened -= OnSceneOpened;
-            EditorUserBuildSettings.activeBuildTargetChanged -= Refresh;
             AssemblyReloadEvents.beforeAssemblyReload -= Unsubscribe;
         }
 
