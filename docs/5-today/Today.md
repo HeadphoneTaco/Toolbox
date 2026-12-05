@@ -1,4 +1,4 @@
-﻿# Today
+# Today
 
 ## 2026-11-26
 - Read the whole CoreUtils package in `coreutils-COPY/Packages/CoreUtils/` (199 C# files, 22,809 lines).
