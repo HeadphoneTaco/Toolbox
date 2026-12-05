@@ -12,6 +12,7 @@ This page covers issue #88 ("Test every feature in the native Windows ARM64 Unit
 | EditMode tests, twice | Done: 681 passed, 0 failed, 1 skipped of 682, both runs | Waiting |
 | PlayMode tests, twice | Done: 237 of 237 passed, both runs | Waiting |
 | SQLite loads its own CPU's library, version 3.54.1 | Done: loaded from `Plugins\ARM64\sqlite3.dll` | Waiting (expect `Plugins\x86_64\sqlite3.dll`) |
+| Built-player tests, twice | Done with an ARM64 player: 214 passed, 0 failed, 2 editor-only skips of 216, both runs. An x64 player crashes here (see below) | Waiting (expect the same 214 of 216) |
 | Hands-on checks (part 1 below) | Waiting | Only the VM-only steps in part 2 |
 
 The automated runs used master at `d24e8268`, in batch mode with `unity test`. The one skipped test is `AssetDropdownSelectionTests.PickingThroughTheRealDropdownWindowReportsThatEntry`, which skips itself when the dropdown window can't open in batch mode. The full results are on issue #88.
@@ -51,13 +52,19 @@ Pull requests #8, #11, #44, #48 to #58, #60 to #63, #75 to #81, #83, #84, #90, #
 3. Choose **Window > General > Test Runner**.
 4. Select **EditMode** and press **Run All**. Expect 682 tests with none failed. In the open editor the dropdown-window test may run instead of skipping, so 682 passed is fine, and so is 681 passed with 1 skipped.
 5. In the EditMode list, click `GuidDataServiceTests.QueriesGoThroughTheBundledSqlite`. The output panel at the bottom should read `AssetUsages test: sqlite3.dll loaded from <your clone folder>\Packages\com.toolbox.tools\Editor\AssetUsages\Plugins\x86_64\sqlite3.dll`. The `x86_64` folder is the point: it shows the x64 library loaded on the x64 editor.
-6. Select **PlayMode** and press **Run All**. Expect 237 passed, none failed.
+6. Select **PlayMode** and press **Run All**. Expect 237 passed, none failed. Then press **Run All In Player**, which builds Unity's default x64 player and runs the tests in it. Expect 216 tests: 214 passed and 2 skipped (both editor-only), none failed.
 7. Do the VM-only steps:
    - **Title changer** (pull request #85's steps 1 to 6): with the branch shown as `master`, the title reads `Toolbox - Unity 6000.3.15f1 - master` at step 3. `Toolbox` is your clone's folder name, so use whatever you named it.
    - **Asset Usages** (pull request #87's steps 1 to 4): "Find All Uses in Project" opens the Asset Usages window and lists uses.
    - **Saving** (pull request #93's manual check): saving a variable writes a save file outside the Assets folder.
 8. Reply with the passed and failed counts for EditMode and PlayMode, the SQLite line from step 5, the names of any failed tests, and the result of each VM-only step.
 
-## Not covered yet
+## Built players on this PC
 
-- **Built players on ARM64.** Player test runs crashed on this PC when the editor was x64 (UnityPlayer.dll at start-up, round 3 notes, 2026-12-03). They haven't been tried with the native ARM64 editor, so for now player checks stay on the x64 VM.
+Tried on 2026-12-05 from the ARM64 editor, in a throwaway worktree of master (results on issue #88):
+
+- **An x64 player crashes here.** It crashes inside `UnityPlayer.dll` straight after creating the Direct3D 12 device on the Adreno GPU, before any test runs. That's the same crash the x64 editor's player hit on 2026-12-03. x64 player checks stay on the VM.
+- **An ARM64 player works.** Set the Windows player architecture to ARM64 (in the editor, File > Build Profiles > Windows > Architecture > ARM64; in a script, `UnityEditor.WindowsStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64`), then run the PlayMode tests in the player. It passed 214 of 216 twice, with the two editor-only tests skipped.
+- **Don't change the architecture in the main project folder** unless you mean to keep it. The setting is saved in `Library` and applies to every Windows build from then on.
+
+On the VM, the player run in part 2, step 6 uses Unity's default x64 player and needs no change.
