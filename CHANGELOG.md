@@ -1,0 +1,82 @@
+# Changelog
+
+What changed in this repo, newest first. One line per change: plain words first, exact detail after.
+
+There are no tagged releases yet, so everything sits under Unreleased, grouped by the day it reached master. Each line names the pull request that brought it in.
+
+## Unreleased
+
+- Starts this changelog, filled in from master's history and the merged pull requests.
+
+### 2026-12-04
+
+- The editor title changer gets a switch for each part of the title: project name, scene name, build target, Unity version, version control info and, on Windows, Unity's graphics tag such as `<DX12>`. With every switch off the title bar is blank (#103, issue #86).
+- Sort Siblings now says how deep it sorts, and a new item sorts every level (#102, issue #71).
+- The Instant Screenshot window's Save Folder field accepts a folder dropped from the Project window or File Explorer (#99, issue #64).
+- Copy and Paste Lighting Settings names the scenes it copies from and to, with a Console line and a Scene view note (#98, issue #67).
+- Clears the Toolbox compiler warnings (#97, issue #66).
+- Renames six Tools menu items so each says what it acts on (#96, issues #68, #69, #70, #72, #73 and #74). Apply and Revert Selected Overrides were dropped, because Unity's own Overrides dropdown already handles several instances.
+
+### 2026-12-03
+
+- Rebuilds the option stack and the variable initializer (#94, issue #22).
+- Rebuilds saving game variables (#93, issue #21).
+- Removes the AI Assistant package from the project (98c83cea, `Packages/manifest.json`).
+- Makes the Force Cursor Lock start test editor-only, so test runs in a built player pass (#90, issue #89).
+- Commits the TextMesh Pro essential resources, 82 files under `Assets/TextMesh Pro` (#92, issue #91).
+- Rebuilds Asset Usages and its reference database, on SQLite 3.54.1 for x64 and ARM64 (#87, issue #31).
+
+### 2026-12-01
+
+- Rebuilds the editor title changer (#85, issue #39).
+- Rebuilds the motion and visual effect components (#84, issue #27).
+- Rebuilds the state machine (#83, issue #26).
+- Rebuilds the input components on the new Input System (#82, issue #24).
+- Rebuilds the event and variable listener components (#81, issue #23).
+
+### 2026-11-30
+
+- Rebuilds the UI bindings, fades and aspect-ratio lock (#80, issue #25).
+
+### 2026-11-29
+
+- Rebuilds the object lifecycle and scene components (#79, issue #28).
+- Rebuilds Asset Buckets (#78, issue #20).
+- Rebuilds the Create C# Editor Script menu (#77, issue #43).
+- Rebuilds the Find Missing Scripts window (#76, issue #34).
+- Renames the string helpers whose names clash with .NET's built-in methods (#75, issue #46).
+- Rebuilds Delete Empty Folders (#63, issue #42).
+- Rebuilds Copy and Paste Lighting Settings (#62, issue #41).
+- Rebuilds the Asset Resaver (#61, issue #40).
+- Rebuilds the scene editing commands (#60, issue #37).
+- Rebuilds the Instant Screenshot window (#59, issue #38).
+- Rebuilds Replace and Append Prefab Instance (#58, issue #36).
+
+### 2026-11-28
+
+- Adds the repo README with a project overview, credits and the licence (06531877, b8e24c09).
+- Adds the working notes under `docs/` (f6043709).
+- Rebuilds the Object Bookmarks window (#57, issue #35).
+- Rebuilds the Transcribe Components wizard (#56, issue #33).
+- Rebuilds Asset Dragnet (#55, issue #32).
+- Rebuilds the animator helpers (#54, issue #29).
+- Rebuilds the rest of the searchable popup (#53, issue #18).
+- Restores converting game variable values to and from text (#52, issue #14).
+- Restores the import events and the unbatched change event (#51, issue #13).
+- Rebuilds the inspector attributes and editor base helpers (#50, issue #16).
+- Rebuilds Singleton and the app lifecycle tracker (#49, issue #19).
+
+### 2026-11-27
+
+- Runs the reset-on-Play test only in the editor (#48, issue #47).
+- Adds the utility and extension libraries (#45, issue #15).
+- Adds cancellable pop-up progress bars (#44, issue #17).
+- Adds game events and variables (#11, Foundation step 3).
+- Adds the batched asset change hub (#10, Foundation step 2).
+- Adds async wait helpers to replace Delay (#9, Foundation step 5).
+- Adds the settings page, AutoFill and the searchable dropdown (#8, Foundation step 4).
+- Adds the Core and Tools package skeletons, `com.toolbox.core` and `com.toolbox.tools` (#7, Foundation step 1).
+
+### 2026-11-26
+
+- Creates the repo with its licence, its `.gitignore` and the Unity 6000.3.15f1 project (04003869, 7a180367, 683fd2ff).
