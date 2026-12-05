@@ -163,3 +163,7 @@ The owner asked why the Toolbox settings page has a Shared section (#107). Choic
 The owner asked why the Asset Resaver exists when Unity has Assets > Reimport All. Reimport All rebuilds the Library cache and leaves the files in `Assets` untouched; the Resaver loads and saves every asset so the files are rewritten in the current format (after a Unity upgrade or a script field change), giving one reviewable commit. Unity has no menu item for that: the owner's editor lists only `Assets/Reimport`, `Assets/Reimport All` and `Tools/Toolbox/Resave Assets...`. The owner chose to keep the Resaver.
 
 The owner also judged that dropping CoreUtils' Perforce bulk mode in #61 was a mistake for a shared package, since many teams use Perforce or other systems. #108 brings it back and adds other version control support, in milestone "After Release 1.0".
+
+## 2026-12-05: Settings section explanations go in the wiki, not on the page (revises the option A entry above)
+
+Seeing the explanation lines on the Toolbox settings page, the owner found them awkward. The "Shared" and "This machine only" headings stay as they were, and the explanations live in the project wiki's Editor Tools page, section "Toolbox Settings". The rest of option A stands: both sections stay, and the two shared settings files are committed (PR #109).
