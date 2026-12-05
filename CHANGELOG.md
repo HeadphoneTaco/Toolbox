@@ -8,6 +8,10 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - Starts this changelog, filled in from master's history and the merged pull requests.
 
+### 2026-12-05
+
+- Commits the shared Asset Usages and Asset Resaver settings files, so a fresh clone starts with the same shared settings: `ProjectSettings/ToolboxAssetUsages.asset` and `ProjectSettings/ToolboxAssetResaver.asset` (#109, issue #107). The wiki's Editor Tools page now explains the two sections of the Toolbox settings page.
+
 ### 2026-12-04
 
 - The editor title changer gets a switch for each part of the title: project name, scene name, build target, Unity version, version control info and, on Windows, Unity's graphics tag such as `<DX12>`. With every switch off the title bar is blank (#103, issue #86).
