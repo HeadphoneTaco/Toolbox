@@ -157,3 +157,9 @@ For #88, the owner will uninstall the x64 Unity Hub and editor before installing
 ## 2026-12-05: Toolbox settings keep both sections, now explained (revisits Foundation choice D)
 
 The owner asked why the Toolbox settings page has a Shared section (#107). Choice D (2026-11-27) kept CoreUtils' two scopes without saying what they meant, and the two shared files had never been committed here, so nothing was actually shared. The owner chose option A: keep "Shared" (saved in `ProjectSettings/`, travels through git to a team or to the owner's second machine) and "This machine only" (saved in the per-user preferences folder). Each heading gets a line saying where it is saved, and `ProjectSettings/ToolboxAssetUsages.asset` and `ProjectSettings/ToolboxAssetResaver.asset` are committed with their default values. Rejected: B (everything per machine) and C (everything shared, which would push the title switches onto everyone).
+
+## 2026-12-05: Keep the Asset Resaver; Perforce and other version control come back after release 1.0 (revisits the #61 drop)
+
+The owner asked why the Asset Resaver exists when Unity has Assets > Reimport All. Reimport All rebuilds the Library cache and leaves the files in `Assets` untouched; the Resaver loads and saves every asset so the files are rewritten in the current format (after a Unity upgrade or a script field change), giving one reviewable commit. Unity has no menu item for that: the owner's editor lists only `Assets/Reimport`, `Assets/Reimport All` and `Tools/Toolbox/Resave Assets...`. The owner chose to keep the Resaver.
+
+The owner also judged that dropping CoreUtils' Perforce bulk mode in #61 was a mistake for a shared package, since many teams use Perforce or other systems. #108 brings it back and adds other version control support, in milestone "After Release 1.0".
