@@ -9,3 +9,7 @@ Nothing has been moved here yet. The plans for work already merged are candidate
 `pr-parity-17-progress-bars.md`, `pr-parity-47-reset-test.md` and `foundation-issues.md`.
 They are committed on the notes branch, and moving them changes that branch's history, so they stay
 in place until the owner says to move them.
+
+## branch-tips-2026-12-04.md
+
+The last commit of every local branch before the 2026-12-04 clean-up, when the owner approved deleting the 27 branches already in master (20 `worktree-agent-*` builder branches and 7 finished `AjsAgent/` branches). Inert: those branches are gone, and every commit listed for them is in master. Kept so any of them can be recreated.
