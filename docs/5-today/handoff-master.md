@@ -27,7 +27,7 @@ Working rules learned in this project: keep the main folder on master while buil
 ## The next step
 **Now (2026-12-04):** in a new chat, read this file, `Today.md`, `docs/plans/round3-builder-rules.md` and the memory note toolbox-check-routine, then:
 
-1. **#103 is merged** (2f8b748c, 2026-12-04) and #86 closed. Ask the owner before removing the worktree `.claude/worktrees/agent-a4d5753206576c444`. The owner's main folder is on the merged branch `AjsAgent/fix-86-title-scene-target`; it can switch to master.
+1. **#103 is merged** (2f8b748c, 2026-12-04) and #86 closed. Its worktree was removed with the owner's approval; worktrees left: `plan-docs` and `changelog`. The owner's main folder is on the merged branch `AjsAgent/fix-86-title-scene-target`; it can switch to master.
 2. **#104 (start a changelog, branch AjsAgent/changelog, worktree `.claude/worktrees/changelog`):** open, mergeable, covers master up to #103. From now on every pull request adds a line to `CHANGELOG.md` under Unreleased; after #104 merges, add each line on its own PR branch.
 3. **Pull request routine addition:** besides EditMode and PlayMode twice, check compile warnings (`unity recompile --json` in the owner's editor once it is on the branch).
 4. **Then:** the owner-run checks #65 (re-run every manual check) and #88 (native ARM64 editor, not before the owner's final assignments). The After Release 1.0 milestone (#95, #100, #101) waits until after 1.0.
