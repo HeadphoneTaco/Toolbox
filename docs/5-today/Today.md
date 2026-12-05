@@ -1,4 +1,4 @@
-# Today
+﻿# Today
 
 ## 2026-11-26
 - Read the whole CoreUtils package in `coreutils-COPY/Packages/CoreUtils/` (199 C# files, 22,809 lines).
@@ -287,4 +287,4 @@
 - Wrote docs/plans/two-machine-test-checklist.md: the owner's ARM64 hands-on checks (four machine-tied first: #82, #85/#103, #59/#99, #87; then the rest) and the x64 VM steps with expected counts and the x86_64 SQLite line.
 
 ## 2026-12-05
-- Built-player tests on this PC (owner said try it), from the ARM64 editor in throwaway worktree .claude/worktrees/player-arm64 (detached master d24e8268). x64 player: built, crashed in UnityPlayer.dll right after D3D12 device creation on the Adreno (same as 2026-12-03); the waiting batch editor (pid 11652, its command line checked) was stopped. ARM64 player (UserBuildSettings.architecture = ARM64 via a throwaway script): 214/216 passed, 0 failed, 2 editor-only skips, twice; same as the round 4 VM player run. A check build from the worktree: Check.exe and UnityPlayer.dll machine 0xAA64, DLL size equals win_arm64_player_development_mono. Comment on #88; checklist updated. The worktree is still there (Library, two throwaway scripts, a check scene), waiting on the owner.
+- Built-player tests on this PC (owner said try it), from the ARM64 editor in throwaway worktree .claude/worktrees/player-arm64 (detached master d24e8268). x64 player: built, crashed in UnityPlayer.dll right after D3D12 device creation on the Adreno (same as 2026-12-03); the waiting batch editor (pid 11652, its command line checked) was stopped. ARM64 player (UserBuildSettings.architecture = ARM64 via a throwaway script): 214/216 passed, 0 failed, 2 editor-only skips, twice; same as the round 4 VM player run. A check build from the worktree: Check.exe and UnityPlayer.dll machine 0xAA64, DLL size equals win_arm64_player_development_mono. Comment on #88; checklist updated. The worktree was removed with the owner's approval (git worktree remove; only run-made changes, nothing committed).
