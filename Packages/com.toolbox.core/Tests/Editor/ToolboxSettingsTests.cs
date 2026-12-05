@@ -2,6 +2,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine.UIElements;
 
 namespace Toolbox.Core.Tests.Editor
 {
@@ -55,6 +56,21 @@ namespace Toolbox.Core.Tests.Editor
         public void ProjectSettingsHaveSchemaVersion()
         {
             Assert.GreaterOrEqual(Core.Editor.ToolboxProjectSettings.instance.SchemaVersion, 1);
+        }
+
+        [Test]
+        public void EachSectionSaysWhereItIsSaved()
+        {
+            Core.Editor.ToolboxSettingsProvider provider = new Core.Editor.ToolboxSettingsProvider();
+            VisualElement root = new VisualElement();
+            provider.OnActivate(string.Empty, root);
+
+            Label shared = root.Q<Label>("shared-description");
+            Label machine = root.Q<Label>("machine-description");
+            Assert.IsNotNull(shared);
+            Assert.IsNotNull(machine);
+            Assert.AreEqual("Saved in this project's ProjectSettings folder. Version control shares these with everyone who works on the project, and with you on your other computers.", shared.text);
+            Assert.AreEqual("Saved on this computer only, in your Unity preferences. Each computer keeps its own.", machine.text);
         }
     }
 }
