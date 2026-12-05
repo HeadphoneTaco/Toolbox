@@ -55,8 +55,13 @@ namespace Toolbox.Tools.Editor.TitleChanger
 
             string root = TitleText.ProjectRootFromDataPath(Application.dataPath);
             string info = settings.IncludeVersionControlInfo ? GetVersionControlInfo(root) : string.Empty;
-            descriptor.title = TitleText.Build(TitleText.ProjectFolderName(root), Application.unityVersion, settings.IncludeVersionControlInfo, info,
-                settings.IncludeSceneName, descriptor.activeSceneName, settings.IncludeBuildTarget, descriptor.targetName);
+            string title = TitleText.Build(TitleText.ProjectFolderName(root), Application.unityVersion, settings.IncludeVersionControlInfo, info,
+                settings.IncludeSceneName, descriptor.activeSceneName, settings.IncludeBuildTarget, descriptor.targetName,
+                settings.IncludeProjectName, settings.IncludeUnityVersion);
+            if (title.Length > 0)
+            {
+                descriptor.title = title; // With every part off, Unity's own title stays rather than a blank one.
+            }
         }
 
         /// <summary>Re-applies the title after a setting changed.</summary>

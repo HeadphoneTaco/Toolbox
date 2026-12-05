@@ -12,6 +12,21 @@ namespace Toolbox.Tools.Editor.TitleChanger
         [SerializeField] private bool _includeVersionControlInfo;
         [SerializeField] private bool _includeSceneName;
         [SerializeField] private bool _includeBuildTarget;
+        // On by default, so a saved file from before these switches existed keeps the title it had.
+        [SerializeField] private bool _includeProjectName = true;
+        [SerializeField] private bool _includeUnityVersion = true;
+
+        public bool IncludeProjectName
+        {
+            get => _includeProjectName;
+            set => _includeProjectName = value;
+        }
+
+        public bool IncludeUnityVersion
+        {
+            get => _includeUnityVersion;
+            set => _includeUnityVersion = value;
+        }
 
         public bool OverrideWindowName
         {

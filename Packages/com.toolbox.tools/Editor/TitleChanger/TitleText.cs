@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 
 namespace Toolbox.Tools.Editor.TitleChanger
 {
@@ -9,8 +10,9 @@ namespace Toolbox.Tools.Editor.TitleChanger
         public const string NoVersionControl = "[no version control]";
 
         /// <summary>
-        /// "folder", then the scene name and build target when wanted and not empty (Unity's own order), then
-        /// "Unity version", then " - info" when version control info is wanted.
+        /// The wanted parts in Unity's own order, joined with " - ": project folder, scene name, build target,
+        /// "Unity version", then version control info. A part that is switched off or empty adds nothing, so
+        /// there is never a doubled " - ". Returns an empty string when every part is off or empty.
         /// </summary>
         public static string Build(
             string projectFolderName,
@@ -20,21 +22,25 @@ namespace Toolbox.Tools.Editor.TitleChanger
             bool includeSceneName = false,
             string sceneName = "",
             bool includeBuildTarget = false,
-            string targetName = "")
+            string targetName = "",
+            bool includeProjectName = true,
+            bool includeUnityVersion = true)
         {
-            string title = projectFolderName;
-            if (includeSceneName && !string.IsNullOrEmpty(sceneName))
-            {
-                title += $" - {sceneName}";
-            }
+            var parts = new List<string>();
+            AddIfWanted(parts, includeProjectName, projectFolderName);
+            AddIfWanted(parts, includeSceneName, sceneName);
+            AddIfWanted(parts, includeBuildTarget, targetName);
+            AddIfWanted(parts, includeUnityVersion && !string.IsNullOrEmpty(unityVersion), $"Unity {unityVersion}");
+            AddIfWanted(parts, includeVersionControl, versionControlInfo);
+            return string.Join(" - ", parts);
+        }
 
-            if (includeBuildTarget && !string.IsNullOrEmpty(targetName))
+        private static void AddIfWanted(List<string> parts, bool isWanted, string text)
+        {
+            if (isWanted && !string.IsNullOrEmpty(text))
             {
-                title += $" - {targetName}";
+                parts.Add(text);
             }
-
-            title += $" - Unity {unityVersion}";
-            return includeVersionControl ? $"{title} - {versionControlInfo}" : title;
         }
 
         /// <summary>

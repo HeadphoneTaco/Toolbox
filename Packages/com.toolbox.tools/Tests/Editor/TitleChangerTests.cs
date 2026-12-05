@@ -58,6 +58,41 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual(expected, TitleText.Build("Toolbox", "6000.3.15f1", true, "master", true, scene, true, target));
         }
 
+        [TestCase(true, true, "Toolbox - New Scene - Unity 6000.3.15f1 - master")]
+        [TestCase(false, true, "New Scene - Unity 6000.3.15f1 - master")]
+        [TestCase(true, false, "Toolbox - New Scene - master")]
+        [TestCase(false, false, "New Scene - master")]
+        public void Build_ProjectNameAndUnityVersionSwitches_DropTheirPart(bool project, bool version, string expected)
+        {
+            Assert.AreEqual(expected, TitleText.Build("Toolbox", "6000.3.15f1", true, "master", true, Scene, false, Target, project, version));
+        }
+
+        [Test]
+        public void Build_OnlyUnityVersion_HasNoLeadingSeparator()
+        {
+            Assert.AreEqual("Unity 6000.3.15f1", TitleText.Build("Toolbox", "6000.3.15f1", false, "master", false, Scene, false, Target, false, true));
+        }
+
+        [Test]
+        public void Build_EveryPartOff_IsEmptySoUnitysTitleStays()
+        {
+            Assert.AreEqual(string.Empty, TitleText.Build("Toolbox", "6000.3.15f1", false, "master", false, Scene, false, Target, false, false));
+        }
+
+        [Test]
+        public void Settings_ProjectNameAndUnityVersion_HoldTheirValues()
+        {
+            TitleChangerSettings settings = TitleChangerSettings.instance;
+            bool project = settings.IncludeProjectName;
+            bool version = settings.IncludeUnityVersion;
+            settings.IncludeProjectName = !project;
+            settings.IncludeUnityVersion = !version;
+            Assert.AreEqual(!project, settings.IncludeProjectName);
+            Assert.AreEqual(!version, settings.IncludeUnityVersion);
+            settings.IncludeProjectName = project;
+            settings.IncludeUnityVersion = version;
+        }
+
         [Test]
         public void Settings_NewSwitchesHoldTheirValues()
         {
