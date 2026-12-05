@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 
 namespace Toolbox.Tools.Editor.TitleChanger
 {
@@ -8,11 +9,39 @@ namespace Toolbox.Tools.Editor.TitleChanger
     {
         public const string NoVersionControl = "[no version control]";
 
-        /// <summary>"folder - Unity version", plus " - info" when version control info is wanted.</summary>
-        public static string Build(string projectFolderName, string unityVersion, bool includeVersionControl, string versionControlInfo)
+        /// <summary>
+        /// The wanted parts in Unity's own order, joined with " - ": project folder, scene name, build target,
+        /// "Unity version", then version control info. A part that is switched off or empty adds nothing, so
+        /// there is never a doubled " - ". Returns an empty string when every part is off or empty, which
+        /// gives a blank title bar.
+        /// </summary>
+        public static string Build(
+            string projectFolderName,
+            string unityVersion,
+            bool includeVersionControl,
+            string versionControlInfo,
+            bool includeSceneName = false,
+            string sceneName = "",
+            bool includeBuildTarget = false,
+            string targetName = "",
+            bool includeProjectName = true,
+            bool includeUnityVersion = true)
         {
-            string title = $"{projectFolderName} - Unity {unityVersion}";
-            return includeVersionControl ? $"{title} - {versionControlInfo}" : title;
+            var parts = new List<string>();
+            AddIfWanted(parts, includeProjectName, projectFolderName);
+            AddIfWanted(parts, includeSceneName, sceneName);
+            AddIfWanted(parts, includeBuildTarget, targetName);
+            AddIfWanted(parts, includeUnityVersion && !string.IsNullOrEmpty(unityVersion), $"Unity {unityVersion}");
+            AddIfWanted(parts, includeVersionControl, versionControlInfo);
+            return string.Join(" - ", parts);
+        }
+
+        private static void AddIfWanted(List<string> parts, bool isWanted, string text)
+        {
+            if (isWanted && !string.IsNullOrEmpty(text))
+            {
+                parts.Add(text);
+            }
         }
 
         /// <summary>
