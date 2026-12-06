@@ -13,7 +13,7 @@ This page covers issue #88 ("Test every feature in the native Windows ARM64 Unit
 | PlayMode tests, twice | Done: 237 of 237 passed, both runs | Waiting |
 | SQLite loads its own CPU's library, version 3.54.1 | Done: loaded from `Plugins\ARM64\sqlite3.dll` | Waiting (expect `Plugins\x86_64\sqlite3.dll`) |
 | Built-player tests, twice | Done with an ARM64 player: 214 passed, 0 failed, 2 editor-only skips of 216, both runs. An x64 player crashes here (see below) | Waiting (expect the same 214 of 216) |
-| Hands-on checks (part 1 below) | 1a done 2026-12-05: input, title changer, Instant Screenshot and Asset Usages all passed. 1b in progress: #8 and #11 passed (one editor crash in step 2 that did not come back on retry); from #11 on, the ARM64 editor runs with -force-d3d11 because D3D12 on the Adreno X1-85 (driver 31.0.137.0, newest offered for the Surface Pro 11) reset the GPU twice in Play mode | Only the VM-only steps in part 2 |
+| Hands-on checks (part 1 below) | 1a done 2026-12-05: input, title changer, Instant Screenshot and Asset Usages all passed. 1b in progress: #8, #11 and #44 passed, #48 covered by the player runs (one editor crash in step 2 that did not come back on retry); from #11 on, the ARM64 editor runs with -force-d3d11 because D3D12 on the Adreno X1-85 (driver 31.0.137.0, newest offered for the Surface Pro 11) reset the GPU twice in Play mode | Only the VM-only steps in part 2 |
 
 The automated runs used master at `d24e8268`, in batch mode with `unity test`. The one skipped test is `AssetDropdownSelectionTests.PickingThroughTheRealDropdownWindowReportsThatEntry`, which skips itself when the dropdown window can't open in batch mode. The full results are on issue #88.
 
