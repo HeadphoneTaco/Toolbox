@@ -24,12 +24,18 @@ In the Transcribe Components window (**Tools > Toolbox > Transcribe Components**
 - Indent only the source column, and give the target column a fixed start, so every target name, `->` button and "(will be added)" lines up.
 - Make object rows stand out from component rows, for example bold names or a foldout per object.
 - Explain the buttons. The `->` button gets a tooltip on every row: "Copy this component to the target" on component rows, and "Create this object under the target" on object rows. Replace "(will be added)" with "(added on transcribe)", with a tooltip naming the target object.
+- Add tooltips to the fields of the manual check's example script, `TranscribeCheck` (in pull request #56's Manual checks, placed at `Assets/ManualChecks/TranscribeCheck.cs`). It doesn't ship in a package, so the updated script goes into this issue's pull request as its manual check script. Use `[Tooltip]` on each field:
+  - **Score:** "A plain number. After transcribing, the target's copy has the same value."
+  - **Friend:** "A GameObject inside the source hierarchy. After transcribing, the target's copy points at the matching object in the target hierarchy."
+  - **Friend Transform:** "A Transform inside the source hierarchy. After transcribing, the target's copy points at the matching Transform in the target hierarchy."
+  - **Outside:** "A GameObject outside the source hierarchy. After transcribing, the target's copy still points at this same object."
 - Keep the behaviour as it is: the pairing, the tick boxes, Create Missing Objects, Transcribe All, undo and the click-to-ping rows.
 
 ## Done when
 
 - With the test scene above, every component row reads "TranscribeCheck", a Source/Target heading row is shown, and the target column starts at the same place on every row.
 - Every `->` button has a tooltip.
+- In the Inspector, hovering over Score, Friend, Friend Transform and Outside on `TranscribeCheck` shows the tooltips above.
 - EditMode tests check that a component row's label is the component type name and that the heading row exists.
 - EditMode and PlayMode pass twice.
 - The owner reruns steps 2 to 7 of pull request #56's manual check in the window and confirms it reads clearly.
