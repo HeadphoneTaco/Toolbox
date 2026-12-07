@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using Toolbox.Tools.Editor;
 using Toolbox.Tools.Tests.PlayMode;
 using UnityEngine;
@@ -30,6 +31,8 @@ namespace Toolbox.Tools.Tests.Editor
 
             _window = ScriptableObject.CreateInstance<TranscribeComponentsWindow>();
             _window.CreateGUI();
+            _source = source;
+            _target = target;
             _window.SetObjects(source, target);
         }
 
@@ -51,6 +54,9 @@ namespace Toolbox.Tools.Tests.Editor
 
             _created.Clear();
         }
+
+        private GameObject _source = null!;
+        private GameObject _target = null!;
 
         private GameObject Make(string name, GameObject? parent = null)
         {
@@ -125,6 +131,48 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.That(sourceWidths, Has.Count.EqualTo(1));
             Assert.That(slotWidths, Has.Count.EqualTo(1));
             Assert.That(indents.Count, Is.GreaterThan(2), "rows should sit at different depths");
+        }
+
+        private int PendingLabels()
+        {
+            return _window!.Rows!.Query<Label>(TranscribeComponentsWindow.WillBeAddedName).ToList().Count;
+        }
+
+        [Test]
+        public void RefreshButtonExistsWithTooltip()
+        {
+            Button? button = _window!.rootVisualElement.Q<Button>(TranscribeComponentsWindow.RefreshButtonName);
+
+            Assert.That(button, Is.Not.Null);
+            Assert.That(button!.name, Is.EqualTo("refresh"));
+            Assert.That(button.tooltip, Is.EqualTo("Rebuild the list from the scene, for example after an undo."));
+        }
+
+        [Test]
+        public void UndoOfTranscribeAllShowsTheRowsAgainWithoutRefreshingByHand()
+        {
+            int before = PendingLabels();
+            Assert.That(before, Is.GreaterThan(0));
+            Undo.IncrementCurrentGroup();
+            _window!.TranscribeAll();
+            Assert.That(PendingLabels(), Is.LessThan(before));
+
+            Undo.PerformUndo();
+
+            Assert.That(PendingLabels(), Is.EqualTo(before));
+        }
+
+        [Test]
+        public void RefreshButtonUpdatesRowsAfterTheTargetChangesByAnotherRoute()
+        {
+            int before = PendingLabels();
+            _target.transform.Find("Arm").gameObject.AddComponent<TranscribeTestBehaviour>();
+            Assert.That(PendingLabels(), Is.EqualTo(before));
+
+            // The button only calls Refresh, so the test invokes it directly (a click needs a shown panel).
+            _window!.Refresh();
+
+            Assert.That(PendingLabels(), Is.EqualTo(before - 1));
         }
     }
 }

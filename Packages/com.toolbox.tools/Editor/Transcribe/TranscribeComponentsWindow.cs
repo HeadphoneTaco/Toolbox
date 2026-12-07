@@ -21,6 +21,8 @@ namespace Toolbox.Tools.Editor
         internal const string NodeLabelName = "TranscribeObjectLabel";
         internal const string ComponentLabelName = "TranscribeComponentLabel";
         internal const string WillBeAddedName = "TranscribeWillBeAdded";
+        internal const string RefreshButtonName = "refresh";
+        internal const string RefreshTooltip = "Rebuild the list from the scene, for example after an undo.";
         internal const string CopyComponentTooltip = "Copy this component to the target";
         internal const string CreateObjectTooltip = "Create this object under the target";
         private const string WillBeAddedText = "(added on transcribe)";
@@ -70,6 +72,16 @@ namespace Toolbox.Tools.Editor
             return go != null && string.IsNullOrEmpty(AssetDatabase.GetAssetPath(go));
         }
 
+        private void OnEnable()
+        {
+            Undo.undoRedoPerformed += Refresh;
+        }
+
+        private void OnDisable()
+        {
+            Undo.undoRedoPerformed -= Refresh;
+        }
+
         public void CreateGUI()
         {
             UseSelection();
@@ -98,6 +110,9 @@ namespace Toolbox.Tools.Editor
                 Refresh();
             });
             root.Add(targetField);
+
+            Button refresh = new Button(Refresh) { text = "Refresh", tooltip = RefreshTooltip, name = RefreshButtonName };
+            root.Add(refresh);
 
             _message = new Label();
             _message.style.whiteSpace = WhiteSpace.Normal;
@@ -315,7 +330,7 @@ namespace Toolbox.Tools.Editor
             Refresh();
         }
 
-        private void TranscribeAll()
+        internal void TranscribeAll()
         {
             if (_plan == null)
             {
