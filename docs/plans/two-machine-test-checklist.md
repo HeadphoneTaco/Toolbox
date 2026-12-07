@@ -5,15 +5,15 @@ This page covers issue #88 ("Test every feature in the native Windows ARM64 Unit
 - **This PC:** Windows 11 on ARM64. Since 2026-12-04 it runs the native ARM64 Unity Hub 4.0.2 and Unity 6000.3.15f1 ARM64 editor.
 - **The school VM:** 64-bit Windows on an x64 (Intel or AMD) processor. Claude can't run there, so every step on it is the owner's.
 
-## Where it stands (2026-12-04)
+## Where it stands (2026-12-07)
 
 | Check | ARM64 (this PC) | x64 (school VM) |
 |---|---|---|
-| EditMode tests, twice | Done: 681 passed, 0 failed, 1 skipped of 682, both runs | Waiting |
-| PlayMode tests, twice | Done: 237 of 237 passed, both runs | Waiting |
-| SQLite loads its own CPU's library, version 3.54.1 | Done: loaded from `Plugins\ARM64\sqlite3.dll` | Waiting (expect `Plugins\x86_64\sqlite3.dll`) |
-| Built-player tests, twice | Done with an ARM64 player: 214 passed, 0 failed, 2 editor-only skips of 216, both runs. An x64 player crashes here (see below) | Waiting (expect the same 214 of 216) |
-| Hands-on checks (part 1 below) | 1a done 2026-12-05: input, title changer, Instant Screenshot and Asset Usages all passed. 1b done on this PC 2026-12-07: #8, #11, #44, #49, #50, #51, #52, #53, #54, #55, #56, #57, #58, #60, #61, #62, #63, #75, #76, #77, #78, #79, #80, #81, #83, #84, #93, #94, #97, #98, #102 and #90 passed (#90 through the owner's Test Runner Player run with an ARM64 player, 2026-12-07), #48 covered by the player runs (one editor crash in step 2 that did not come back on retry); from #11 on, the ARM64 editor runs with -force-d3d11 because D3D12 on the Adreno X1-85 (driver 31.0.137.0, newest offered for the Surface Pro 11) reset the GPU twice in Play mode | Only the VM-only steps in part 2 |
+| EditMode tests, twice | Done: 681 passed, 0 failed, 1 skipped of 682, both runs | Done 2026-12-07 (open editor, once): 682 passed, 0 failed, 0 skipped |
+| PlayMode tests, twice | Done: 237 of 237 passed, both runs | Done 2026-12-07 (once): 236 passed, 1 failed; the failed `MotionTests.ColorOffset_TintsTargetsThroughBlocks_NeverClonesOrEditsTheMaterial` (162 materials expected, 163 counted) passed on two reruns; fragile editor-wide count, #121 |
+| SQLite loads its own CPU's library, version 3.54.1 | Done: loaded from `Plugins\ARM64\sqlite3.dll` | Done 2026-12-07: loaded from `Plugins\x86_64\sqlite3.dll` |
+| Built-player tests, twice | Done with an ARM64 player: 214 passed, 0 failed, 2 editor-only skips of 216, both runs. An x64 player crashes here (see below) | Done 2026-12-07 with the default x64 player (once): 214 passed, 0 failed, 2 skipped; the Test Runner lists 21 more as not run, the editor-only tests compiled out of players |
+| Hands-on checks (part 1 below) | 1a done 2026-12-05: input, title changer, Instant Screenshot and Asset Usages all passed. 1b done on this PC 2026-12-07: #8, #11, #44, #49, #50, #51, #52, #53, #54, #55, #56, #57, #58, #60, #61, #62, #63, #75, #76, #77, #78, #79, #80, #81, #83, #84, #93, #94, #97, #98, #102 and #90 passed (#90 through the owner's Test Runner Player run with an ARM64 player, 2026-12-07), #48 covered by the player runs (one editor crash in step 2 that did not come back on retry); from #11 on, the ARM64 editor runs with -force-d3d11 because D3D12 on the Adreno X1-85 (driver 31.0.137.0, newest offered for the Surface Pro 11) reset the GPU twice in Play mode | Done 2026-12-07: title changer passed (Unity runs as administrator there; hiding the graphics tag also hid its "Administrator: " prefix, owner wants its own switch, #122), Asset Usages passed (#87 steps 1 and 3, Referencing 14), saving passed (#93: saved, file read, loaded back) |
 
 The automated runs used master at `d24e8268`, in batch mode with `unity test`. The one skipped test is `AssetDropdownSelectionTests.PickingThroughTheRealDropdownWindowReportsThatEntry`, which skips itself when the dropdown window can't open in batch mode. The full results are on issue #88.
 
