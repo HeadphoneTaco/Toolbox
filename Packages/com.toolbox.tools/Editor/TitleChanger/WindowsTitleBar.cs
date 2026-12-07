@@ -10,7 +10,7 @@ namespace Toolbox.Tools.Editor.TitleChanger
 {
     /// <summary>
     /// Writes the editor's main window title straight through Windows. Unity adds the graphics API tag
-    /// (such as "&lt;DX12&gt;") in native code after the title hook runs, so the hook cannot remove it; this can.
+    /// (such as "&lt;DX12&gt;") and, when it runs as administrator, a prefix in native code after the title hook runs, so the hook cannot remove it; this can.
     /// Does nothing on other platforms, and in batch mode, where there is no main window.
     /// </summary>
     internal static class WindowsTitleBar
@@ -29,6 +29,25 @@ namespace Toolbox.Tools.Editor.TitleChanger
 #else
         public static bool IsSupported => false;
 #endif
+
+        /// <summary>The main window's current title, or null when there is no window to read.</summary>
+        public static string? Read()
+        {
+#if UNITY_EDITOR_WIN
+            IntPtr window = MainWindow();
+            if (window == IntPtr.Zero)
+            {
+                return null;
+            }
+
+            int length = GetWindowTextLengthW(window);
+            var current = new StringBuilder(length + 1);
+            GetWindowTextW(window, current, current.Capacity);
+            return current.ToString();
+#else
+            return null;
+#endif
+        }
 
         /// <summary>Sets the main window's title to exactly this text, unless it already is. Returns false when there is no window to set.</summary>
         public static bool SetIfDifferent(string title)

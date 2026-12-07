@@ -16,6 +16,14 @@ namespace Toolbox.Tools.Editor.TitleChanger
         [SerializeField] private bool _includeProjectName = true;
         [SerializeField] private bool _includeUnityVersion = true;
         [SerializeField] private bool _includeGraphicsApi = true;
+        [SerializeField] private bool _includeAdministrator = true;
+
+        /// <summary>Off removes the prefix Unity adds when it runs as administrator (such as "Administrator: "). Windows only; see WindowsTitleBar.</summary>
+        public bool IncludeAdministrator
+        {
+            get => _includeAdministrator;
+            set => _includeAdministrator = value;
+        }
 
         /// <summary>Off hides Unity's graphics API tag (such as "&lt;DX12&gt;"). Windows only; see WindowsTitleBar.</summary>
         public bool IncludeGraphicsApi
