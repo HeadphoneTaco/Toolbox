@@ -25,6 +25,10 @@ namespace Toolbox.Tools.Editor.TitleChanger
             // The part switches are listed in the order their parts appear in the title.
             Toggle[] parts =
             {
+                PartToggle("Include Administrator", WindowsTitleBar.IsSupported
+                        ? "Keeps the prefix Unity adds, such as \"Administrator: \", when it runs as administrator. Off removes it. Changes nothing when Unity is not running as administrator."
+                        : "Removing Unity's administrator prefix works on Windows only.",
+                    settings.IncludeAdministrator, value => settings.IncludeAdministrator = value, WindowsTitleBar.IsSupported),
                 PartToggle("Include Project Name", "Adds the project folder's name to the window title.",
                     settings.IncludeProjectName, value => settings.IncludeProjectName = value),
                 PartToggle("Include Scene Name", "Adds the open scene's name to the window title, as Unity shows it.",
