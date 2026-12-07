@@ -14,7 +14,19 @@ namespace Toolbox.Tools.Editor
     /// </summary>
     public class TranscribeComponentsWindow : EditorWindow
     {
-        private const float IndentWidth = 12f;
+        internal const string HeadingRowName = "TranscribeHeadingRow";
+        internal const string SourceColumnName = "TranscribeSourceColumn";
+        internal const string ButtonSlotName = "TranscribeButtonSlot";
+        internal const string ArrowButtonName = "TranscribeArrowButton";
+        internal const string NodeLabelName = "TranscribeObjectLabel";
+        internal const string ComponentLabelName = "TranscribeComponentLabel";
+        internal const string WillBeAddedName = "TranscribeWillBeAdded";
+        internal const string CopyComponentTooltip = "Copy this component to the target";
+        internal const string CreateObjectTooltip = "Create this object under the target";
+        private const string WillBeAddedText = "(added on transcribe)";
+        private const float IndentWidth = 14f;
+        private const float SourceColumnWidth = 240f;
+        private const float ButtonSlotWidth = 36f;
 
         private GameObject? _source;
         private GameObject? _target;
@@ -23,6 +35,17 @@ namespace Toolbox.Tools.Editor
         private VisualElement? _rows;
         private Label? _message;
         private Button? _transcribeAll;
+
+        /// <summary>The rows container, for tests.</summary>
+        internal VisualElement? Rows => _rows;
+
+        /// <summary>Sets the source and target without the selection, for tests.</summary>
+        internal void SetObjects(GameObject? source, GameObject? target)
+        {
+            _source = source;
+            _target = target;
+            Refresh();
+        }
 
         [MenuItem("Tools/Toolbox/Transcribe Components")]
         private static void Open()
@@ -100,6 +123,7 @@ namespace Toolbox.Tools.Editor
             }
 
             _rows.Clear();
+            _rows.Add(CreateHeadingRow());
             string? problem = TranscribePlan.Validate(_source, _target);
             _plan = problem == null ? TranscribePlan.Build(_source!, _target!) : null;
             _message.text = problem ?? string.Empty;
@@ -119,25 +143,26 @@ namespace Toolbox.Tools.Editor
                 return;
             }
 
-            VisualElement row = CreateRow(depth);
-            row.Add(CreateObjectLabel(node.Source));
+            VisualElement row = CreateRow();
+            VisualElement sourceColumn = CreateSourceColumn(row, depth);
+            sourceColumn.Add(CreateObjectLabel(node.Source, NodeLabelName, bold: true));
 
+            VisualElement buttonSlot = CreateButtonSlot(row);
             if (node.Target == null)
             {
-                Button create = new Button(() => CreateTarget(node)) { text = "->" };
-                row.Add(create);
+                buttonSlot.Add(CreateArrowButton(() => CreateTarget(node), CreateObjectTooltip));
             }
-            else
+
+            if (node.Target != null)
             {
-                row.Add(new Label("  "));
-                row.Add(CreateObjectLabel(node.Target));
+                row.Add(CreateObjectLabel(node.Target, NodeLabelName, bold: true));
             }
 
             _rows!.Add(row);
 
             foreach (TranscribeComponentEntry entry in node.Components)
             {
-                AddComponentRow(node, entry, depth + 2);
+                AddComponentRow(node, entry, depth + 1);
             }
 
             foreach (TranscribeNode child in node.Children)
@@ -148,32 +173,117 @@ namespace Toolbox.Tools.Editor
 
         private void AddComponentRow(TranscribeNode node, TranscribeComponentEntry entry, int depth)
         {
-            VisualElement row = CreateRow(depth);
+            VisualElement row = CreateRow();
+            VisualElement sourceColumn = CreateSourceColumn(row, depth);
             Toggle enabled = new Toggle { value = entry.Enabled };
             enabled.RegisterValueChangedCallback(evt => entry.Enabled = evt.newValue);
-            row.Add(enabled);
-            row.Add(CreateObjectLabel(entry.Source));
-            row.Add(new Button(() => TranscribeComponent(node, entry)) { text = "->" });
-            row.Add(entry.Target != null ? CreateObjectLabel(entry.Target) : new Label("(will be added)"));
+            sourceColumn.Add(enabled);
+            sourceColumn.Add(CreateComponentLabel(entry.Source));
+
+            VisualElement buttonSlot = CreateButtonSlot(row);
+            buttonSlot.Add(CreateArrowButton(() => TranscribeComponent(node, entry), CopyComponentTooltip));
+
+            if (entry.Target != null)
+            {
+                row.Add(CreateComponentLabel(entry.Target));
+            }
+            else
+            {
+                string targetName = node.Target != null ? node.Target.name : "the target";
+                Label pending = new Label(WillBeAddedText) { name = WillBeAddedName, tooltip = $"Added to {targetName} when you transcribe." };
+                row.Add(pending);
+            }
+
             _rows!.Add(row);
         }
 
-        private static VisualElement CreateRow(int depth)
+        private static VisualElement CreateRow()
         {
             VisualElement row = new VisualElement();
             row.style.flexDirection = FlexDirection.Row;
             row.style.alignItems = Align.Center;
-            row.style.marginLeft = depth * IndentWidth;
             return row;
         }
 
-        private static VisualElement CreateObjectLabel(Object o)
+        /// <summary>The source column has a fixed width; only its content is indented, so the target column starts at the same x on every row.</summary>
+        private static VisualElement CreateSourceColumn(VisualElement row, int depth)
+        {
+            VisualElement column = new VisualElement { name = SourceColumnName };
+            column.style.flexDirection = FlexDirection.Row;
+            column.style.alignItems = Align.Center;
+            column.style.width = SourceColumnWidth;
+            column.style.flexShrink = 0;
+            column.style.paddingLeft = depth * IndentWidth;
+            row.Add(column);
+            return column;
+        }
+
+        private static VisualElement CreateButtonSlot(VisualElement row)
+        {
+            VisualElement slot = new VisualElement { name = ButtonSlotName };
+            slot.style.width = ButtonSlotWidth;
+            slot.style.flexShrink = 0;
+            row.Add(slot);
+            return slot;
+        }
+
+        private static Button CreateArrowButton(System.Action onClick, string tooltip)
+        {
+            return new Button(onClick) { text = "->", tooltip = tooltip, name = ArrowButtonName };
+        }
+
+        private static VisualElement CreateHeadingRow()
+        {
+            VisualElement row = CreateRow();
+            row.name = HeadingRowName;
+            VisualElement sourceColumn = CreateSourceColumn(row, 0);
+            sourceColumn.Add(CreateHeadingLabel("Source"));
+            CreateButtonSlot(row);
+            row.Add(CreateHeadingLabel("Target"));
+            return row;
+        }
+
+        private static Label CreateHeadingLabel(string text)
+        {
+            Label label = new Label(text);
+            label.style.unityFontStyleAndWeight = FontStyle.Bold;
+            return label;
+        }
+
+        private static Label CreateObjectLabel(Object o, string labelName, bool bold)
         {
             // Clicking pings the object in the Hierarchy.
-            Label label = new Label(o.name);
-            label.style.minWidth = 120;
+            Label label = new Label(o.name) { name = labelName };
+            label.style.minWidth = 80;
+            if (bold)
+            {
+                label.style.unityFontStyleAndWeight = FontStyle.Bold;
+            }
+
             label.RegisterCallback<ClickEvent>(_ => EditorGUIUtility.PingObject(o));
             return label;
+        }
+
+        /// <summary>A component is labelled with its type (with its icon if Unity has one), not with its object's name.</summary>
+        private static VisualElement CreateComponentLabel(Component component)
+        {
+            VisualElement holder = new VisualElement();
+            holder.style.flexDirection = FlexDirection.Row;
+            holder.style.alignItems = Align.Center;
+            Texture? icon = EditorGUIUtility.ObjectContent(component, component.GetType()).image;
+            if (icon != null)
+            {
+                Image image = new Image { image = icon };
+                image.style.width = 16;
+                image.style.height = 16;
+                holder.Add(image);
+            }
+
+            Label label = new Label(component.GetType().Name) { name = ComponentLabelName };
+            label.style.minWidth = 80;
+            label.RegisterCallback<ClickEvent>(_ => EditorGUIUtility.PingObject(component));
+            holder.Add(label);
+            return holder;
         }
 
         private void CreateTarget(TranscribeNode node)
