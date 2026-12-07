@@ -167,3 +167,7 @@ The owner also judged that dropping CoreUtils' Perforce bulk mode in #61 was a m
 ## 2026-12-05: Settings section explanations go in the wiki, not on the page (revises the option A entry above)
 
 Seeing the explanation lines on the Toolbox settings page, the owner found them awkward. The "Shared" and "This machine only" headings stay as they were, and the explanations live in the project wiki's Editor Tools page, section "Toolbox Settings". The rest of option A stands: both sections stay, and the two shared settings files are committed (PR #109).
+
+## 2026-12-07: The title changer keeps Unity's "Administrator:" prefix, behind its own switch
+
+Found on the x64 school VM in #88 part 2: Unity runs elevated there and puts "Administrator: " in front of its title, and turning "Include Graphics API" off removed that prefix too, because the tag is hidden by rewriting the whole window title. The owner decided to keep the prefix and give it a switch of its own, "Include Administrator", on by default. Issue #122; built after the part 2 pass with the other findings.
