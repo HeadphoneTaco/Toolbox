@@ -6,8 +6,11 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 ## Unreleased
 
-- Makes the Motion material-count tests ignore materials the editor creates on its own, so they no longer fail by chance and still catch a cloned material: `MotionTests.cs` (issue #121).
 - Starts this changelog, filled in from master's history and the merged pull requests.
+
+### 2026-12-07
+
+- The Motion tests that check no material is cloned now count only materials a test could have made, so a material the editor creates on its own no longer fails them; they still catch a cloned material (#124, issue #121).
 
 ### 2026-12-05
 
