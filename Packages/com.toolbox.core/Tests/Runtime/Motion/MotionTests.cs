@@ -43,7 +43,32 @@ namespace Toolbox.Core.Tests.PlayMode
 
         private static Shader TintShader => Shader.Find("Sprites/Default");
 
-        private static int MaterialCount => Resources.FindObjectsOfTypeAll<Material>().Length;
+        // Counts only materials a test could have made: Resources.FindObjectsOfTypeAll also returns material files and
+        // Unity's hidden render and editor materials, which appear by themselves (#121).
+        private static int MaterialCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (Material m in Resources.FindObjectsOfTypeAll<Material>())
+                {
+#if UNITY_EDITOR
+                    if (UnityEditor.EditorUtility.IsPersistent(m))
+                    {
+                        continue;
+                    }
+#endif
+                    if ((m.hideFlags & HideFlags.DontSave) != 0 || m.name.StartsWith("Hidden/"))
+                    {
+                        continue;
+                    }
+
+                    count++;
+                }
+
+                return count;
+            }
+        }
 
         private static IEnumerator Frames(int count)
         {
