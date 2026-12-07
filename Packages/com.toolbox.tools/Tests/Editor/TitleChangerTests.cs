@@ -112,6 +112,73 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void Settings_IncludeAdministrator_HoldsItsValue()
+        {
+            TitleChangerSettings settings = TitleChangerSettings.instance;
+            bool admin = settings.IncludeAdministrator;
+            settings.IncludeAdministrator = !admin;
+            Assert.AreEqual(!admin, settings.IncludeAdministrator);
+            settings.IncludeAdministrator = admin;
+        }
+
+        private const string Elevated = "Administrator: Toolbox - Unity 6000.3.15f1 <DX12>";
+
+        [TestCase(true, true, "Administrator: Toolbox - Unity 6000.3.15f1 <DX12>")]
+        [TestCase(true, false, "Administrator: Toolbox - Unity 6000.3.15f1")]
+        [TestCase(false, true, "Toolbox - Unity 6000.3.15f1 <DX12>")]
+        [TestCase(false, false, "Toolbox - Unity 6000.3.15f1")]
+        public void WindowTitleParts_PrefixAndTagSwitches_GiveTheWantedText(bool prefixOn, bool tagOn, string expected)
+        {
+            Assert.IsTrue(WindowTitleParts.TrySplit(Elevated, "Toolbox - Unity 6000.3.15f1", out string prefix, out string tag));
+            Assert.AreEqual("Administrator: ", prefix);
+            Assert.AreEqual(" <DX12>", tag);
+            Assert.AreEqual(expected, WindowTitleParts.Assemble(prefix, "Toolbox - Unity 6000.3.15f1", tag, prefixOn, tagOn));
+        }
+
+        [Test]
+        public void WindowTitleParts_NoPrefixPresent_PrefixIsEmptyWhateverTheSwitch()
+        {
+            Assert.IsTrue(WindowTitleParts.TrySplit("Toolbox - Unity 6000.3.15f1 <DX12>", "Toolbox - Unity 6000.3.15f1", out string prefix, out string tag));
+            Assert.AreEqual(string.Empty, prefix);
+            Assert.AreEqual("Toolbox - Unity 6000.3.15f1 <DX12>", WindowTitleParts.Assemble(prefix, "Toolbox - Unity 6000.3.15f1", tag, true, true));
+            Assert.AreEqual("Toolbox - Unity 6000.3.15f1", WindowTitleParts.Assemble(prefix, "Toolbox - Unity 6000.3.15f1", tag, true, false));
+        }
+
+        [Test]
+        public void WindowTitleParts_OtherLanguagePrefix_IsTakenFromTheWindowText()
+        {
+            Assert.IsTrue(WindowTitleParts.TrySplit("Administrateur : Toolbox <DX12>", "Toolbox", out string prefix, out string tag));
+            Assert.AreEqual("Administrateur : ", prefix);
+            Assert.AreEqual("Administrateur : Toolbox", WindowTitleParts.Assemble(prefix, "Toolbox", tag, true, false));
+        }
+
+        [Test]
+        public void WindowTitleParts_EmptyTitle_UsesTrailingTagAndRestAsPrefix()
+        {
+            Assert.IsTrue(WindowTitleParts.TrySplit("Administrator:  <DX12>", string.Empty, out string prefix, out string tag));
+            Assert.AreEqual("Administrator: ", prefix);
+            Assert.AreEqual(" <DX12>", tag);
+            Assert.AreEqual(string.Empty, WindowTitleParts.Assemble(prefix, string.Empty, tag, false, false));
+            Assert.AreEqual("Administrator: ", WindowTitleParts.Assemble(prefix, string.Empty, tag, true, false));
+        }
+
+        [Test]
+        public void WindowTitleParts_TitleWithAngleBracketAndColon_IsKeptWhole()
+        {
+            const string title = "Game: <Test> - Unity 6000";
+            Assert.IsTrue(WindowTitleParts.TrySplit("Administrator: " + title + " <DX12>", title, out string prefix, out string tag));
+            Assert.AreEqual("Administrator: ", prefix);
+            Assert.AreEqual(" <DX12>", tag);
+            Assert.AreEqual(title, WindowTitleParts.Assemble(prefix, title, tag, false, false));
+        }
+
+        [Test]
+        public void WindowTitleParts_TextWithoutOurTitle_CannotBeSplit()
+        {
+            Assert.IsFalse(WindowTitleParts.TrySplit("Something else <DX12>", "Toolbox", out _, out _));
+        }
+
+        [Test]
         public void ProjectFolderName_PlainPath_IsLastFolder()
         {
             Assert.AreEqual("Game", TitleText.ProjectFolderName("C:/Work/Game"));

@@ -12,12 +12,17 @@ namespace Toolbox.Tools.Editor.TitleChanger
     /// </summary>
     internal static class UnityEditorTitleChanger
     {
-        // How often the Windows title is checked when the graphics API tag is hidden, in case Unity rewrites it
+        // How often the Windows title is checked, in case Unity rewrites it
         // without calling the title hook. Reading a window title is cheap.
         private const double WindowsTitleCheckSeconds = 1.0;
 
-        // The exact text the window should show while the graphics API tag is hidden; null when Unity's own text stands.
+        // Our title (without Unity's prefix and tag) while the override is on and Windows can rewrite the window; null otherwise.
         private static string? _windowsTitle;
+        // The prefix and tag Unity last wrote around our title, read from the real window text; null until seen.
+        private static string? _unityPrefix;
+        private static string? _unityTag;
+        // The last text this class wrote through Windows, so it is not mistaken for Unity's own text.
+        private static string? _lastWritten;
         private static double _nextWindowsTitleCheck;
         private static bool _isForcingRewrite;
 
@@ -75,9 +80,9 @@ namespace Toolbox.Tools.Editor.TitleChanger
             descriptor.title = title; // Empty when every part is off, which leaves the title bar blank.
             MarkForcedRewrite(descriptor);
 
-            // Unity adds its graphics API tag after this hook returns, so hiding it means rewriting the window
-            // title through Windows once Unity has finished.
-            _windowsTitle = !settings.IncludeGraphicsApi && WindowsTitleBar.IsSupported ? title : null;
+            // Unity adds its administrator prefix and graphics API tag after this hook returns, so dropping either
+            // means rewriting the window title through Windows once Unity has finished.
+            _windowsTitle = WindowsTitleBar.IsSupported ? title : null;
             if (_windowsTitle != null)
             {
                 EditorApplication.delayCall -= ApplyWindowsTitle;
@@ -87,9 +92,34 @@ namespace Toolbox.Tools.Editor.TitleChanger
 
         private static void ApplyWindowsTitle()
         {
-            if (_windowsTitle != null)
+            if (_windowsTitle == null)
             {
-                WindowsTitleBar.SetIfDifferent(_windowsTitle);
+                return;
+            }
+
+            string? current = WindowsTitleBar.Read();
+            if (current == null)
+            {
+                return;
+            }
+
+            // Learn Unity's prefix and tag from text Unity wrote, not from text we wrote ourselves.
+            if (current != _lastWritten && WindowTitleParts.TrySplit(current, _windowsTitle, out string prefix, out string tag))
+            {
+                _unityPrefix = prefix;
+                _unityTag = tag;
+            }
+
+            if (_unityPrefix == null || _unityTag == null)
+            {
+                return;
+            }
+
+            TitleChangerSettings settings = TitleChangerSettings.instance;
+            string wanted = WindowTitleParts.Assemble(_unityPrefix, _windowsTitle, _unityTag, settings.IncludeAdministrator, settings.IncludeGraphicsApi);
+            if (wanted != current && WindowsTitleBar.SetIfDifferent(wanted))
+            {
+                _lastWritten = wanted;
             }
         }
 
