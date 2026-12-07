@@ -384,8 +384,8 @@ namespace Toolbox.Tools.Tests.Editor
                 int f = name.parent.IndexOf(find);
                 Assert.Less(n, d);
                 Assert.Less(d, f);
-                Assert.AreEqual(8f, divider.resolvedStyle.marginTop);
-                Assert.Greater(divider.resolvedStyle.height, 0f);
+                Assert.AreEqual(8f, divider.style.marginTop.value.value);
+                Assert.AreEqual(1f, divider.style.height.value.value);
             }
             finally
             {
