@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -6,6 +7,7 @@ using NUnit.Framework;
 using Toolbox.Tools.Editor.AssetDragnet;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
 namespace Toolbox.Tools.Tests.Editor
@@ -305,6 +307,100 @@ namespace Toolbox.Tools.Tests.Editor
             {
                 window.Close();
             }
+        }
+
+        private static IEnumerator ShowNarrow(DragnetWindow window)
+        {
+            window.position = new Rect(100, 100, 200, 400);
+            window.rootVisualElement.style.width = 200;
+            window.rootVisualElement.style.height = 400;
+            for (int i = 0; i < 5; i++)
+            {
+                window.Repaint();
+                yield return null;
+            }
+        }
+
+        private static IEnumerator AssertRefreshFits(DragnetWindow window)
+        {
+            yield return ShowNarrow(window);
+            Button refresh = window.rootVisualElement.Q<Button>("refresh");
+            Assert.IsNotNull(refresh);
+            Vector2 textSize = refresh.MeasureTextSize(refresh.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+            Assert.Greater(textSize.x, 0f);
+            Assert.GreaterOrEqual(refresh.layout.width, textSize.x, "Refresh button is narrower than its text");
+            Assert.LessOrEqual(refresh.layout.xMax, window.rootVisualElement.layout.width + 0.5f, "Refresh button runs past the window edge");
+        }
+
+        [UnityTest]
+        public IEnumerator RefreshButtonKeepsItsTextWidthInANarrowWindowWithoutAConfig()
+        {
+            DragnetWindow window = DragnetWindow.Init(null);
+            try
+            {
+                Assert.IsNotNull(window.rootVisualElement.Q("no-configs"));
+                yield return AssertRefreshFits(window);
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator RefreshButtonKeepsItsTextWidthInANarrowWindowWithAConfig()
+        {
+            UnityDragnetConfig config = ScriptableObject.CreateInstance<UnityDragnetConfig>();
+            AssetDatabase.CreateAsset(config, _assetRoot + "/layout.asset");
+            DragnetWindow window = DragnetWindow.Init(config);
+            try
+            {
+                Assert.IsNotNull(window.rootVisualElement.Q("config-popup"));
+                yield return AssertRefreshFits(window);
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        [Test]
+        public void RuleNameIsSeparatedFromFindByADivider()
+        {
+            DragnetWindow window = DragnetWindow.Init(null);
+            try
+            {
+                window.Config!.AddRule();
+                DragnetWindow.Init(null);
+                VisualElement name = window.rootVisualElement.Q("rule-name-0");
+                VisualElement find = window.rootVisualElement.Q("rule-find-0");
+                VisualElement divider = window.rootVisualElement.Q("rule-divider-0");
+                Assert.IsNotNull(name);
+                Assert.IsNotNull(find);
+                Assert.IsNotNull(divider);
+                Assert.AreSame(name.parent, divider.parent);
+                int n = name.parent.IndexOf(name);
+                int d = name.parent.IndexOf(divider);
+                int f = name.parent.IndexOf(find);
+                Assert.Less(n, d);
+                Assert.Less(d, f);
+                Assert.AreEqual(8f, divider.resolvedStyle.marginTop);
+                Assert.Greater(divider.resolvedStyle.height, 0f);
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        [Test]
+        public void PathAndDetailLabelsWrapAndCarryTheFullTextAsATooltip()
+        {
+            const string text = "Conflict: 'DragnetManual/Old/hero_01.txt' already moves to 'DragnetManual/New/hero_01.txt'";
+            Label label = DragnetWindow.MakeWrappedLabel(text);
+            Assert.AreEqual(WhiteSpace.Normal, label.style.whiteSpace.value);
+            Assert.AreEqual(text, label.tooltip);
+            Assert.AreEqual(text, label.text);
         }
     }
 }
