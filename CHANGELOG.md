@@ -10,7 +10,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 ### 2026-12-07
 
-- Adds an Include Administrator switch for the editor title, on by default and Windows only: when Unity runs as administrator it keeps or removes Unity's "Administrator: " prefix, read from the real window text, and the title is now rewritten through Windows whenever the wanted text differs from Unity's, so the prefix also survives hiding the graphics API tag (issue #122, part of #39).
+- Adds an Include Administrator switch for the editor title, on by default and Windows only: when Unity runs as administrator it keeps or removes Unity's "Administrator: " prefix, read from the real window text, and the title is now rewritten through Windows whenever the wanted text differs from Unity's, so the prefix also survives hiding the graphics API tag (#123, issue #122).
 
 ### 2026-12-05
 
