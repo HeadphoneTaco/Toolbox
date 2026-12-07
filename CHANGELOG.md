@@ -12,7 +12,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - The Motion tests that check no material is cloned now count only materials a test could have made, so a material the editor creates on its own no longer fails them; they still catch a cloned material (#124, issue #121).
 - Adds an Include Administrator switch for the editor title, on by default and Windows only: when Unity runs as administrator it keeps or removes Unity's "Administrator: " prefix, read from the real window text, and the title is now rewritten through Windows whenever the wanted text differs from Unity's, so the prefix also survives hiding the graphics API tag (#123, issue #122).
-- The Transcribe Components window is easier to read: Source and Target headings, component rows labelled with the component type and its icon, bold object names, a fixed target column that lines up at every depth, tooltips on every `->` button, and "(added on transcribe)" in place of "(will be added)" (#PR, issue #113).
+- The Transcribe Components window is easier to read: Source and Target headings, component rows labelled with the component type and its icon, bold object names, a fixed target column that lines up at every depth, tooltips on every `->` button, and "(added on transcribe)" in place of "(will be added)" (#125, issue #113).
 
 ### 2026-12-05
 
