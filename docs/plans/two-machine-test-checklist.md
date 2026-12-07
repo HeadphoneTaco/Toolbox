@@ -65,6 +65,6 @@ Tried on 2026-12-05 from the ARM64 editor, in a throwaway worktree of master (re
 
 - **An x64 player crashes here.** It crashes inside `UnityPlayer.dll` straight after creating the Direct3D 12 device on the Adreno GPU, before any test runs. That's the same crash the x64 editor's player hit on 2026-12-03. x64 player checks stay on the VM.
 - **An ARM64 player works.** Set the Windows player architecture to ARM64 (in the editor, File > Build Profiles > Windows > Architecture > ARM64; in a script, `UnityEditor.WindowsStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64`), then run the PlayMode tests in the player. It passed 214 of 216 twice, with the two editor-only tests skipped.
-- **Don't change the architecture in the main project folder** unless you mean to keep it. The setting is saved in `Library` and applies to every Windows build from then on.
+- **The main project folder is set to ARM64 since 2026-12-07** (owner's request, to run the player tests from the Test Runner window's Player tab). Don't change the architecture in a folder unless you mean to keep it. The setting is saved in `Library` and applies to every Windows build from then on.
 
 On the VM, the player run in part 2, step 6 uses Unity's default x64 player and needs no change.
