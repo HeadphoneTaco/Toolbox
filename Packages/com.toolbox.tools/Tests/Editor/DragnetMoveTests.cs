@@ -394,10 +394,54 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void FoldoutTitlesWrapAndCarryTheFullTitleAsATooltip()
+        {
+            const string text = "Rule #1: ^DragnetManual/Old/hero_(\\d+)\\.txt$ -> DragnetManual/New/Heroes/Folder/SubFolder/hero.txt (x2)";
+            Foldout foldout = new Foldout { name = "title-test" };
+            DragnetWindow.SetWrappedTitle(foldout, text);
+            Label title = foldout.Q<Toggle>().Q<Label>(className: Toggle.textUssClassName);
+            Assert.AreEqual(text, foldout.text);
+            Assert.AreEqual(text, title.text);
+            Assert.AreEqual(text, foldout.Q<Toggle>().tooltip);
+            Assert.AreEqual(StyleKeyword.Undefined, title.style.whiteSpace.keyword, "white-space must be set on the element; Normal is also the unset default");
+            Assert.AreEqual(WhiteSpace.Normal, title.style.whiteSpace.value);
+            Assert.IsFalse(title.enableRichText);
+            DragnetWindow.SetWrappedTitle(foldout, "Rule #1 (x0)");
+            Assert.AreEqual("Rule #1 (x0)", foldout.Q<Toggle>().tooltip, "a second title replaces the tooltip");
+        }
+
+        [UnityTest]
+        public IEnumerator LongRuleTitleWrapsInsideANarrowWindow()
+        {
+            DragnetWindow window = DragnetWindow.Init(null);
+            try
+            {
+                DragnetRule rule = window.Config!.AddRule();
+                rule.SearchPattern = "^DragnetManual/Old/hero_(\\d+)\\.txt$";
+                rule.ReplacePattern = "DragnetManual/New/Heroes/Folder/SubFolder/hero.txt";
+                DragnetWindow.Init(null);
+                yield return ShowNarrow(window);
+                Foldout foldout = window.rootVisualElement.Q<Foldout>("rule-foldout-0");
+                Assert.IsNotNull(foldout);
+                Label title = foldout.Q<Toggle>().Q<Label>(className: Toggle.textUssClassName);
+                StringAssert.StartsWith("Rule #1: ", title.text);
+                float oneLine = title.MeasureTextSize("Rule", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).y;
+                Assert.Greater(oneLine, 0f);
+                Assert.LessOrEqual(title.worldBound.xMax, window.rootVisualElement.worldBound.xMax + 0.5f, "rule title runs past the window edge");
+                Assert.Greater(title.layout.height, oneLine * 1.5f, "rule title did not wrap onto a second line");
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        [Test]
         public void PathAndDetailLabelsWrapAndCarryTheFullTextAsATooltip()
         {
             const string text = "Conflict: 'DragnetManual/Old/hero_01.txt' already moves to 'DragnetManual/New/hero_01.txt'";
             Label label = DragnetWindow.MakeWrappedLabel(text);
+            Assert.AreEqual(StyleKeyword.Undefined, label.style.whiteSpace.keyword, "white-space must be set on the element; Normal is also the unset default");
             Assert.AreEqual(WhiteSpace.Normal, label.style.whiteSpace.value);
             Assert.AreEqual(text, label.tooltip);
             Assert.AreEqual(text, label.text);

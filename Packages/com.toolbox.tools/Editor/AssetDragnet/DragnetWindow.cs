@@ -312,7 +312,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             _filesPage = DragnetPaging.ClampPage(_filesPage, paths.Count);
             int shownStart = paths.Count == 0 ? 0 : _filesPage * DragnetPaging.ItemsPerPage + 1;
             List<string> page = DragnetPaging.GetPage(paths, _filesPage);
-            _filesFoldout.text = paths.Count == 0 ? "Files (0)" : "Files (" + shownStart + "-" + (shownStart + page.Count - 1) + "/" + paths.Count + ")";
+            SetWrappedTitle(_filesFoldout, paths.Count == 0 ? "Files (0)" : "Files (" + shownStart + "-" + (shownStart + page.Count - 1) + "/" + paths.Count + ")");
             _filesList.Clear();
             if (!_filesFoldout.value)
             {
@@ -332,6 +332,24 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             Label label = new Label(text) { enableRichText = false, tooltip = text };
             label.style.whiteSpace = WhiteSpace.Normal;
             return label;
+        }
+
+        /// <summary>Sets a foldout's title as plain text that wraps inside a narrow window, with the full title as the tooltip.</summary>
+        internal static void SetWrappedTitle(Foldout foldout, string text)
+        {
+            foldout.text = text;
+            Toggle toggle = foldout.Q<Toggle>() ?? throw new InvalidOperationException("Foldout '" + foldout.name + "' has no toggle to hold its title.");
+            toggle.tooltip = text;
+            Label title = toggle.Q<Label>(className: Toggle.textUssClassName) ?? throw new InvalidOperationException("Foldout '" + foldout.name + "' has no title label.");
+            title.enableRichText = false;
+            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.flexShrink = 1;
+            title.style.minWidth = 0;
+            if (title.parent != null)
+            {
+                title.parent.style.flexShrink = 1;
+                title.parent.style.minWidth = 0;
+            }
         }
 
         internal static VisualElement MakePager(int page, int total, Action<int> setPage)
@@ -355,7 +373,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             }
 
             DragnetPlan plan = _config.Plan;
-            _treeFoldout.text = "All Changes (" + plan.Changes.Count + (plan.ConflictCount > 0 ? ", " + plan.ConflictCount + " conflicts" : "") + ")";
+            SetWrappedTitle(_treeFoldout, "All Changes (" + plan.Changes.Count + (plan.ConflictCount > 0 ? ", " + plan.ConflictCount + " conflicts" : "") + ")");
             _moveAllButton?.SetEnabled(plan.Changes.Count > 0);
             _treeContainer.Clear();
             if (!_treeFoldout.value)
@@ -372,7 +390,8 @@ namespace Toolbox.Tools.Editor.AssetDragnet
 
         private VisualElement MakeNodeView(DragnetPreviewNode node)
         {
-            Foldout foldout = new Foldout { name = "node:" + node.Path, text = node.Name + (node.Change != null && node.Change.HasConflict ? "  (conflict)" : "") };
+            Foldout foldout = new Foldout { name = "node:" + node.Path };
+            SetWrappedTitle(foldout, node.Name + (node.Change != null && node.Change.HasConflict ? "  (conflict)" : ""));
             if (node.HasConflict)
             {
                 foldout.style.color = Color.red;
@@ -580,7 +599,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             {
                 DragnetPlan plan = _config.Plan;
                 IReadOnlyList<DragnetChange> changes = _index < plan.ChangesByRule.Count ? plan.ChangesByRule[_index] : new DragnetChange[0];
-                _foldout.text = "Rule #" + (_index + 1) + ": " + _rule + " (x" + changes.Count + ")";
+                SetWrappedTitle(_foldout, "Rule #" + (_index + 1) + ": " + _rule + " (x" + changes.Count + ")");
 
                 string? error = _rule.Error;
                 _error.text = error ?? "";
@@ -590,7 +609,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 _page = DragnetPaging.ClampPage(_page, changes.Count);
                 List<DragnetChange> pageItems = DragnetPaging.GetPage(changes, _page);
                 int start = changes.Count == 0 ? 0 : _page * DragnetPaging.ItemsPerPage + 1;
-                _changesFoldout.text = "Changes (" + start + "-" + (start + pageItems.Count - 1) + "/" + changes.Count + ")";
+                SetWrappedTitle(_changesFoldout, "Changes (" + start + "-" + (start + pageItems.Count - 1) + "/" + changes.Count + ")");
                 _changesList.Clear();
                 if (!_changesFoldout.value)
                 {
