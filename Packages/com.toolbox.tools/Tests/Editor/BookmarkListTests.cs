@@ -94,6 +94,62 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void Load_SceneBookmarkSavedWithNoSceneKey_LoadsWithNoScene()
+        {
+            // What CoreUtils and the earlier Toolbox version saved: no _Scene key.
+            _storage.SetInt(_keys.ItemCount, 1);
+            _storage.SetInt(_keys.IsSceneObject(0), 1);
+            _storage.SetString(_keys.ScenePath(0), "Root/Child");
+            BookmarkList list = new BookmarkList(_storage, _keys);
+
+            list.Load();
+
+            Assert.AreEqual(1, list.Items.Count);
+            Assert.IsNull(list.Items[0].ScenePath);
+            Assert.AreEqual("Root/Child", Toolbox.Tools.Editor.BookmarkResolver.GetDisplayName(list.Items[0]), "an old bookmark shows the path alone");
+        }
+
+        [Test]
+        public void SaveAndLoad_SceneBookmark_KeepsTheSceneUnderTheNewKey()
+        {
+            BookmarkList list = new BookmarkList(_storage, _keys);
+            list.Add(ObjectBookmark.ForSceneObject("A/B", "Assets/New Scene.unity"));
+            list.Add(ObjectBookmark.ForSceneObject("C", string.Empty));
+            list.Add(ObjectBookmark.ForSceneObject("D"));
+
+            Assert.AreEqual("P_ObjectBookmarkWindow_Item0_Scene", new BookmarkKeys("P_").Scene(0));
+            Assert.AreEqual("Assets/New Scene.unity", _storage.GetString(_keys.Scene(0)));
+            Assert.IsTrue(_storage.HasKey(_keys.Scene(1)), "a never-saved scene is saved as an empty value, not left out");
+            Assert.IsFalse(_storage.HasKey(_keys.Scene(2)), "a bookmark with no scene writes no scene key");
+
+            BookmarkList reloaded = new BookmarkList(_storage, _keys);
+            reloaded.Load();
+            CollectionAssert.AreEqual(list.Items, reloaded.Items);
+        }
+
+        [Test]
+        public void Add_SamePathInDifferentScenes_IsNotADuplicate()
+        {
+            BookmarkList list = new BookmarkList(_storage, _keys);
+
+            Assert.IsTrue(list.Add(ObjectBookmark.ForSceneObject("A/B", "Assets/One.unity")));
+            Assert.IsTrue(list.Add(ObjectBookmark.ForSceneObject("A/B", "Assets/Two.unity")));
+            Assert.IsFalse(list.Add(ObjectBookmark.ForSceneObject("A/B", "Assets/One.unity")), "same scene and path is a duplicate");
+            Assert.AreEqual(2, list.Items.Count);
+        }
+
+        [Test]
+        public void Remove_SceneBookmark_DeletesItsSceneKey()
+        {
+            BookmarkList list = new BookmarkList(_storage, _keys);
+            list.Add(ObjectBookmark.ForSceneObject("A", "Assets/One.unity"));
+
+            list.RemoveAt(0);
+
+            Assert.IsFalse(_storage.HasKey(_keys.Scene(0)));
+        }
+
+        [Test]
         public void Add_DuplicateBookmark_IsRejected()
         {
             BookmarkList list = new BookmarkList(_storage, _keys);

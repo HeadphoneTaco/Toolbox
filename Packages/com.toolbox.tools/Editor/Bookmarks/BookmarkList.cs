@@ -44,7 +44,15 @@ namespace Toolbox.Tools.Editor
                     continue;
                 }
 
-                Items.Add(isSceneObject ? ObjectBookmark.ForSceneObject(reference) : ObjectBookmark.ForAsset(reference));
+                if (!isSceneObject)
+                {
+                    Items.Add(ObjectBookmark.ForAsset(reference));
+                    continue;
+                }
+
+                // A missing key is an older bookmark with no scene; an empty value is a scene that was never saved.
+                string? scene = _storage.HasKey(_keys.Scene(i)) ? _storage.GetString(_keys.Scene(i)) : null;
+                Items.Add(ObjectBookmark.ForSceneObject(reference, scene));
             }
         }
 
@@ -60,6 +68,14 @@ namespace Toolbox.Tools.Editor
                 _storage.SetInt(_keys.IsSceneObject(i), isScene ? 1 : 0);
                 _storage.SetString(isScene ? _keys.ScenePath(i) : _keys.Guid(i), bookmark.Reference);
                 _storage.DeleteKey(isScene ? _keys.Guid(i) : _keys.ScenePath(i));
+                if (isScene && bookmark.ScenePath != null)
+                {
+                    _storage.SetString(_keys.Scene(i), bookmark.ScenePath);
+                }
+                else
+                {
+                    _storage.DeleteKey(_keys.Scene(i));
+                }
             }
 
             // Slots left over from a longer list would otherwise stay in EditorPrefs for good.
@@ -68,6 +84,7 @@ namespace Toolbox.Tools.Editor
                 _storage.DeleteKey(_keys.IsSceneObject(i));
                 _storage.DeleteKey(_keys.Guid(i));
                 _storage.DeleteKey(_keys.ScenePath(i));
+                _storage.DeleteKey(_keys.Scene(i));
             }
         }
 

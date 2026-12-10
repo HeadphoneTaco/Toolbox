@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.IO;
 using Toolbox.Core;
 using UnityEditor;
 using UnityEngine;
@@ -36,7 +37,7 @@ namespace Toolbox.Tools.Editor
             GameObject? go = obj as GameObject;
             if (go != null)
             {
-                return ObjectBookmark.ForSceneObject(go.FullName(Core.FullName.Parts.FullScenePath));
+                return ObjectBookmark.ForSceneObject(go.FullName(Core.FullName.Parts.FullScenePath), go.scene.path);
             }
 
             error = "Can't create a bookmark for a scene object that isn't a GameObject.";
@@ -58,9 +59,10 @@ namespace Toolbox.Tools.Editor
 
         /// <summary>
         /// Finds the scene object at this hierarchy path ("Root/Child/Leaf") in the loaded scenes, or null when there is none.
-        /// The path has no scene name, so the first match in the first scene wins.
+        /// With a scene asset path ("" for a scene that was never saved) only that scene is searched; with null every loaded scene is,
+        /// and the first match in the first scene wins.
         /// </summary>
-        public static GameObject? ResolveSceneObject(string path)
+        public static GameObject? ResolveSceneObject(string path, string? scenePath = null)
         {
             if (string.IsNullOrEmpty(path))
             {
@@ -73,6 +75,11 @@ namespace Toolbox.Tools.Editor
 
                 // GetRootGameObjects throws for a scene that is open in the Hierarchy but not loaded.
                 if (!scene.isLoaded)
+                {
+                    continue;
+                }
+
+                if (scenePath != null && scene.path != scenePath)
                 {
                     continue;
                 }
@@ -95,7 +102,7 @@ namespace Toolbox.Tools.Editor
         {
             if (bookmark.Kind == BookmarkKind.SceneObject)
             {
-                return bookmark.Reference;
+                return bookmark.ScenePath == null ? bookmark.Reference : SceneName(bookmark.ScenePath) + "/" + bookmark.Reference;
             }
 
             string assetPath = ResolveAssetPath(bookmark.Reference);
@@ -108,11 +115,18 @@ namespace Toolbox.Tools.Editor
             return "Missing: " + shortGuid + "...";
         }
 
+        /// <summary>A scene's file name without ".unity", or "Untitled" (the Hierarchy's name) for a scene that was never saved.</summary>
+        public static string SceneName(string sceneAssetPath)
+        {
+            string name = Path.GetFileNameWithoutExtension(sceneAssetPath);
+            return string.IsNullOrEmpty(name) ? "Untitled" : name;
+        }
+
         /// <summary>True when the bookmark still points at something that exists.</summary>
         public static bool Exists(ObjectBookmark bookmark)
         {
             return bookmark.Kind == BookmarkKind.SceneObject
-                ? ResolveSceneObject(bookmark.Reference) != null
+                ? ResolveSceneObject(bookmark.Reference, bookmark.ScenePath) != null
                 : !string.IsNullOrEmpty(ResolveAssetPath(bookmark.Reference));
         }
 
@@ -121,7 +135,7 @@ namespace Toolbox.Tools.Editor
         {
             if (bookmark.Kind == BookmarkKind.SceneObject)
             {
-                GameObject? go = ResolveSceneObject(bookmark.Reference);
+                GameObject? go = ResolveSceneObject(bookmark.Reference, bookmark.ScenePath);
                 if (go == null)
                 {
                     return false;

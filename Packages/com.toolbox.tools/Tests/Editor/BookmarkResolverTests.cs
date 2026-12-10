@@ -65,7 +65,7 @@ namespace Toolbox.Tools.Tests.Editor
             ObjectBookmark? bookmark = BookmarkResolver.Create(leaf, out string? error);
 
             Assert.IsNull(error);
-            Assert.AreEqual(ObjectBookmark.ForSceneObject("BmRoot/BmMid/BmLeaf"), bookmark);
+            Assert.AreEqual(ObjectBookmark.ForSceneObject("BmRoot/BmMid/BmLeaf", leaf.scene.path), bookmark, "the scene is saved with the path");
         }
 
         [Test]
@@ -164,6 +164,92 @@ namespace Toolbox.Tools.Tests.Editor
             {
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             }
+        }
+
+        [Test]
+        public void Create_ForSceneObject_StoresTheSceneAssetPath()
+        {
+            string path = TempFolder + "/Saved.unity";
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                GameObject leaf = MakeHierarchy("BmRoot", "BmLeaf");
+                Assert.IsTrue(EditorSceneManager.SaveScene(scene, path));
+
+                Assert.AreEqual(path, BookmarkResolver.Create(leaf, out _)!.ScenePath);
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        [Test]
+        public void GetDisplayName_SceneObjectWithAScene_StartsWithTheSceneName()
+        {
+            Assert.AreEqual("New Scene/BmParent/BmChild", BookmarkResolver.GetDisplayName(ObjectBookmark.ForSceneObject("BmParent/BmChild", "Assets/New Scene.unity")));
+            Assert.AreEqual("Deep/Folder/BmRoot", BookmarkResolver.GetDisplayName(ObjectBookmark.ForSceneObject("Folder/BmRoot", "Assets/Some Folder/Deep.unity")), "only the file name, not its folders, is shown");
+        }
+
+        [Test]
+        public void GetDisplayName_SceneNeverSaved_StartsWithUntitled()
+        {
+            Assert.AreEqual("Untitled/BmRoot/BmLeaf", BookmarkResolver.GetDisplayName(ObjectBookmark.ForSceneObject("BmRoot/BmLeaf", string.Empty)));
+        }
+
+        [Test]
+        public void GetDisplayName_SceneObjectWithNoScene_ShowsThePathAlone()
+        {
+            Assert.AreEqual("BmRoot/BmLeaf", BookmarkResolver.GetDisplayName(ObjectBookmark.ForSceneObject("BmRoot/BmLeaf")));
+        }
+
+        [Test]
+        public void ResolveSceneObject_NoSceneGiven_StillFindsTheObjectInAnyLoadedScene()
+        {
+            GameObject leaf = MakeHierarchy("BmRoot", "BmLeaf");
+
+            Assert.AreSame(leaf, BookmarkResolver.ResolveSceneObject("BmRoot/BmLeaf"));
+            Assert.IsTrue(BookmarkResolver.Exists(ObjectBookmark.ForSceneObject("BmRoot/BmLeaf")));
+        }
+
+        [Test]
+        public void ResolveSceneObject_SamePathInTwoLoadedScenes_ResolvesToTheBookmarksOwnScene()
+        {
+            string firstPath = TempFolder + "/First.unity";
+            string secondPath = TempFolder + "/Second.unity";
+            Scene first = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                GameObject inFirst = MakeHierarchy("BmRoot", "BmLeaf");
+                Assert.IsTrue(EditorSceneManager.SaveScene(first, firstPath));
+                Scene second = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                GameObject inSecond = MakeHierarchy("BmRoot", "BmLeaf");
+                SceneManager.MoveGameObjectToScene(inSecond.transform.root.gameObject, second);
+                Assert.IsTrue(EditorSceneManager.SaveScene(second, secondPath));
+
+                Assert.AreSame(inFirst, BookmarkResolver.ResolveSceneObject("BmRoot/BmLeaf", firstPath));
+                Assert.AreSame(inSecond, BookmarkResolver.ResolveSceneObject("BmRoot/BmLeaf", secondPath));
+
+                Selection.activeObject = null;
+                Assert.IsTrue(BookmarkResolver.Select(ObjectBookmark.ForSceneObject("BmRoot/BmLeaf", secondPath)));
+                Assert.AreSame(inSecond, Selection.activeObject);
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        [Test]
+        public void Exists_BookmarkWhoseSceneIsNotLoaded_IsMissingEvenWhenAnotherSceneHasThePath()
+        {
+            GameObject leaf = MakeHierarchy("BmRoot", "BmLeaf");
+            Assert.IsNotNull(leaf);
+
+            ObjectBookmark bookmark = ObjectBookmark.ForSceneObject("BmRoot/BmLeaf", TempFolder + "/NotLoaded.unity");
+
+            Assert.IsFalse(BookmarkResolver.Exists(bookmark));
+            Assert.IsFalse(BookmarkResolver.Select(bookmark));
         }
 
         [Test]
