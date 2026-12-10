@@ -122,6 +122,8 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 int index = Math.Max(0, _configs.IndexOf(config));
                 PopupField<string> popup = new PopupField<string>("Configs", names, index) { name = "config-popup" };
                 popup.style.flexGrow = 1;
+                popup.style.flexShrink = 1;
+                popup.style.flexBasis = 0;
                 popup.RegisterValueChangedCallback(evt =>
                 {
                     int newIndex = names.IndexOf(evt.newValue);
@@ -139,10 +141,15 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 Label none = new Label("No Dragnet configs in the project: using a temporary config that is not saved. Create one with Assets > Create > Toolbox > Asset Dragnet.") { name = "no-configs" };
                 none.style.whiteSpace = WhiteSpace.Normal;
                 none.style.flexGrow = 1;
+                none.style.flexShrink = 1;
+                none.style.flexBasis = 0;
                 toolbar.Add(none);
             }
 
-            toolbar.Add(new Button(() => { config.RefreshAssetPaths(); RefreshResults(); }) { text = "Refresh", name = "refresh" });
+            Button refresh = new Button(() => { config.RefreshAssetPaths(); RefreshResults(); }) { text = "Refresh", name = "refresh" };
+            refresh.style.flexShrink = 0;
+            refresh.style.alignSelf = Align.FlexStart;
+            toolbar.Add(refresh);
             root.Add(toolbar);
 
             ScrollView scroll = new ScrollView { name = "dragnet-scroll" };
@@ -306,7 +313,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             _filesPage = DragnetPaging.ClampPage(_filesPage, paths.Count);
             int shownStart = paths.Count == 0 ? 0 : _filesPage * DragnetPaging.ItemsPerPage + 1;
             List<string> page = DragnetPaging.GetPage(paths, _filesPage);
-            _filesFoldout.text = paths.Count == 0 ? "Files (0)" : "Files (" + shownStart + "-" + (shownStart + page.Count - 1) + "/" + paths.Count + ")";
+            SetWrappedTitle(_filesFoldout, paths.Count == 0 ? "Files (0)" : "Files (" + shownStart + "-" + (shownStart + page.Count - 1) + "/" + paths.Count + ")");
             _filesList.Clear();
             if (!_filesFoldout.value)
             {
@@ -316,7 +323,33 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             _filesList.Add(MakePager(_filesPage, paths.Count, p => { _filesPage = p; RefreshFiles(); }));
             foreach (string path in page)
             {
-                _filesList.Add(new Label(path));
+                _filesList.Add(MakeWrappedLabel(path));
+            }
+        }
+
+        /// <summary>A plain-text label that wraps at spaces and carries its full text as a tooltip, for paths a narrow window would cut off.</summary>
+        internal static Label MakeWrappedLabel(string text)
+        {
+            Label label = new Label(text) { enableRichText = false, tooltip = text };
+            label.style.whiteSpace = WhiteSpace.Normal;
+            return label;
+        }
+
+        /// <summary>Sets a foldout's title as plain text that wraps inside a narrow window, with the full title as the tooltip.</summary>
+        internal static void SetWrappedTitle(Foldout foldout, string text)
+        {
+            foldout.text = text;
+            Toggle toggle = foldout.Q<Toggle>() ?? throw new InvalidOperationException("Foldout '" + foldout.name + "' has no toggle to hold its title.");
+            toggle.tooltip = text;
+            Label title = toggle.Q<Label>(className: Toggle.textUssClassName) ?? throw new InvalidOperationException("Foldout '" + foldout.name + "' has no title label.");
+            title.enableRichText = false;
+            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.flexShrink = 1;
+            title.style.minWidth = 0;
+            if (title.parent != null)
+            {
+                title.parent.style.flexShrink = 1;
+                title.parent.style.minWidth = 0;
             }
         }
 
@@ -341,7 +374,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             }
 
             DragnetPlan plan = _config.Plan;
-            _treeFoldout.text = "All Changes (" + plan.Changes.Count + (plan.ConflictCount > 0 ? ", " + plan.ConflictCount + " conflicts" : "") + ")";
+            SetWrappedTitle(_treeFoldout, "All Changes (" + plan.Changes.Count + (plan.ConflictCount > 0 ? ", " + plan.ConflictCount + " conflicts" : "") + ")");
             _moveAllButton?.SetEnabled(plan.Changes.Count > 0);
             _treeContainer.Clear();
             if (!_treeFoldout.value)
@@ -358,7 +391,8 @@ namespace Toolbox.Tools.Editor.AssetDragnet
 
         private VisualElement MakeNodeView(DragnetPreviewNode node)
         {
-            Foldout foldout = new Foldout { name = "node:" + node.Path, text = node.Name + (node.Change != null && node.Change.HasConflict ? "  (conflict)" : "") };
+            Foldout foldout = new Foldout { name = "node:" + node.Path };
+            SetWrappedTitle(foldout, node.Name + (node.Change != null && node.Change.HasConflict ? "  (conflict)" : ""));
             if (node.HasConflict)
             {
                 foldout.style.color = Color.red;
@@ -411,7 +445,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                     if (evt.target == foldout && evt.newValue && !populated)
                     {
                         populated = true;
-                        foldout.Add(new Label(node.Change!.GetInfo()) { enableRichText = false });
+                        foldout.Add(MakeWrappedLabel(node.Change!.GetInfo()));
                     }
                 });
             }
@@ -520,6 +554,14 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 _foldout.Add(buttons);
 
                 _foldout.Add(window.MakeDelayedField("Name", rule.Name, "rule-name-" + index, v => rule.Name = v, config, "Rule Name Change", true));
+
+                VisualElement divider = new VisualElement { name = "rule-divider-" + index };
+                divider.style.height = 1;
+                divider.style.marginTop = 8;
+                divider.style.marginBottom = 4;
+                divider.style.backgroundColor = new Color(0.5f, 0.5f, 0.5f, 0.6f);
+                _foldout.Add(divider);
+
                 _foldout.Add(window.MakeDelayedField("Find Regex", rule.SearchPattern, "rule-find-" + index, v => { rule.SearchPattern = v; config.RefreshChanges(); }, config, "Find Rule Change", config.RealtimePreview));
                 _foldout.Add(window.MakeDelayedField("Replace Regex", rule.ReplacePattern, "rule-replace-" + index, v => { rule.ReplacePattern = v; config.RefreshChanges(); }, config, "Replace Rule Change", config.RealtimePreview));
                 if (index > 0)
@@ -558,7 +600,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
             {
                 DragnetPlan plan = _config.Plan;
                 IReadOnlyList<DragnetChange> changes = _index < plan.ChangesByRule.Count ? plan.ChangesByRule[_index] : new DragnetChange[0];
-                _foldout.text = "Rule #" + (_index + 1) + ": " + _rule + " (x" + changes.Count + ")";
+                SetWrappedTitle(_foldout, "Rule #" + (_index + 1) + ": " + _rule + " (x" + changes.Count + ")");
 
                 string? error = _rule.Error;
                 _error.text = error ?? "";
@@ -568,7 +610,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 _page = DragnetPaging.ClampPage(_page, changes.Count);
                 List<DragnetChange> pageItems = DragnetPaging.GetPage(changes, _page);
                 int start = changes.Count == 0 ? 0 : _page * DragnetPaging.ItemsPerPage + 1;
-                _changesFoldout.text = "Changes (" + start + "-" + (start + pageItems.Count - 1) + "/" + changes.Count + ")";
+                SetWrappedTitle(_changesFoldout, "Changes (" + start + "-" + (start + pageItems.Count - 1) + "/" + changes.Count + ")");
                 _changesList.Clear();
                 if (!_changesFoldout.value)
                 {
@@ -578,7 +620,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
                 _changesList.Add(MakePager(_page, changes.Count, p => { _page = p; Refresh(); }));
                 foreach (DragnetChange change in pageItems)
                 {
-                    _changesList.Add(new Label(change.GetPathBeforeRule(_index) + "   ->   " + change.GetPathAfterRule(_index)));
+                    _changesList.Add(MakeWrappedLabel(change.GetPathBeforeRule(_index) + "   ->   " + change.GetPathAfterRule(_index)));
                 }
             }
 
