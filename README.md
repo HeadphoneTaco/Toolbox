@@ -18,7 +18,7 @@ UNDER CONSTRUCTION
 
 ### Option #4: Manual Copy of Toolbox Folder
 
-UNDER CONSTRUCTION
+If those don't work or you don't want to install git, you can manually copy Packages/Toolbox folder into your own `<Project>/Packages/` folder.
 
 ## Toolbox Documentation
 
