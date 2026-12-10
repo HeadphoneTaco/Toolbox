@@ -18,7 +18,7 @@ UNDER CONSTRUCTION
 
 ### Option #4: Manual Copy of Toolbox Folder
 
-If those don't work or you don't want to install git, you can manually copy Packages/Toolbox folder into your own `<Project>/Packages/` folder.
+If those don't work or you don't want to install git, you can manually copy the two folders in the `Toolbox/Packages` folder into your own `<Project>/Packages` folder.
 
 ## Toolbox Documentation
 
