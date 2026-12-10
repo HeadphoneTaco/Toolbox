@@ -148,6 +148,7 @@ namespace Toolbox.Tools.Editor.AssetDragnet
 
             Button refresh = new Button(() => { config.RefreshAssetPaths(); RefreshResults(); }) { text = "Refresh", name = "refresh" };
             refresh.style.flexShrink = 0;
+            refresh.style.alignSelf = Align.FlexStart;
             toolbar.Add(refresh);
             root.Add(toolbar);
 

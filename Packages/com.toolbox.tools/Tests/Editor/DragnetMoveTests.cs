@@ -330,6 +330,7 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.Greater(textSize.x, 0f);
             Assert.GreaterOrEqual(refresh.layout.width, textSize.x, "Refresh button is narrower than its text");
             Assert.LessOrEqual(refresh.layout.xMax, window.rootVisualElement.layout.width + 0.5f, "Refresh button runs past the window edge");
+            Assert.LessOrEqual(refresh.layout.height, Mathf.Max(textSize.y * 2f, 30f), "Refresh button is stretched to the height of the toolbar row");
         }
 
         [UnityTest]
