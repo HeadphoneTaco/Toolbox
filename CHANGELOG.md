@@ -12,7 +12,8 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - The Motion tests that check no material is cloned now count only materials a test could have made, so a material the editor creates on its own no longer fails them; they still catch a cloned material (#124, issue #121).
 - Adds an Include Administrator switch for the editor title, on by default and Windows only: when Unity runs as administrator it keeps or removes Unity's "Administrator: " prefix, read from the real window text, and the title is now rewritten through Windows whenever the wanted text differs from Unity's, so the prefix also survives hiding the graphics API tag (#123, issue #122).
-- Asset Dragnet keeps its whole Refresh button in a narrow docked window, with or without a config, and wraps the "No Dragnet configs" note, the change details and the path lists (full path as a tooltip); each rule now has a gap and a divider line between Name and Find Regex (#126, issues #111 and #112)
+- The Transcribe Components window is easier to read: Source and Target headings, component rows labelled with the component type and its icon, bold object names, a fixed target column that lines up at every depth, tooltips on every `->` button, and "(added on transcribe)" in place of "(will be added)", a Refresh button, and the list refreshes itself after undo and redo (#125, issue #113).
+- Asset Dragnet keeps its whole Refresh button in a narrow docked window, with or without a config, and wraps the "No Dragnet configs" note, the change details and the path lists (full path as a tooltip); each rule now has a gap and a divider line between Name and Find Regex (#126, issues #111 and #112).
 
 ### 2026-12-05
 
