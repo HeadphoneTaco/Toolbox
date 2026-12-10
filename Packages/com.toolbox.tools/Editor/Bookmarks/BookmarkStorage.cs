@@ -85,6 +85,12 @@ namespace Toolbox.Tools.Editor
             return _prefix + "ObjectBookmarkWindow_Item" + index + "_GUID";
         }
 
+        /// <summary>New in Toolbox: the asset path of the scene a scene object is in. Absent in bookmarks saved by CoreUtils or earlier Toolbox versions.</summary>
+        public string Scene(int index)
+        {
+            return _prefix + "ObjectBookmarkWindow_Item" + index + "_Scene";
+        }
+
         public string ScenePath(int index)
         {
             return _prefix + "ObjectBookmarkWindow_Item" + index + "_ScenePath";
