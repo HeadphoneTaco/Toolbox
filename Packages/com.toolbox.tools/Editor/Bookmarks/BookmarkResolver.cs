@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using Toolbox.Core;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
@@ -179,6 +180,28 @@ namespace Toolbox.Tools.Editor
 
             Object? asset = AssetDatabase.LoadAssetAtPath<Object>(assetPath);
             return asset != null && AssetDatabase.OpenAsset(asset);
+        }
+
+        /// <summary>True for a scene-object bookmark whose saved scene file still exists, loaded or not. Older bookmarks and never-saved scenes have no file to open.</summary>
+        public static bool CanOpenScene(ObjectBookmark bookmark)
+        {
+            return bookmark.Kind == BookmarkKind.SceneObject
+                && !string.IsNullOrEmpty(bookmark.ScenePath)
+                && AssetDatabase.LoadAssetAtPath<SceneAsset>(bookmark.ScenePath) != null;
+        }
+
+        /// <summary>
+        /// Opens the bookmark's scene as double-clicking the .unity file does: Unity first offers to save modified scenes, then the scene
+        /// replaces the open ones. Returns false when there is no scene file to open or the person cancels the save prompt.
+        /// </summary>
+        public static bool OpenScene(ObjectBookmark bookmark)
+        {
+            if (!CanOpenScene(bookmark) || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return false;
+            }
+
+            return EditorSceneManager.OpenScene(bookmark.ScenePath!, OpenSceneMode.Single).IsValid();
         }
 
         private static Transform? FindByPath(Transform root, string path)

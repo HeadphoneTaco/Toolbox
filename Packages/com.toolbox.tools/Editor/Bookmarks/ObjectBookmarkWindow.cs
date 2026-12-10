@@ -174,9 +174,12 @@ namespace Toolbox.Tools.Editor
             select.tooltip = isAsset ? "Select asset in Project window." : "Select object in Hierarchy.";
             select.SetEnabled(exists);
 
+            // Asset rows open the asset; scene rows that saved their scene open that scene, even while it isn't loaded.
+            bool hasScene = !isAsset && !string.IsNullOrEmpty(bookmark.ScenePath);
             Button open = row.Q<Button>("open");
-            open.style.display = isAsset ? DisplayStyle.Flex : DisplayStyle.None;
-            open.SetEnabled(exists);
+            open.style.display = isAsset || hasScene ? DisplayStyle.Flex : DisplayStyle.None;
+            open.tooltip = isAsset ? "Open asset." : "Open scene " + BookmarkResolver.SceneName(bookmark.ScenePath ?? "") + ".";
+            open.SetEnabled(isAsset ? exists : BookmarkResolver.CanOpenScene(bookmark));
         }
 
         private void Select(VisualElement row)
@@ -191,7 +194,13 @@ namespace Toolbox.Tools.Editor
         private void OpenAsset(VisualElement row)
         {
             ObjectBookmark? bookmark = BookmarkAt(row);
-            if (bookmark != null && !BookmarkResolver.OpenAsset(bookmark))
+            if (bookmark == null)
+            {
+                return;
+            }
+
+            bool opened = bookmark.Kind == BookmarkKind.Asset ? BookmarkResolver.OpenAsset(bookmark) : BookmarkResolver.OpenScene(bookmark);
+            if (!opened)
             {
                 RefreshList();
             }

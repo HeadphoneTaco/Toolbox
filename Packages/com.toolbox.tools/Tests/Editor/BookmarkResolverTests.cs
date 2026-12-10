@@ -253,6 +253,63 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void CanOpenScene_OnlyForASceneBookmarkWhoseSceneFileExists()
+        {
+            string path = TempFolder + "/Openable.unity";
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                Assert.IsTrue(EditorSceneManager.SaveScene(scene, path));
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+                Assert.IsTrue(BookmarkResolver.CanOpenScene(ObjectBookmark.ForSceneObject("BmRoot", path)), "a saved scene that is not loaded can be opened");
+                Assert.IsFalse(BookmarkResolver.CanOpenScene(ObjectBookmark.ForSceneObject("BmRoot")), "an older bookmark has no scene to open");
+                Assert.IsFalse(BookmarkResolver.CanOpenScene(ObjectBookmark.ForSceneObject("BmRoot", string.Empty)), "a never-saved scene has no file");
+                Assert.IsFalse(BookmarkResolver.CanOpenScene(ObjectBookmark.ForSceneObject("BmRoot", TempFolder + "/Gone.unity")), "a deleted scene file cannot be opened");
+                Assert.IsFalse(BookmarkResolver.CanOpenScene(ObjectBookmark.ForAsset(AssetDatabase.AssetPathToGUID(path))), "asset rows use OpenAsset");
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        [Test]
+        public void OpenScene_SceneNotLoaded_OpensItSoTheBookmarkResolves()
+        {
+            string path = TempFolder + "/ToOpen.unity";
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                MakeHierarchy("BmRoot", "BmLeaf");
+                Assert.IsTrue(EditorSceneManager.SaveScene(scene, path));
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                ObjectBookmark bookmark = ObjectBookmark.ForSceneObject("BmRoot/BmLeaf", path);
+                Assert.IsFalse(BookmarkResolver.Exists(bookmark), "the scene starts unloaded");
+
+                Assert.IsTrue(BookmarkResolver.OpenScene(bookmark));
+
+                Assert.AreEqual(path, SceneManager.GetActiveScene().path);
+                Assert.IsTrue(BookmarkResolver.Exists(bookmark), "the bookmark resolves once its scene is open");
+            }
+            finally
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        [Test]
+        public void OpenScene_NoSceneFile_ReturnsFalseAndKeepsTheOpenScene()
+        {
+            Scene before = SceneManager.GetActiveScene();
+
+            Assert.IsFalse(BookmarkResolver.OpenScene(ObjectBookmark.ForSceneObject("BmRoot")));
+            Assert.IsFalse(BookmarkResolver.OpenScene(ObjectBookmark.ForSceneObject("BmRoot", string.Empty)));
+            Assert.IsFalse(BookmarkResolver.OpenScene(ObjectBookmark.ForSceneObject("BmRoot", TempFolder + "/Gone.unity")));
+            Assert.AreEqual(before, SceneManager.GetActiveScene());
+        }
+
+        [Test]
         public void ResolveAssetPath_FollowsTheAssetWhenItIsMoved()
         {
             Object asset = MakeTextAsset("Before.txt");
