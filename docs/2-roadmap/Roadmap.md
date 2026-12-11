@@ -72,14 +72,14 @@ with shortcuts checked in a clean project), #66 (Console warnings), #67 (scene n
 menu items), #68 to #74 (menu wording), and the parity parent #12, which closes last.
 **Acceptance:** each issue closed with evidence, and #65's full re-run passes in a clean project.
 
-## Milestone 7: Release 1.0 (proposed 2026-12-11, not yet approved by the owner)
+## Milestone 7: Release 1.0 (owner approved 2026-12-11, with OpenUPM added)
 
 Release 1.0 means someone outside this repository can install both packages into an empty Unity 6000.3
-project from the README, and everything they get has passed its checks. This list is a proposal
-written on 2026-12-11; the owner confirms or changes it.
+project from the README, by Git or from OpenUPM, and everything they get has passed its checks. The
+owner approved this list on 2026-12-11 and added OpenUPM (Decisions.md, 2026-12-11).
 
 **Contains:**
-1. Installable from the README: the install pull request for branch `AjsAgent/feat-install-instructions`
+1. Installable from the README: pull request #130 (issue #129, branch `AjsAgent/feat-install-instructions`)
    (Core declares its Input System and Unity UI dependencies; tests compile only with the Test Framework;
    README install steps). Measured 2026-12-11: master installed from its git URL into an empty
    6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
@@ -88,9 +88,13 @@ written on 2026-12-11; the owner confirms or changes it.
 4. Release mechanics: both `package.json` files at 1.0.0 (Tools' dependency on Core raised to match),
    `CHANGELOG.md`'s Unreleased section renamed 1.0.0, a `v1.0.0` Git tag and a GitHub release, and the
    README's `#v1.0.0` pin example.
-5. The parity parent #12 closes.
-
-Publishing on OpenUPM is not part of 1.0 in this proposal.
+5. Published on OpenUPM: both packages (`com.toolbox.core` and `com.toolbox.tools`) listed on
+   openupm.com from the `v1.0.0` tag, and the README's OpenUPM option written with the exact
+   `openupm add` command and the scoped-registry lines for `manifest.json`. Submitting the packages
+   to OpenUPM is the owner's step, because it is done under the owner's name; the README part is built
+   here. How OpenUPM takes submissions today is checked on its site when this item starts, not assumed.
+6. The parity parent #12 closes.
 
 **Acceptance:** every item above closed with evidence, and a final install of the `v1.0.0` tag into an
-empty project compiles with 0 errors and 0 warnings.
+empty project compiles with 0 errors and 0 warnings, and so does an install of both packages from
+OpenUPM's registry.

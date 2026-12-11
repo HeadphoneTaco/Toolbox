@@ -171,3 +171,9 @@ Seeing the explanation lines on the Toolbox settings page, the owner found them 
 ## 2026-12-07: The title changer keeps Unity's "Administrator:" prefix, behind its own switch
 
 Found on the x64 school VM in #88 part 2: Unity runs elevated there and puts "Administrator: " in front of its title, and turning "Include Graphics API" off removed that prefix too, because the tag is hidden by rewriting the whole window title. The owner decided to keep the prefix and give it a switch of its own, "Include Administrator", on by default. Issue #122; built after the part 2 pass with the other findings.
+
+## 2026-12-11: Release 1.0 includes publishing on OpenUPM
+
+Asked how close the project is to a 1.0 release, the owner was shown a proposed list (roadmap milestone 7): installing works from the README (pull request #130), the seven open findings from #88's checks are fixed, #65's clean-project re-run passes, both packages move to 1.0.0 with a `v1.0.0` tag and GitHub release, and #12 closes. The proposal left OpenUPM out. The owner kept the list and added OpenUPM: both packages are published there from the `v1.0.0` tag, and the README's OpenUPM option gets its exact steps.
+
+Status: current. Source: the owner's answer in chat, 2026-12-11.

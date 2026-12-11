@@ -9,7 +9,7 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
 | 1. Foundation | 6 of 6 | Done |
 | 2 to 5. Parity rounds 1 to 4 | 34 of 34 (GitHub milestones: 3, 16, 13, 2) | Done, checked on the ARM64 PC and the x64 VM (#88, closed 2026-12-07) |
 | 6. Follow-ups and final re-check | 10 of 12 | #64 and #66 to #74 closed; #65 (clean-project re-run) and the parent #12 open |
-| 7. Release 1.0 | proposed 2026-12-11 in the roadmap | Not started apart from the install fix |
+| 7. Release 1.0 | list approved by the owner 2026-12-11, OpenUPM added | Install fix in pull request #130; the rest not started |
 
 **Every CoreUtils feature is rebuilt and merged.** What stands between master and a 1.0 release:
 
@@ -22,6 +22,7 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
 - **#65, the full re-run in a clean project,** has not started. It is the largest piece left.
 - **No release exists yet:** both packages are at version 0.1.0, there are no Git tags or GitHub
   releases, and the whole changelog sits under Unreleased.
+- **Not on OpenUPM:** publishing there is part of 1.0 (owner, 2026-12-11), from the `v1.0.0` tag.
 
 The 2026-12-03 measurement below is kept for its history.
 
