@@ -8,6 +8,10 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - Starts this changelog, filled in from master's history and the merged pull requests.
 
+### 2026-12-11
+
+- The packages now install into an empty Unity 6000.3 project. Toolbox Core declares the two Unity packages it needs (`com.unity.inputsystem` 1.19.0 and `com.unity.ugui` 2.0.0); without them a git install stopped with 147 compile errors. The four test assemblies also compile only when `com.unity.test-framework` is installed, so copying the package folders into a project without it no longer fails with 4,338 errors. The README gets requirements and step-by-step install instructions for the Package Manager window, `manifest.json` and a folder copy (#TBD).
+
 ### 2026-12-10
 
 - Object Bookmarks scene rows now start with the scene name, for example `New Scene/BmParent/BmChild` (`Untitled/...` for a scene never saved). The scene's asset path is saved under a new `..._Item{n}_Scene` EditorPrefs key beside the existing ones; a bookmark with a scene is looked for only in that scene and turns grey when it isn't loaded, so the same path in two open scenes no longer picks the first scene's object. Older bookmarks without the key still load, show the path alone and are found in any loaded scene. Scene rows also get an arrow that opens their scene, as double-clicking the .unity file does (#127, issue #114).
