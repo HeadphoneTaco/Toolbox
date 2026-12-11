@@ -25,6 +25,7 @@ namespace Toolbox.Tools.Editor.AssetUsages
         private const int AssetsMenuPriority = 5000;
         private const string WindowTitle = "Asset Usages";
         private const int RowHeight = 20;
+        private const float FallbackScrollBarWidth = 13;
 
         [Serializable]
         private class SelectionSet
@@ -49,6 +50,8 @@ namespace Toolbox.Tools.Editor.AssetUsages
         private Label? _usedByHeader;
         private ListView? _usedByList;
         private Label? _usingHeader;
+        private Button? _probe;
+        private readonly float[] _columnNeeds = new float[2];
         private ListView? _usingList;
 
         /// <summary>The usage answer shown now. Null when nothing is selected yet.</summary>
@@ -129,6 +132,12 @@ namespace Toolbox.Tools.Editor.AssetUsages
             _columns.style.flexGrow = 1;
             _columns.Add(BuildColumn("used-by", out _usedByHeader, out _usedByList));
             _columns.Add(BuildColumn("using", out _usingHeader, out _usingList));
+            _probe = new Button { name = "width-probe" };
+            _probe.pickingMode = PickingMode.Ignore;
+            _probe.style.position = Position.Absolute;
+            _probe.style.visibility = Visibility.Hidden;
+            _columns.Add(_probe);
+            _columns.RegisterCallback<GeometryChangedEvent>(_ => UpdateColumnWidths());
             root.Add(_columns);
 
             if (_selectedObjects.Length > 0)
@@ -142,8 +151,9 @@ namespace Toolbox.Tools.Editor.AssetUsages
         private VisualElement BuildColumn(string id, out Label header, out ListView list)
         {
             VisualElement column = new VisualElement { name = id };
-            column.style.flexGrow = 1;
-            column.style.flexBasis = 0;
+            // Width is set by UpdateColumnWidths from the names each list holds.
+            column.style.flexGrow = 0;
+            column.style.flexShrink = 0;
 
             header = new Label { name = id + "-header" };
             column.Add(header);
@@ -376,6 +386,72 @@ namespace Toolbox.Tools.Editor.AssetUsages
             _usingHeader.text = "Referencing " + uses.Count.ToString("N0") + (uses.Count != 1 ? " assets:" : " asset:");
             _usingList.itemsSource = uses;
             _usingList.Rebuild();
+
+            // The lists changed: measure again once layout has run.
+            _columns.schedule.Execute(UpdateColumnWidths);
+        }
+
+        /// <summary>Each column's measured need, in pixels: used-by first, using second.</summary>
+        internal float[] ColumnNeeds => (float[])_columnNeeds.Clone();
+
+        /// <summary>
+        /// Measures what each column needs and applies the width rule. A column needs its longest button text (measured
+        /// with the button's own style) plus the button's padding, border and margin and the list's vertical scroll bar,
+        /// and at least the width of its header and "Select all" button.
+        /// </summary>
+        internal void UpdateColumnWidths()
+        {
+            if (_columns == null || _probe == null || _usedByList == null || _usingList == null || _usedByHeader == null || _usingHeader == null
+                || _columns.resolvedStyle.display == DisplayStyle.None || _columns.childCount < 3)
+            {
+                return;
+            }
+
+            float available = _columns.resolvedStyle.width;
+            if (float.IsNaN(available) || float.IsNaN(_probe.resolvedStyle.paddingLeft))
+            {
+                return;
+            }
+
+            _columnNeeds[0] = MeasureNeed(_usedByList, _usedByHeader, _columns[0].Q<Button>("used-by-select-all"));
+            _columnNeeds[1] = MeasureNeed(_usingList, _usingHeader, _columns[1].Q<Button>("using-select-all"));
+            float[] widths = AssetUsageColumnWidths.Compute(_columnNeeds, available);
+            _columns[0].style.width = widths[0];
+            _columns[1].style.width = widths[1];
+        }
+
+        private float MeasureNeed(ListView list, Label header, Button? selectAll)
+        {
+            float need = Mathf.Max(MeasureText(header, header.text), selectAll != null ? MeasureText(selectAll, selectAll.text) : 0);
+            if (_probe != null && list.itemsSource is List<FileEntry> files && files.Count > 0)
+            {
+                float widest = 0;
+
+                // The longest few by character count; a proportional font can make a shorter string the wider one.
+                foreach (FileEntry file in files.OrderByDescending(f => f.DisplayPath.Length).Take(20))
+                {
+                    widest = Mathf.Max(widest, MeasureText(_probe, file.DisplayPath));
+                }
+
+                float scrollBar = list.Q<ScrollView>().verticalScroller.resolvedStyle.width;
+                if (float.IsNaN(scrollBar) || scrollBar <= 0)
+                {
+                    scrollBar = FallbackScrollBarWidth;
+                }
+
+                need = Mathf.Max(need, widest + scrollBar);
+            }
+
+            return need;
+        }
+
+        // The text width from the element's own style, plus its padding, border and margin.
+        private static float MeasureText(TextElement element, string text)
+        {
+            IResolvedStyle style = element.resolvedStyle;
+            float frame = style.paddingLeft + style.paddingRight + style.borderLeftWidth + style.borderRightWidth + style.marginLeft + style.marginRight;
+            float width = element.MeasureTextSize(text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
+            return Mathf.Ceil(width + (float.IsNaN(frame) ? 0 : frame));
         }
 
         private void ReplaceTarget(int index, Object? replacement)
