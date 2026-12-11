@@ -177,3 +177,9 @@ Found on the x64 school VM in #88 part 2: Unity runs elevated there and puts "Ad
 Asked how close the project is to a 1.0 release, the owner was shown a proposed list (roadmap milestone 7): installing works from the README (pull request #130), the seven open findings from #88's checks are fixed, #65's clean-project re-run passes, both packages move to 1.0.0 with a `v1.0.0` tag and GitHub release, and #12 closes. The proposal left OpenUPM out. The owner kept the list and added OpenUPM: both packages are published there from the `v1.0.0` tag, and the README's OpenUPM option gets its exact steps.
 
 Status: current. Source: the owner's answer in chat, 2026-12-11.
+
+## 2026-12-11: The tests move out of the released packages
+
+The owner asked for the release to ship without the tests. Of two ways offered, the owner chose moving them (suggested): both packages' `Tests` folders move into `Packages/com.toolbox.tests`, a third package that lives only in this repository and is never published. Every install route (Git URL, OpenUPM, folder copy) then gets no tests, with no release-time step. The other way, keeping the tests in the packages and stripping them when making the release tag, was turned down. The assembly names are unchanged, so the packages' `InternalsVisibleTo` grants still apply. Done in pull request #130, which also drops the Test Framework guard added earlier the same day, since the tests no longer ship.
+
+Status: current. Source: the owner's answer in chat, 2026-12-11.

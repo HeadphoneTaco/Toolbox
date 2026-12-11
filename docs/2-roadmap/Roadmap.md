@@ -80,8 +80,8 @@ owner approved this list on 2026-12-11 and added OpenUPM (Decisions.md, 2026-12-
 
 **Contains:**
 1. Installable from the README: pull request #130 (issue #129, branch `AjsAgent/feat-install-instructions`)
-   (Core declares its Input System and Unity UI dependencies; tests compile only with the Test Framework;
-   README install steps). Measured 2026-12-11: master installed from its git URL into an empty
+   (Core declares its Input System and Unity UI dependencies; the tests move out of both packages into
+   the unpublished `Packages/com.toolbox.tests`, owner's decision 2026-12-11; README install steps). Measured 2026-12-11: master installed from its git URL into an empty
    6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
 2. The open findings from #88's checks: #105, #106, #117, #118, #119, #120, and the wiki pages #116.
 3. #65: every manual check re-run in a clean project, with the shortcut table.
