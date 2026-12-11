@@ -17,8 +17,8 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
   project, Core fails with 147 compile errors, because its `package.json` does not list the Input System
   or Unity UI. Copying the folders fails with 4,338, because the tests then compile without the Test
   Framework. Both are fixed on branch `AjsAgent/feat-install-instructions`, with README install steps.
-- **Seven open findings:** #105, #106, #117 (built, pull request next), #118 (check drafted), #119, #120,
-  and the wiki pages #116, which wait for the owner's read and push.
+- **Six open findings:** #105, #106, #118 (check drafted), #119, #120, and the wiki pages #116, which
+  wait for the owner's read and push. #117 is done (#128, merged 2026-12-11 as c946ff62).
 - **#65, the full re-run in a clean project,** has not started. It is the largest piece left.
 - **No release exists yet:** both packages are at version 0.1.0, there are no Git tags or GitHub
   releases, and the whole changelog sits under Unreleased.
