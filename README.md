@@ -83,6 +83,10 @@ In the Package Manager, select **Toolbox Tools** and click **Remove**, then do t
 
 The [wiki](https://github.com/HeadphoneTaco/Toolbox/wiki) describes every tool and system: [Editor Tools](https://github.com/HeadphoneTaco/Toolbox/wiki/Editor-Tools) and [Runtime Systems](https://github.com/HeadphoneTaco/Toolbox/wiki/Runtime-Systems). What changed and when is in [CHANGELOG.md](CHANGELOG.md).
 
+## Tests
+
+The EditMode and PlayMode tests live in `Packages/com.toolbox.tests` in this repository, not in the two packages, so installing Toolbox never brings them in. Open this repository as a Unity project and use **Window > General > Test Runner** to run them.
+
 ## Credits
 
 [Coreutils](https://github.com/fantabulous-tech/coreutils) Rebuilding this from the ground up, updating the tools to work with Unity 6000.3

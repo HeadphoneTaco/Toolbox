@@ -1,9 +1,12 @@
 {
-  "name": "Toolbox.Core.Tests.Editor",
-  "rootNamespace": "Toolbox.Core.Tests.Editor",
+  "name": "Toolbox.Tools.Tests.Editor",
+  "rootNamespace": "Toolbox.Tools.Tests.Editor",
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
+    "Toolbox.Tools",
+    "Toolbox.Tools.Editor",
+    "Toolbox.Tools.Tests.PlayMode",
     "Toolbox.Core",
     "Toolbox.Core.Editor"
   ],
@@ -18,15 +21,8 @@
   ],
   "autoReferenced": false,
   "defineConstraints": [
-    "UNITY_INCLUDE_TESTS",
-    "TOOLBOX_TEST_FRAMEWORK"
+    "UNITY_INCLUDE_TESTS"
   ],
-  "versionDefines": [
-    {
-      "name": "com.unity.test-framework",
-      "expression": "1.1.0",
-      "define": "TOOLBOX_TEST_FRAMEWORK"
-    }
-  ],
+  "versionDefines": [],
   "noEngineReferences": false
 }
