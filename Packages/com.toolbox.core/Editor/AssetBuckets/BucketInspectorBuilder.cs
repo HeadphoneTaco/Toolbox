@@ -20,11 +20,14 @@ namespace Toolbox.Core.Editor
         public const string ScanningOffNote = "Note: The Asset Bucket Watcher is disabled in Edit > Project Settings > Toolbox, so automatic updating is disabled for all asset buckets.";
         public const string CollisionNote = "Asset name collision found. Assets are loaded from buckets by name, so all names should be unique.";
 
+        public const string NoFolderText = "(no folder)";
+        public const string NoFolderTooltip = "Drag a folder from the Project window onto this field.";
+
         public static string FolderOf(string? assetPath)
         {
             if (assetPath == null)
             {
-                return " <null> ";
+                return "";
             }
 
             int lastFolderIndex = assetPath.LastIndexOf('/');
@@ -33,7 +36,8 @@ namespace Toolbox.Core.Editor
                 return assetPath;
             }
 
-            return assetPath.Substring(0, lastFolderIndex).ReplaceRegex("^Assets/", "");
+            // The Assets root itself is dropped too, so an item directly in Assets shows no location rather than "Assets".
+            return assetPath.Substring(0, lastFolderIndex).ReplaceRegex("^Assets(/|$)", "");
         }
 
         /// <summary>Runs one change as a single undo step with the given name.</summary>
@@ -167,8 +171,7 @@ namespace Toolbox.Core.Editor
                         }
                     });
                     row.Add(field);
-                    string sourcePath = sources[index] ? AssetDatabase.GetAssetPath(sources[index]) : "";
-                    Label location = new Label(sources[index] ? FolderOf(sourcePath) : " <null> ");
+                    Label location = MakeLocationLabel(sources[index]);
                     location.style.flexGrow = 1;
                     row.Add(location);
                     row.Add(new Button(() =>
@@ -238,6 +241,20 @@ namespace Toolbox.Core.Editor
             });
 
             return root;
+        }
+
+        /// <summary>The text beside a Folder row's object field: the folder's location, or a dimmed hint when the row is empty.</summary>
+        internal static Label MakeLocationLabel(Object? source)
+        {
+            if (source)
+            {
+                return new Label(FolderOf(AssetDatabase.GetAssetPath(source))) { name = "FolderLocation" };
+            }
+
+            // A disabled label takes Unity's own greyed-out text colour, so no colour value is hand-picked.
+            Label empty = new Label(NoFolderText) { name = "FolderLocation", tooltip = NoFolderTooltip };
+            empty.SetEnabled(false);
+            return empty;
         }
 
         private static VisualElement MakeRow(BucketRow row)
