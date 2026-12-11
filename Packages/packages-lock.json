@@ -4,7 +4,10 @@
       "version": "file:com.toolbox.core",
       "depth": 0,
       "source": "embedded",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.inputsystem": "1.19.0",
+        "com.unity.ugui": "2.0.0"
+      }
     },
     "com.toolbox.tools": {
       "version": "file:com.toolbox.tools",
