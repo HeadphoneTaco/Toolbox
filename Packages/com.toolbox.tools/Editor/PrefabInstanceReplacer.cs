@@ -7,7 +7,7 @@ namespace Toolbox.Tools.Editor
 {
     /// <summary>
     /// Replaces (or appends a copy beside) scene objects with an instance of a prefab asset, keeping
-    /// local position, rotation, scale, parent and sibling order, as one undo step. Rebuilt from
+    /// local position, rotation, scale, icon, parent and sibling order, as one undo step. Rebuilt from
     /// CoreUtils ReplacePrefabInstance; takes the prefab and targets as arguments so it can be tested.
     /// </summary>
     public static class PrefabInstanceReplacer
@@ -124,6 +124,14 @@ namespace Toolbox.Tools.Editor
                 instance.transform.localPosition = go.transform.localPosition;
                 instance.transform.localRotation = go.transform.localRotation;
                 instance.transform.localScale = go.transform.localScale;
+
+                // Only the target's own icon; with none, the instance keeps the prefab's icon.
+                Texture2D? icon = EditorGUIUtility.GetIconForObject(go);
+                if (icon != null)
+                {
+                    EditorGUIUtility.SetIconForObject(instance, icon);
+                }
+
                 Undo.RegisterCreatedObjectUndo(instance, "Instantiated replacement prefab");
                 created.Add(instance);
                 replaced.Add(go);
