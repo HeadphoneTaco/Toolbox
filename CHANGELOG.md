@@ -8,6 +8,10 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - Starts this changelog, filled in from master's history and the merged pull requests.
 
+### 2026-12-11
+
+- Replace Prefab Instance now gives each new instance the replaced object's icon (the one set with the Inspector's icon button), so the icon survives the replace; Undo brings back the original with its icon and Redo gives the instance the icon again. An object with no icon leaves the instance with the prefab's own icon, only the object's own icon is copied (not its children's), and Append Prefab Instance is unchanged (#TBD, issue #117).
+
 ### 2026-12-10
 
 - Object Bookmarks scene rows now start with the scene name, for example `New Scene/BmParent/BmChild` (`Untitled/...` for a scene never saved). The scene's asset path is saved under a new `..._Item{n}_Scene` EditorPrefs key beside the existing ones; a bookmark with a scene is looked for only in that scene and turns grey when it isn't loaded, so the same path in two open scenes no longer picks the first scene's object. Older bookmarks without the key still load, show the path alone and are found in any loaded scene. Scene rows also get an arrow that opens their scene, as double-clicking the .unity file does (#127, issue #114).

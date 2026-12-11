@@ -254,6 +254,66 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual("C", parent.transform.GetChild(4).name);
         }
 
+        private static Texture2D GetTestIcon()
+        {
+            Texture2D? icon = EditorGUIUtility.IconContent("sv_icon_dot3_pix16_gizmo").image as Texture2D;
+            Assert.IsNotNull(icon, "built-in test icon not found");
+            return icon!;
+        }
+
+        [Test]
+        public void Replace_CopiesTheTargetsIconToTheInstance()
+        {
+            GameObject parent = Make("Parent");
+            GameObject target = Make("Target", parent.transform);
+            GameObject child = Make("TargetChild", target.transform);
+            Texture2D icon = GetTestIcon();
+            EditorGUIUtility.SetIconForObject(target, icon);
+
+            IReadOnlyList<GameObject> result = PrefabInstanceReplacer.Replace(_prefab, new[] { target }, true);
+
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(icon, EditorGUIUtility.GetIconForObject(result[0]));
+        }
+
+        [Test]
+        public void Replace_WithoutAnIcon_LeavesTheInstanceWithThePrefabsIcon()
+        {
+            GameObject target = Make("Target");
+            GameObject baseline = (GameObject)PrefabUtility.InstantiatePrefab(_prefab);
+            _made.Add(baseline);
+            Texture2D? expected = EditorGUIUtility.GetIconForObject(baseline);
+
+            IReadOnlyList<GameObject> result = PrefabInstanceReplacer.Replace(_prefab, new[] { target }, true);
+
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(expected, EditorGUIUtility.GetIconForObject(result[0]));
+        }
+
+        [Test]
+        public void Replace_UndoBringsBackTheOriginalWithItsIcon_RedoGivesTheInstanceTheIcon()
+        {
+            GameObject parent = Make("Parent");
+            GameObject target = Make("Target", parent.transform);
+            Texture2D icon = GetTestIcon();
+            EditorGUIUtility.SetIconForObject(target, icon);
+
+            PrefabInstanceReplacer.Replace(_prefab, new[] { target }, true);
+            Undo.PerformUndo();
+
+            Assert.AreEqual(1, parent.transform.childCount);
+            Transform restored = parent.transform.GetChild(0);
+            Assert.AreEqual("Target", restored.name);
+            Assert.AreEqual(icon, EditorGUIUtility.GetIconForObject(restored.gameObject));
+
+            Undo.PerformRedo();
+
+            Assert.AreEqual(1, parent.transform.childCount);
+            Transform again = parent.transform.GetChild(0);
+            Assert.AreEqual("TmpReplacement", again.name);
+            Assert.AreEqual(icon, EditorGUIUtility.GetIconForObject(again.gameObject));
+        }
+
         [Test]
         public void Replace_WithNoPrefab_ChangesNothing()
         {
