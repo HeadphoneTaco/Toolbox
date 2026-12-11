@@ -10,7 +10,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 ### 2026-12-11
 
-- Replace Prefab Instance now gives each new instance the replaced object's icon (the one set with the Inspector's icon button), so the icon survives the replace; Undo brings back the original with its icon and Redo gives the instance the icon again. An object with no icon leaves the instance with the prefab's own icon, only the object's own icon is copied (not its children's), and Append Prefab Instance is unchanged (#TBD, issue #117).
+- Replace Prefab Instance now gives each new instance the replaced object's icon (the one set with the Inspector's icon button), so the icon survives the replace; Undo brings back the original with its icon and Redo gives the instance the icon again. An object with no icon leaves the instance with the prefab's own icon, only the object's own icon is copied (not its children's), and Append Prefab Instance is unchanged (#128, issue #117).
 
 ### 2026-12-10
 
