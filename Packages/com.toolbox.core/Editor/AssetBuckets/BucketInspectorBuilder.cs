@@ -36,7 +36,8 @@ namespace Toolbox.Core.Editor
                 return assetPath;
             }
 
-            return assetPath.Substring(0, lastFolderIndex).ReplaceRegex("^Assets/", "");
+            // The Assets root itself is dropped too, so an item directly in Assets shows no location rather than "Assets".
+            return assetPath.Substring(0, lastFolderIndex).ReplaceRegex("^Assets(/|$)", "");
         }
 
         /// <summary>Runs one change as a single undo step with the given name.</summary>

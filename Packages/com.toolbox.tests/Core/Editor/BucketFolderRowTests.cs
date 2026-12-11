@@ -82,6 +82,17 @@ namespace Toolbox.Core.Tests.Editor
             Assert.AreEqual("", Core.Editor.BucketInspectorBuilder.FolderOf(null));
         }
 
+        [TestCase("Assets/NoFolderCheck", "")]
+        [TestCase("Assets/Text.txt", "")]
+        [TestCase("Assets/Sub/NoFolderCheck", "Sub")]
+        [TestCase("Assets/Sub/Deeper/Text.txt", "Sub/Deeper")]
+        [TestCase("Assets/AssetsLike/Text.txt", "AssetsLike")]
+        [TestCase("Packages/com.example/Text.txt", "Packages/com.example")]
+        public void FolderOfDropsTheAssetsRoot(string path, string expected)
+        {
+            Assert.AreEqual(expected, Core.Editor.BucketInspectorBuilder.FolderOf(path));
+        }
+
         [Test]
         public void FilledRowShowsTheFolderLocationWithNoHint()
         {
