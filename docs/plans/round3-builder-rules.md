@@ -13,7 +13,7 @@
 - Fix the bugs the issue lists, each with a regression test.
 
 ## Tests
-- New tests go in `Packages/com.toolbox.tests` (`Core/Editor`, `Core/Runtime`, `Tools/Editor`, `Tools/Runtime`), never inside `com.toolbox.core` or `com.toolbox.tools`: the released packages carry no tests (owner, 2026-12-11; applies once pull request #130 is merged, before that the old `Packages/*/Tests` folders are on master).
+- New tests go in `Packages/com.toolbox.tests` (`Core/Editor`, `Core/Runtime`, `Tools/Editor`, `Tools/Runtime`), never inside `com.toolbox.core` or `com.toolbox.tools`: the released packages carry no tests (owner, 2026-12-11; on master since pull request #130, cd8f6e9b).
 - Run from your own worktree path only, never `C:\GitHub\Toolbox` (the owner's editor is open there).
 - `unity test <your worktree path> --mode EditMode -o <dir>/e1.xml`, again as e2.xml; `--mode PlayMode` as p1.xml and p2.xml. Each run takes minutes: run it in the background with a Bash timeout of at most 60000 ms and read the result when notified. Never loop with `sleep`.
 - Quote the `total= passed= failed=` line of each XML and the count of `error CS` lines in the logs. Expected baseline on master: EditMode 481 passed of 482 (1 skipped dropdown test), PlayMode 63 of 63, plus your new tests.

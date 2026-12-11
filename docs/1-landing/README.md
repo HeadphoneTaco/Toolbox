@@ -11,7 +11,7 @@ pull request.
 |---|---|---|
 | Core package | `Packages/com.toolbox.core` | Runtime systems (events, variables, buckets, singletons, waits, UI bindings, lifecycle components) and their editor support |
 | Tools package | `Packages/com.toolbox.tools` | Editor windows and commands under Tools > Toolbox; depends on Core |
-| Tests | `Packages/com.toolbox.tests/Core/{Editor,Runtime}`, `Packages/com.toolbox.tests/Tools/{Editor,Runtime}` | EditMode and PlayMode suites, run twice before every pull request; a development-only package, never published (moved out of the two packages by pull request #130; until it merges, master still has `Packages/*/Tests`) |
+| Tests | `Packages/com.toolbox.tests/Core/{Editor,Runtime}`, `Packages/com.toolbox.tests/Tools/{Editor,Runtime}` | EditMode and PlayMode suites, run twice before every pull request; a development-only package, never published (moved out of the two packages by pull request #130, 2026-12-11) |
 | CoreUtils source | `coreutils-COPY/` (untracked, main folder only) | The original being ported, read-only reference |
 | Unity project | `Assets/`, `ProjectSettings/` | The host project the packages are developed in |
 | Notes and plans | branch `AjsAgent/foundation-plan`, worktree `.claude/worktrees/plan-docs` | Everything under `docs/` |

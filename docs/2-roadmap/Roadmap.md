@@ -79,7 +79,7 @@ project from the README, by Git or from OpenUPM, and everything they get has pas
 owner approved this list on 2026-12-11 and added OpenUPM (Decisions.md, 2026-12-11).
 
 **Contains:**
-1. Installable from the README: pull request #130 (issue #129, branch `AjsAgent/feat-install-instructions`)
+1. Done 2026-12-11 (merged as cd8f6e9b). Installable from the README: pull request #130 (issue #129, branch `AjsAgent/feat-install-instructions`)
    (Core declares its Input System and Unity UI dependencies; the tests move out of both packages into
    the unpublished `Packages/com.toolbox.tests`, owner's decision 2026-12-11; README install steps). Measured 2026-12-11: master installed from its git URL into an empty
    6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
