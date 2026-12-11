@@ -72,10 +72,25 @@ with shortcuts checked in a clean project), #66 (Console warnings), #67 (scene n
 menu items), #68 to #74 (menu wording), and the parity parent #12, which closes last.
 **Acceptance:** each issue closed with evidence, and #65's full re-run passes in a clean project.
 
-## Milestone 7: Installable release (no issues yet)
+## Milestone 7: Release 1.0 (proposed 2026-12-11, not yet approved by the owner)
 
-The top-level `README.md` lists four ways to install the packages (OpenUPM, the Package Manager window,
-editing `manifest.json`, copying the folder), all marked "UNDER CONSTRUCTION".
+Release 1.0 means someone outside this repository can install both packages into an empty Unity 6000.3
+project from the README, and everything they get has passed its checks. This list is a proposal
+written on 2026-12-11; the owner confirms or changes it.
 
-**Contains:** TODO. No issue exists, and what this milestone needs has not been decided.
-**Acceptance:** TODO, for the same reason.
+**Contains:**
+1. Installable from the README: the install pull request for branch `AjsAgent/feat-install-instructions`
+   (Core declares its Input System and Unity UI dependencies; tests compile only with the Test Framework;
+   README install steps). Measured 2026-12-11: master installed from its git URL into an empty
+   6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
+2. The open findings from #88's checks: #105, #106, #117, #118, #119, #120, and the wiki pages #116.
+3. #65: every manual check re-run in a clean project, with the shortcut table.
+4. Release mechanics: both `package.json` files at 1.0.0 (Tools' dependency on Core raised to match),
+   `CHANGELOG.md`'s Unreleased section renamed 1.0.0, a `v1.0.0` Git tag and a GitHub release, and the
+   README's `#v1.0.0` pin example.
+5. The parity parent #12 closes.
+
+Publishing on OpenUPM is not part of 1.0 in this proposal.
+
+**Acceptance:** every item above closed with evidence, and a final install of the `v1.0.0` tag into an
+empty project compiles with 0 errors and 0 warnings.

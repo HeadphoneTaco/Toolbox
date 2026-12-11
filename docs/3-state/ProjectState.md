@@ -1,5 +1,32 @@
 # Project state
 
+## Update, 2026-12-11: how close Release 1.0 is
+
+Measured from GitHub's issue list and `master` at `82c5064f`.
+
+| Milestone | Closed | Status |
+|---|---|---|
+| 1. Foundation | 6 of 6 | Done |
+| 2 to 5. Parity rounds 1 to 4 | 34 of 34 (GitHub milestones: 3, 16, 13, 2) | Done, checked on the ARM64 PC and the x64 VM (#88, closed 2026-12-07) |
+| 6. Follow-ups and final re-check | 10 of 12 | #64 and #66 to #74 closed; #65 (clean-project re-run) and the parent #12 open |
+| 7. Release 1.0 | proposed 2026-12-11 in the roadmap | Not started apart from the install fix |
+
+**Every CoreUtils feature is rebuilt and merged.** What stands between master and a 1.0 release:
+
+- **Installing is broken on master.** Installed from its git URL into an empty Unity 6000.3.15f1
+  project, Core fails with 147 compile errors, because its `package.json` does not list the Input System
+  or Unity UI. Copying the folders fails with 4,338, because the tests then compile without the Test
+  Framework. Both are fixed on branch `AjsAgent/feat-install-instructions`, with README install steps.
+- **Seven open findings:** #105, #106, #117 (built, pull request next), #118 (check drafted), #119, #120,
+  and the wiki pages #116, which wait for the owner's read and push.
+- **#65, the full re-run in a clean project,** has not started. It is the largest piece left.
+- **No release exists yet:** both packages are at version 0.1.0, there are no Git tags or GitHub
+  releases, and the whole changelog sits under Unreleased.
+
+The 2026-12-03 measurement below is kept for its history.
+
+## 2026-12-03
+
 Measured on 2026-12-03 against [the roadmap](../2-roadmap/Roadmap.md), from GitHub's issue list and
 `master` at `b7121077`.
 
