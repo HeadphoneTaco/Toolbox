@@ -3,5 +3,9 @@
   "displayName": "Toolbox Core",
   "version": "0.1.0",
   "unity": "6000.3",
-  "description": "Toolbox Core package for the Toolbox project."
+  "description": "Toolbox Core package for the Toolbox project.",
+  "dependencies": {
+    "com.unity.inputsystem": "1.19.0",
+    "com.unity.ugui": "2.0.0"
+  }
 }

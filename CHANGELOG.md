@@ -11,6 +11,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 ### 2026-12-11
 
 - Replace Prefab Instance now gives each new instance the replaced object's icon (the one set with the Inspector's icon button), so the icon survives the replace; Undo brings back the original with its icon and Redo gives the instance the icon again. An object with no icon leaves the instance with the prefab's own icon, only the object's own icon is copied (not its children's), and Append Prefab Instance is unchanged (#128, issue #117).
+- The packages now install into an empty Unity 6000.3 project. Toolbox Core declares the two Unity packages it needs (`com.unity.inputsystem` 1.19.0 and `com.unity.ugui` 2.0.0); without them a git install stopped with 147 compile errors. The tests move out of both packages into `Packages/com.toolbox.tests`, a development-only package that is never published, so no install brings them in; copying the two package folders into a project without the Test Framework used to fail with 4,338 errors from them. The README gets requirements and step-by-step install instructions for the Package Manager window, `manifest.json` and a folder copy (#130, issue #129).
 
 ### 2026-12-10
 
