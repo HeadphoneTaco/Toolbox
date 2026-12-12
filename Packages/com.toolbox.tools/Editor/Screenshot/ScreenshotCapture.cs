@@ -120,22 +120,27 @@ namespace Toolbox.Tools.Editor
             return name.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? name : name + ".png";
         }
 
+        private static string Join(string folder, string fileName)
+        {
+            return Path.Combine(folder, fileName).Replace('\\', '/');
+        }
+
         /// <summary>Picks a path in the folder that does not overwrite an existing file (adds _1, _2, ...).</summary>
         public static string UniquePath(string folder, string fileName)
         {
-            string path = Path.Combine(folder, fileName);
+            string path = Join(folder, fileName);
             string stem = Path.GetFileNameWithoutExtension(fileName);
             int n = 1;
             while (File.Exists(path))
             {
-                path = Path.Combine(folder, $"{stem}_{n}.png");
+                path = Join(folder, $"{stem}_{n}.png");
                 n++;
             }
 
             return path;
         }
 
-        /// <summary>Renders and saves a PNG. Creates the folder when missing. Returns the saved path.</summary>
+        /// <summary>Renders and saves a PNG. Creates the folder when missing. Returns the saved path, forward slashes only.</summary>
         public static string TakeAndSave(Camera camera, ScreenshotOptions options, DateTime now)
         {
             if (string.IsNullOrWhiteSpace(options.Folder))

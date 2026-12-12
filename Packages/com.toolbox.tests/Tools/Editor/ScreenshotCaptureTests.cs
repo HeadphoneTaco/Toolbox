@@ -192,6 +192,50 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void TakeAndSave_FolderInsideProject_ReturnsNoBackslash()
+        {
+            string folder = "Assets/ShotSlashTest_" + Guid.NewGuid().ToString("N");
+            try
+            {
+                ScreenshotOptions o = Options(8, 8, 1);
+                o.Folder = folder;
+                DateTime t = new DateTime(2026, 1, 2, 3, 4, 5);
+                string first = ScreenshotCapture.TakeAndSave(_camera!, o, t);
+                string second = ScreenshotCapture.TakeAndSave(_camera!, o, t);
+                StringAssert.StartsWith(folder + "/", first);
+                StringAssert.EndsWith("_1.png", second);
+                Assert.IsFalse(first.Contains("\\"), first);
+                Assert.IsFalse(second.Contains("\\"), second);
+            }
+            finally
+            {
+                if (Directory.Exists(folder))
+                {
+                    Directory.Delete(folder, true);
+                }
+
+                if (File.Exists(folder + ".meta"))
+                {
+                    File.Delete(folder + ".meta");
+                }
+            }
+        }
+
+        [Test]
+        public void TakeAndSave_FullPathOutsideProject_ReturnsNoBackslash()
+        {
+            ScreenshotOptions o = Options(8, 8, 1);
+            o.Folder = _folder.Replace('\\', '/');
+            DateTime t = new DateTime(2026, 1, 2, 3, 4, 5);
+            string first = ScreenshotCapture.TakeAndSave(_camera!, o, t);
+            string second = ScreenshotCapture.TakeAndSave(_camera!, o, t);
+            Assert.IsFalse(first.Contains("\\"), first);
+            Assert.IsFalse(second.Contains("\\"), second);
+            StringAssert.EndsWith("_1.png", second);
+            Assert.IsTrue(File.Exists(second));
+        }
+
+        [Test]
         public void TakeAndSave_EmptyFolderThrowsInsteadOfWritingToRoot()
         {
             Assert.Throws<ArgumentException>(() => ScreenshotCapture.TakeAndSave(_camera!, Options(8, 8, 1), DateTime.Now));
