@@ -8,6 +8,10 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 - Starts this changelog, filled in from master's history and the merged pull requests.
 
+### 2026-12-12
+
+- Asset Resaver no longer saves an open scene after Don't Save: when `.unity` is not skipped and an open scene in the resave list still has unsaved changes after Unity's save prompt (Unity returns true for both Save and Don't Save), that scene is skipped, left open and still unsaved, and the summary line counts it, for example `..., 0 scenes resaved, 1 scene skipped because its changes were not saved.` (`2 scenes skipped because their changes were not saved.` for two); open scenes without changes, scenes that are not open and Cancel behave as before (#TBD, issue #135).
+
 ### 2026-12-11
 
 - Replace Prefab Instance now gives each new instance the replaced object's icon (the one set with the Inspector's icon button), so the icon survives the replace; Undo brings back the original with its icon and Redo gives the instance the icon again. An object with no icon leaves the instance with the prefab's own icon, only the object's own icon is copied (not its children's), and Append Prefab Instance is unchanged (#128, issue #117).

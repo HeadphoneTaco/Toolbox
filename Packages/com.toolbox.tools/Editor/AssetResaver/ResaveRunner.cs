@@ -21,6 +21,7 @@ namespace Toolbox.Tools.Editor.AssetResaver
         public bool Cancelled { get; internal set; }
         public int ScenesResaved { get; internal set; }
         public int ScenesSkippedByPrompt { get; internal set; }
+        public int ScenesSkippedUnsaved { get; internal set; }
 
         public override string ToString()
         {
@@ -30,7 +31,9 @@ namespace Toolbox.Tools.Editor.AssetResaver
                    + $"{ScenesResaved} {(ScenesResaved == 1 ? "scene" : "scenes")} resaved"
                    + (ScenesSkippedByPrompt > 0
                        ? $", {ScenesSkippedByPrompt} {(ScenesSkippedByPrompt == 1 ? "scene" : "scenes")} skipped because the save prompt was cancelled."
-                       : ".");
+                       : ScenesSkippedUnsaved > 0
+                           ? $", {ScenesSkippedUnsaved} {(ScenesSkippedUnsaved == 1 ? "scene skipped because its changes were" : "scenes skipped because their changes were")} not saved."
+                           : ".");
         }
     }
 
@@ -145,7 +148,8 @@ namespace Toolbox.Tools.Editor.AssetResaver
         /// <summary>
         /// Resaves a scene file the way Unity wants: opened, marked dirty, saved, and closed again unless it was open
         /// already. Open scenes and the active scene are left as they were. The save prompt is asked once, before the first
-        /// scene; if it is cancelled, scenes are skipped and nothing unsaved is discarded.
+        /// scene; if it is cancelled, scenes are skipped and nothing unsaved is discarded. An open scene that is still
+        /// unsaved after the prompt (Don't Save) is skipped and counted, never saved.
         /// </summary>
         private void ResaveScene(string path)
         {
@@ -163,6 +167,13 @@ namespace Toolbox.Tools.Editor.AssetResaver
 
             Scene scene = SceneManager.GetSceneByPath(path);
             bool wasOpen = scene.IsValid() && scene.isLoaded;
+            if (wasOpen && scene.isDirty)
+            {
+                // The prompt returns true for Save and for Don't Save. Still dirty here means Don't Save: leave the scene alone.
+                Result.ScenesSkippedUnsaved++;
+                return;
+            }
+
             if (!wasOpen)
             {
                 scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
