@@ -148,7 +148,21 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual(expected[1], usingColumn.resolvedStyle.width, 1f);
             Assert.Less(usedBy.resolvedStyle.width, available / 2 - 50, "the short list no longer takes half the window");
 
-            // Narrow window: the column with the longer names gives way first; the other keeps its need.
+            // Narrower, but still more than twice the short list's need: the longer list gives way, the short one keeps its need.
+            _window.position = new Rect(100, 100, 450, 600);
+            for (int i = 0; i < 5; i++)
+            {
+                yield return null;
+            }
+
+            available = root.Q<VisualElement>("columns").resolvedStyle.width;
+            needs = _window.ColumnNeeds;
+            Assert.Less(available, needs[0] + needs[1], "the window is too narrow for both lists");
+            Assert.Greater(available, needs[0] * 2, "the short list still fits under half");
+            Assert.AreEqual(needs[0], usedBy.resolvedStyle.width, 1f, "the shorter list keeps its full need");
+            Assert.AreEqual(available - needs[0], usingColumn.resolvedStyle.width, 1.5f, "the longer list takes the whole shortfall");
+
+            // Narrower still, both lists need more than half: each gets half, and neither collapses.
             _window.position = new Rect(100, 100, 300, 600);
             for (int i = 0; i < 5; i++)
             {
@@ -156,15 +170,11 @@ namespace Toolbox.Tools.Tests.Editor
             }
 
             available = root.Q<VisualElement>("columns").resolvedStyle.width;
-            float narrowUsedBy = usedBy.resolvedStyle.width;
-            float narrowUsing = usingColumn.resolvedStyle.width;
             needs = _window.ColumnNeeds;
-            Assert.Less(available, needs[0] + needs[1]);
-            Assert.Greater(narrowUsedBy, 20);
-            Assert.Greater(narrowUsing, 20);
-            Assert.AreEqual(available, narrowUsedBy + narrowUsing, 1.5f);
-            Assert.AreEqual(needs[0], narrowUsedBy, 1f, "the shorter list keeps its full need");
-            Assert.Less(narrowUsing, needs[1]);
+            Assert.Less(available, needs[0] * 2, "both lists need more than half");
+            Assert.AreEqual(available / 2, usedBy.resolvedStyle.width, 1f);
+            Assert.AreEqual(available / 2, usingColumn.resolvedStyle.width, 1f);
+            Assert.Greater(usedBy.resolvedStyle.width, 20);
         }
     }
 }
