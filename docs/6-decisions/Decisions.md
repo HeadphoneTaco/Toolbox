@@ -183,3 +183,7 @@ Status: current. Source: the owner's answer in chat, 2026-12-11.
 The owner asked for the release to ship without the tests. Of two ways offered, the owner chose moving them (suggested): both packages' `Tests` folders move into `Packages/com.toolbox.tests`, a third package that lives only in this repository and is never published. Every install route (Git URL, OpenUPM, folder copy) then gets no tests, with no release-time step. The other way, keeping the tests in the packages and stripping them when making the release tag, was turned down. The assembly names are unchanged, so the packages' `InternalsVisibleTo` grants still apply. Done in pull request #130, which also drops the Test Framework guard added earlier the same day, since the tests no longer ship.
 
 Status: current. Source: the owner's answer in chat, 2026-12-11.
+
+## 2026-12-12: #135 is part of Release 1.0
+
+The owner added #135 (the Asset Resaver saves an open scene after the user chose Don't Save in Unity's prompt) to the Release 1.0 list. It was found while building #119 and parked in pull request #132; 1.0 now waits for it as for the other findings.
