@@ -254,6 +254,83 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
+        public void Run_DontSaveOnOpenDirtyScene_SkipsItAndLeavesTheFileUnchanged()
+        {
+            string openPath = MakeScene("Open");
+            byte[] bytesBefore = File.ReadAllBytes(openPath);
+            Scene open = EditorSceneManager.OpenScene(openPath, OpenSceneMode.Additive);
+            SceneManager.MoveGameObjectToScene(new UnityEngine.GameObject("Unsaved"), open);
+            EditorSceneManager.MarkSceneDirty(open);
+            FakePrompt prompt = new FakePrompt();
+            ResaveRunner runner = Runner(prompt);
+
+            Drive(runner.Run(new[] { openPath }));
+
+            Assert.That(prompt.Asked, Is.EqualTo(1));
+            Assert.That(File.ReadAllBytes(openPath), Is.EqualTo(bytesBefore), "Don't Save means the file is not written");
+            Assert.That(File.GetLastWriteTimeUtc(openPath), Is.EqualTo(OldTime));
+            Assert.That(open.isLoaded && open.isDirty, Is.True, "the scene stays open with its unsaved changes");
+            Assert.That(open.GetRootGameObjects().Select(o => o.name), Does.Contain("Unsaved"));
+            Assert.That(runner.Result.ScenesResaved, Is.EqualTo(0));
+            Assert.That(runner.Result.Resaved, Is.EqualTo(0));
+            Assert.That(runner.Result.ScenesSkippedUnsaved, Is.EqualTo(1));
+            StringAssert.EndsWith("0 scenes resaved, 1 scene skipped because its changes were not saved.", runner.Result.ToString());
+            EditorSceneManager.CloseScene(open, true);
+        }
+
+        [Test]
+        public void Run_DontSaveOnOpenDirtyScene_StillResavesASceneThatIsNotOpen()
+        {
+            string openPath = MakeScene("Open");
+            string otherPath = MakeScene("Other");
+            Scene open = EditorSceneManager.OpenScene(openPath, OpenSceneMode.Additive);
+            EditorSceneManager.MarkSceneDirty(open);
+            ResaveRunner runner = Runner(new FakePrompt());
+
+            Drive(runner.Run(new[] { openPath, otherPath }));
+
+            Assert.That(File.GetLastWriteTimeUtc(openPath), Is.EqualTo(OldTime));
+            Assert.That(File.GetLastWriteTimeUtc(otherPath), Is.GreaterThan(OldTime));
+            Assert.That(IsOpen(otherPath), Is.False);
+            Assert.That(runner.Result.ScenesResaved, Is.EqualTo(1));
+            StringAssert.EndsWith("1 scene resaved, 1 scene skipped because its changes were not saved.", runner.Result.ToString());
+            EditorSceneManager.CloseScene(open, true);
+        }
+
+        [Test]
+        public void Run_DontSaveOnTwoOpenDirtyScenes_SummaryIsPlural()
+        {
+            string a = MakeScene("A");
+            string b = MakeScene("B");
+            Scene sceneA = EditorSceneManager.OpenScene(a, OpenSceneMode.Additive);
+            Scene sceneB = EditorSceneManager.OpenScene(b, OpenSceneMode.Additive);
+            EditorSceneManager.MarkSceneDirty(sceneA);
+            EditorSceneManager.MarkSceneDirty(sceneB);
+            ResaveRunner runner = Runner(new FakePrompt());
+
+            Drive(runner.Run(new[] { a, b }));
+
+            Assert.That(runner.Result.ScenesSkippedUnsaved, Is.EqualTo(2));
+            StringAssert.EndsWith("0 scenes resaved, 2 scenes skipped because their changes were not saved.", runner.Result.ToString());
+            EditorSceneManager.CloseScene(sceneA, true);
+            EditorSceneManager.CloseScene(sceneB, true);
+        }
+
+        [Test]
+        public void Run_OpenSceneWithNoUnsavedChanges_IsStillResaved()
+        {
+            string path = MakeScene("A");
+            Scene open = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            ResaveRunner runner = Runner(new FakePrompt());
+
+            Drive(runner.Run(new[] { path }));
+
+            Assert.That(File.GetLastWriteTimeUtc(path), Is.GreaterThan(OldTime));
+            Assert.That(runner.Result.ScenesSkippedUnsaved, Is.EqualTo(0));
+            EditorSceneManager.CloseScene(open, true);
+        }
+
+        [Test]
         public void Run_CancelFromTheProgressBar_StopsBetweenScenesAndRestoresTheOpenScenes()
         {
             string openPath = MakeScene("Open");
