@@ -83,7 +83,7 @@ owner approved this list on 2026-12-11 and added OpenUPM (Decisions.md, 2026-12-
    (Core declares its Input System and Unity UI dependencies; the tests move out of both packages into
    the unpublished `Packages/com.toolbox.tests`, owner's decision 2026-12-11; README install steps). Measured 2026-12-11: master installed from its git URL into an empty
    6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
-2. The open findings from #88's checks: #105, #106, #117 (done, #128), #118, #119 (done, #132), #120 (done, #131), and the wiki pages #116.
+2. The open findings from #88's checks: #105, #106, #117 (done, #128), #118, #119 (done, #132), #120 (done, #131), and the wiki pages #116. Added 2026-12-12: #135 (Asset Resaver saves an open scene after Don't Save), found in #132; whether it must land before 1.0 is the owner's call.
 3. #65: every manual check re-run in a clean project, with the shortcut table.
 4. Release mechanics: both `package.json` files at 1.0.0 (Tools' dependency on Core raised to match),
    `CHANGELOG.md`'s Unreleased section renamed 1.0.0, a `v1.0.0` Git tag and a GitHub release, and the
