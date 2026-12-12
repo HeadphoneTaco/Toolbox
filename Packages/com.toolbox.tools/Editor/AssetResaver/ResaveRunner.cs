@@ -4,6 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using Toolbox.Core.Editor;
 using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 namespace Toolbox.Tools.Editor.AssetResaver
@@ -17,12 +19,18 @@ namespace Toolbox.Tools.Editor.AssetResaver
         public int SkippedNoAssets { get; internal set; }
         public int Inspected { get; internal set; }
         public bool Cancelled { get; internal set; }
+        public int ScenesResaved { get; internal set; }
+        public int ScenesSkippedByPrompt { get; internal set; }
 
         public override string ToString()
         {
             string state = Cancelled ? "cancelled" : "done";
             return $"Asset Resaver {state}: {Resaved} of {Total} files resaved, {SkippedNotEditable} not editable (skipped), "
-                   + $"{SkippedNoAssets} without loadable assets, {Inspected} shown in the Inspector first.";
+                   + $"{SkippedNoAssets} without loadable assets, {Inspected} shown in the Inspector first, "
+                   + $"{ScenesResaved} {(ScenesResaved == 1 ? "scene" : "scenes")} resaved"
+                   + (ScenesSkippedByPrompt > 0
+                       ? $", {ScenesSkippedByPrompt} {(ScenesSkippedByPrompt == 1 ? "scene" : "scenes")} skipped because the save prompt was cancelled."
+                       : ".");
         }
     }
 
@@ -36,13 +44,18 @@ namespace Toolbox.Tools.Editor.AssetResaver
         private readonly IResaveFileOps _fileOps;
         private readonly Action<int, int, string>? _onProgress;
         private readonly InspectorNeeds _inspectorNeeds;
+        private readonly IScenePrompt _prompt;
+        private bool _promptAsked;
+        private bool _promptCancelled;
 
         /// <param name="onProgress">
         /// Called with (index, total, text). It may throw <see cref="ProgressBar.UserCancelledException"/> to cancel, which
         /// is what the Cancel button of the core progress bar does.
         /// </param>
-        public ResaveRunner(ResaveOptions options, IResaveFileOps fileOps, Action<int, int, string>? onProgress)
+        public ResaveRunner(ResaveOptions options, IResaveFileOps fileOps, Action<int, int, string>? onProgress,
+            IScenePrompt? prompt = null)
         {
+            _prompt = prompt ?? new UnityScenePrompt();
             _options = options;
             _fileOps = fileOps;
             _onProgress = onProgress;
@@ -70,6 +83,12 @@ namespace Toolbox.Tools.Editor.AssetResaver
                     if (!_fileOps.MakeEditable(path))
                     {
                         Result.SkippedNotEditable++;
+                        continue;
+                    }
+
+                    if (path.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
+                    {
+                        ResaveScene(path);
                         continue;
                     }
 
@@ -120,6 +139,54 @@ namespace Toolbox.Tools.Editor.AssetResaver
                 AssetDatabase.Refresh(ImportAssetOptions.Default);
                 Selection.objects = originalSelection;
                 EditorApplication.UnlockReloadAssemblies();
+            }
+        }
+
+        /// <summary>
+        /// Resaves a scene file the way Unity wants: opened, marked dirty, saved, and closed again unless it was open
+        /// already. Open scenes and the active scene are left as they were. The save prompt is asked once, before the first
+        /// scene; if it is cancelled, scenes are skipped and nothing unsaved is discarded.
+        /// </summary>
+        private void ResaveScene(string path)
+        {
+            if (!_promptAsked)
+            {
+                _promptAsked = true;
+                _promptCancelled = !_prompt.SaveModifiedScenes();
+            }
+
+            if (_promptCancelled)
+            {
+                Result.ScenesSkippedByPrompt++;
+                return;
+            }
+
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool wasOpen = scene.IsValid() && scene.isLoaded;
+            if (!wasOpen)
+            {
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            }
+
+            try
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (EditorSceneManager.SaveScene(scene))
+                {
+                    Result.Resaved++;
+                    Result.ScenesResaved++;
+                }
+                else
+                {
+                    Result.SkippedNotEditable++;
+                }
+            }
+            finally
+            {
+                if (!wasOpen)
+                {
+                    EditorSceneManager.CloseScene(scene, true);
+                }
             }
         }
 
