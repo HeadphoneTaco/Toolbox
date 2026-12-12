@@ -2,14 +2,19 @@
 
 What changed in this repo, newest first. One line per change: plain words first, exact detail after.
 
-There are no tagged releases yet, so everything sits under Unreleased, grouped by the day it reached master. Each line names the pull request that brought it in.
+Each release has its own heading with its release date. Changes not yet released sit under Unreleased. Entries are grouped by the day they reached master, and each line names the pull request that brought it in.
 
 ## Unreleased
+
+Nothing yet.
+
+## 1.0.0 (2026-12-12)
 
 - Starts this changelog, filled in from master's history and the merged pull requests.
 
 ### 2026-12-12
 
+- Version 1.0.0: both packages' package.json files at 1.0.0, Toolbox Tools now depends on Toolbox Core 1.0.0, and the README shows how to stay on the v1.0.0 release (#138, issue #137).
 - Asset Resaver no longer saves an open scene after Don't Save: when `.unity` is not skipped and an open scene in the resave list still has unsaved changes after Unity's save prompt (Unity returns true for both Save and Don't Save), that scene is skipped, left open and still unsaved, and the summary line counts it, for example `..., 0 scenes resaved, 1 scene skipped because its changes were not saved.` (`2 scenes skipped because their changes were not saved.` for two); open scenes without changes, scenes that are not open and Cancel behave as before (#136, issue #135).
 
 ### 2026-12-11
