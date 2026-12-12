@@ -69,7 +69,24 @@ Toolbox is not published on [OpenUPM](https://openupm.com) yet.
 
 ### Choosing a version
 
-The URLs above follow the newest commit on `master`. Unity records the exact commit in `Packages/packages-lock.json`, so your project keeps that version until you update it: select the package in the Package Manager and click **Update**, or install from the same URL again. Releases will get Git tags; once one exists, add `#` and the tag to the end of both URLs to stay on that release.
+The URLs above follow the newest commit on `master`. Unity records the exact commit in `Packages/packages-lock.json`, so your project keeps that version until you update it: select the package in the Package Manager and click **Update**, or install from the same URL again. Each release has a Git tag; the first is `v1.0.0`. To stay on a release, add `#` and the tag to the end of both URLs. Install Toolbox Core first, then Toolbox Tools, as in the options above.
+
+In the Package Manager's **Install package from git URL** box, use these two URLs, one after the other:
+
+```text
+https://github.com/HeadphoneTaco/Toolbox.git?path=Packages/com.toolbox.core#v1.0.0
+```
+
+```text
+https://github.com/HeadphoneTaco/Toolbox.git?path=Packages/com.toolbox.tools#v1.0.0
+```
+
+In `manifest.json`, the two lines become:
+
+```json
+"com.toolbox.core": "https://github.com/HeadphoneTaco/Toolbox.git?path=Packages/com.toolbox.core#v1.0.0",
+"com.toolbox.tools": "https://github.com/HeadphoneTaco/Toolbox.git?path=Packages/com.toolbox.tools#v1.0.0",
+```
 
 ### After installing: turn on the Input System
 

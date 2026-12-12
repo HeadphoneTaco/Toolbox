@@ -1,12 +1,12 @@
 {
   "name": "com.toolbox.tests",
   "displayName": "Toolbox Tests",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "unity": "6000.3",
   "description": "EditMode and PlayMode tests for Toolbox Core and Toolbox Tools. Development only: it lives in the Toolbox repository and is never published.",
   "dependencies": {
-    "com.toolbox.core": "0.1.0",
-    "com.toolbox.tools": "0.1.0",
+    "com.toolbox.core": "1.0.0",
+    "com.toolbox.tools": "1.0.0",
     "com.unity.test-framework": "1.6.0"
   }
 }
