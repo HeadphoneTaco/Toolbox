@@ -191,3 +191,7 @@ The owner added #135 (the Asset Resaver saves an open scene after the user chose
 ## 2026-12-12: Asset Usages, the longer list gives way first
 
 Issue #106 said that when the Asset Usages window is too narrow for both lists, both shrink in proportion to their needs. In the manual check of pull request #134 the owner saw the short "Referenced by" list cut along with the long "Referencing" list and chose instead: the list with the longer names shrinks first and the other keeps its full width; once both are the same width, they shrink together. This applies to whichever side is longer, not always the right. Pull request #134 changes the rule before it merges.
+
+## 2026-12-12: #65's full re-run dropped from Release 1.0
+
+The owner closed #65 ("close #65, I've been doing manual checks for the past two weeks"). This reverses the 2026-12-11 release list, which had #65 as item 3. The owner ran every pull request's manual check over the past two weeks, so a separate start-to-finish re-run is not needed. Not done as a result: the shortcut table checked in a clean project with only the two Toolbox packages, and the round 2 items listed as unverified in ProjectState.md. A shortcut clash found later gets its own issue. #65 was closed as not planned, with a comment saying so.

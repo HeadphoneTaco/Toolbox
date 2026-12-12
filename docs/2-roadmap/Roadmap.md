@@ -70,7 +70,7 @@ once the rebuild is complete.
 **Contains:** #64 (drag a folder onto the screenshot Save Folder field), #65 (re-run every manual check,
 with shortcuts checked in a clean project), #66 (Console warnings), #67 (scene names in the lighting
 menu items), #68 to #74 (menu wording), and the parity parent #12, which closes last.
-**Acceptance:** each issue closed with evidence, and #65's full re-run passes in a clean project.
+**Acceptance:** each issue closed with evidence. #65's full re-run was dropped by the owner on 2026-12-12 (Decisions.md).
 
 ## Milestone 7: Release 1.0 (owner approved 2026-12-11, with OpenUPM added)
 
@@ -84,7 +84,7 @@ owner approved this list on 2026-12-11 and added OpenUPM (Decisions.md, 2026-12-
    the unpublished `Packages/com.toolbox.tests`, owner's decision 2026-12-11; README install steps). Measured 2026-12-11: master installed from its git URL into an empty
    6000.3.15f1 project fails with 147 compile errors; the branch installs with 0.
 2. The open findings from #88's checks: #105 (done, #133), #106 (done, #134), #117 (done, #128), #118, #119 (done, #132), #120 (done, #131), and the wiki pages #116. Added 2026-12-12 with the owner's yes: #135 (Asset Resaver saves an open scene after Don't Save), found in #132.
-3. #65: every manual check re-run in a clean project, with the shortcut table.
+3. Closed 2026-12-12 by the owner's decision: #65 (every manual check re-run in a clean project, with the shortcut table). The owner ran the manual checks on every pull request for the past two weeks; the clean-project shortcut table was not done (Decisions.md, 2026-12-12).
 4. Release mechanics: both `package.json` files at 1.0.0 (Tools' dependency on Core raised to match),
    `CHANGELOG.md`'s Unreleased section renamed 1.0.0, a `v1.0.0` Git tag and a GitHub release, and the
    README's `#v1.0.0` pin example.

@@ -8,7 +8,7 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
 |---|---|---|
 | 1. Foundation | 6 of 6 | Done |
 | 2 to 5. Parity rounds 1 to 4 | 34 of 34 (GitHub milestones: 3, 16, 13, 2) | Done, checked on the ARM64 PC and the x64 VM (#88, closed 2026-12-07) |
-| 6. Follow-ups and final re-check | 10 of 12 | #64 and #66 to #74 closed; #65 (clean-project re-run) and the parent #12 open |
+| 6. Follow-ups and final re-check | 11 of 12 | #64 to #74 closed (#65 closed 2026-12-12 by the owner's decision, without the clean-project re-run); the parent #12 open |
 | 7. Release 1.0 | list approved by the owner 2026-12-11, OpenUPM added | Install fix merged (#130, cd8f6e9b); #120 done (#131, 1f73a27c); #119 done (#132, 61d75920); #105 done (#133, 7b8b158f); #106 done (#134, b410c13e); #135 done (#136, f453cffd) |
 
 **Every CoreUtils feature is rebuilt and merged.** What stands between master and a 1.0 release:
@@ -16,9 +16,8 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
 - **Installing works since #130 (merged 2026-12-11 as cd8f6e9b).** Before it, master installed from
   its git URL into an empty Unity 6000.3.15f1 project failed with 147 compile errors, and the folder
   copy with 4,338. The tests now live in `Packages/com.toolbox.tests`, which is never published.
-- **Six open findings:** #105, #106, #118 (check drafted), #119, #120, and the wiki pages #116, which
-  wait for the owner's read and push. #117 is done (#128, merged 2026-12-11 as c946ff62).
-- **#65, the full re-run in a clean project,** has not started. It is the largest piece left.
+- **Two open findings (2026-12-12):** #118 (rewritten check posted, waiting for the owner's check on master) and the wiki pages #116, which wait for the owner's read and push. Done: #105 (#133), #106 (#134), #117 (#128), #119 (#132), #120 (#131), #135 (#136).
+- **#65 closed 2026-12-12 by the owner:** the manual checks were run on every pull request for two weeks, so no separate full re-run. The clean-project shortcut table was not done.
 - **No release exists yet:** both packages are at version 0.1.0, there are no Git tags or GitHub
   releases, and the whole changelog sits under Unreleased.
 - **Not on OpenUPM:** publishing there is part of 1.0 (owner, 2026-12-11), from the `v1.0.0` tag.
@@ -59,7 +58,7 @@ loader must catch it per variable (see [game variables](../4-systems/game-variab
 
 ## Milestone 6: Follow-ups and final re-check
 
-All open: #64, #65, #66, #67, #68 to #74, and the parent #12. #66 has a full list of 18 compile
+Superseded by the table at the top: as of 2026-12-12 only the parent #12 is open. #66 has a full list of 18 compile
 warnings in its comments.
 
 ## Outside the roadmap's count
@@ -73,7 +72,7 @@ warnings in its comments.
 run during review, on the ARM64 machine, in the development project rather than a clean one.** Shortcut clashes were never checked in a clean
 project, and several things are listed as unverified: a real `.cs` import through the asset change hub
 (#13), a real application quit (#19), and the sound helpers `PlayOneShot` and `StopOneShot` (#15).
-#65 exists to close that gap, and it stays open until the very end.
+#65 was meant to close that gap; the owner closed it on 2026-12-12 without the clean-project pass, so those items stay unverified.
 
 ## Cross-cutting issues that belong to no milestone
 
