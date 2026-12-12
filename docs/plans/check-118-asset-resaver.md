@@ -186,6 +186,10 @@ An unknown extension such as `.xyz` loads nothing and logs no error, so the help
 
 The four helper files above are created by hand in step 1, at the paths given with each one. The check runs on `master`; it is not tied to a pull request.
 
+If **Log asset imports** is on (Edit > Project Settings > Toolbox, under This machine only; off by default), an extra `Asset changes: ...` line follows each resave. That line comes from Toolbox's import log, not from the Asset Resaver, so the steps below name only the Asset Resaver line.
+
+Updated 2026-12-12: since #132 (merged 2026-12-11) every Asset Resaver line ends with a scene count, so each expected line below ends `, 0 scenes resaved.` All three were measured again on master (see Measured).
+
 0. Switch to master.
 
    a. This check runs on `master`. In the project folder (the folder that holds `Assets`, `Packages` and `ProjectSettings`), run `git switch master`, then `git pull`.
@@ -228,9 +232,9 @@ The four helper files above are created by hand in step 1, at the paths given wi
 
    d. Expect a pop-up titled "Asset Resaver" showing asset names such as `Assets/ManualChecks/ResaverSample/Many017.mat / Many017`, which then closes.
 
-   e. Expect one new Console line from the resave: `Asset Resaver done: 413 of 414 files resaved, 0 not editable (skipped), 1 without loadable assets, 407 shown in the Inspector first.`
+   e. Expect one new Console line from the resave: `Asset Resaver done: 413 of 414 files resaved, 0 not editable (skipped), 1 without loadable assets, 407 shown in the Inspector first, 0 scenes resaved.`
 
-   f. Read the numbers against the folder. The 414 is every file under `ResaverSample` and its sub-folders (`Inner` and `Inner/Deeper` included) except the three files in `Skipped`: a `.unity`, a `.shader` and a `.cs`, which are on the default Skipped extensions list. The folder holds 417 files, and the three skipped ones are not counted anywhere in the line. The 1 without loadable assets is `Unknown.xyz`, which Unity loads nothing from, so it is also not among the 413 resaved. The 407 shown in the Inspector first are the 405 materials, the material inside `Holder`, and `Inspected` (its type has a custom Inspector). `Plain` (no custom Inspector), `Clip` and `Bouncy` (types in `UnityEngine`, an ignored namespace) and `ResaverPrefab` (only built-in components, also in `UnityEngine`) are resaved but not counted there.
+   f. Read the numbers against the folder. The 414 is every file under `ResaverSample` and its sub-folders (`Inner` and `Inner/Deeper` included) except the three files in `Skipped`: a `.unity`, a `.shader` and a `.cs`, which are on the default Skipped extensions list. The folder holds 417 files, and the three skipped ones are not counted anywhere in the line; the `0 scenes resaved` at the end is 0 because `.unity` is skipped. The 1 without loadable assets is `Unknown.xyz`, which Unity loads nothing from, so it is also not among the 413 resaved. The 407 shown in the Inspector first are the 405 materials, the material inside `Holder`, and `Inspected` (its type has a custom Inspector). `Plain` (no custom Inspector), `Clip` and `Bouncy` (types in `UnityEngine`, an ignored namespace) and `ResaverPrefab` (only built-in components, also in `UnityEngine`) are resaved but not counted there.
 
    g. Expect the ResaverSample folder to be selected again in the Project window.
 
@@ -248,7 +252,7 @@ The four helper files above are created by hand in step 1, at the paths given wi
 
    a. Choose **Tools > Manual Checks > Make Two Read-only**. Expect the Console line `Two.mat is read-only`.
 
-   b. In the Project window, select the material `Two`. In the Asset Resaver window, with **Resave Selection** chosen, click **Resave**. Expect the Console line `Asset Resaver done: 0 of 1 files resaved, 1 not editable (skipped), 0 without loadable assets, 0 shown in the Inspector first.` and no error.
+   b. In the Project window, select the material `Two`. In the Asset Resaver window, with **Resave Selection** chosen, click **Resave**. Expect the Console line `Asset Resaver done: 0 of 1 files resaved, 1 not editable (skipped), 0 without loadable assets, 0 shown in the Inspector first, 0 scenes resaved.` and no error.
 
    c. Choose **Tools > Manual Checks > Make Two Writable**. Expect the Console line `Two.mat is writable`.
 
@@ -256,7 +260,7 @@ The four helper files above are created by hand in step 1, at the paths given wi
 
    a. Open **Edit > Project Settings > Toolbox**. Under Shared, expect an **Asset Resaver** section with **Skipped extensions** (`.unity, .cs, .dll, .shader, .cginc`), **Ignored namespaces** (`UnityEngine, UnityEditor, UnityEngine.UI`) and **Assets per save** (1000).
 
-   b. Add `.mat` to **Skipped extensions**. In the Project window, select the **ResaverSample** folder; in the Asset Resaver window, with **Resave Selection** chosen, click **Resave**. Expect the Console line `Asset Resaver done: 8 of 9 files resaved, 0 not editable (skipped), 1 without loadable assets, 2 shown in the Inspector first.` The 9 files are everything that is not a `.mat`: `ResaverPrefab`, `Inspected`, `Plain`, `Clip`, `Bouncy`, `Holder`, `Picture`, `Notes` and `Unknown.xyz`. The 2 shown in the Inspector first are `Inspected` and the material inside `Holder` (a `.asset` file, so `.mat` does not skip it).
+   b. Add `.mat` to **Skipped extensions**. In the Project window, select the **ResaverSample** folder; in the Asset Resaver window, with **Resave Selection** chosen, click **Resave**. Expect the Console line `Asset Resaver done: 8 of 9 files resaved, 0 not editable (skipped), 1 without loadable assets, 2 shown in the Inspector first, 0 scenes resaved.` The 9 files are everything that is not a `.mat`: `ResaverPrefab`, `Inspected`, `Plain`, `Clip`, `Bouncy`, `Holder`, `Picture`, `Notes` and `Unknown.xyz`. The 2 shown in the Inspector first are `Inspected` and the material inside `Holder` (a `.asset` file, so `.mat` does not skip it).
 
    c. Remove `.mat` from **Skipped extensions** again. `ProjectSettings/ToolboxAssetResaver.asset` is part of the project (committed on master), so adding `.mat` changed it and removing `.mat` undoes that change: the Skipped extensions are back to `.unity, .cs, .dll, .shader, .cginc`.
 
@@ -275,6 +279,16 @@ The four helper files above are created by hand in step 1, at the paths given wi
    b. In the Project window, delete the `Assets/ManualChecks` folder. This removes the helper scripts and the sample assets, and Unity compiles once more.
 
 ## Measured
+
+Re-measured 2026-12-12 on master at a96213b4 (after #132, #136 and #138), Unity 6000.3.15f1: the same four helper files in a worktree's `Assets/ManualChecks/`, and a temporary EditMode test (removed afterwards) that called the helper menus through `EditorApplication.ExecuteMenuItem` and ran `ResaveCollector.CollectSelection(...)` and `new ResaveRunner(options, new UnityResaveFileOps(), null).Run(paths)` to the end. Test result `total="1" passed="1" failed="0"`, ended 04:42:33 UTC. Logged lines, in order: `Resaver sample assets made in Assets/ManualChecks/ResaverSample`, `Stale line added to One.mat`, `One.mat still has the stale line`, then:
+
+- `MEASURED default (collected 414): Asset Resaver done: 413 of 414 files resaved, 0 not editable (skipped), 1 without loadable assets, 407 shown in the Inspector first, 0 scenes resaved.` (step 4e)
+- `One.mat has no stale line`, `Two.mat is read-only`
+- `MEASURED read-only Two (collected 1): Asset Resaver done: 0 of 1 files resaved, 1 not editable (skipped), 0 without loadable assets, 0 shown in the Inspector first, 0 scenes resaved.` (step 6b)
+- `Two.mat is writable`
+- `MEASURED with .mat skipped (collected 9): Asset Resaver done: 8 of 9 files resaved, 0 not editable (skipped), 1 without loadable assets, 2 shown in the Inspector first, 0 scenes resaved.` (step 7b; built as the default options plus `.mat`, not through the settings page)
+
+The original measurement, before the scene count existed:
 
 Worktree on master, Unity 6000.3.15f1, `unity test <worktree> --mode EditMode --filter TmpResaverMeasureTests` (one run, no rerun). A temporary EditMode test in `Packages/com.toolbox.tools/Tests/Editor/` called the helper menus through `EditorApplication.ExecuteMenuItem("Tools/Manual Checks/...")` (each returned true), and ran the tool's own `ResaveCollector.CollectSelection(...)` and `new ResaveRunner(options, new UnityResaveFileOps(), null).Run(paths)` to the end, logging `runner.Result`. The settings step used `ResaveSettings.instance`, `SkippedExtensions.Add/Remove(".mat")` and `SaveSettings()`, the calls the settings page makes. Test result: `total="1" passed="1" failed="0"`. Editor.log: 0 `error CS`, 0 `warning CS`.
 
