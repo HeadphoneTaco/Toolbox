@@ -10,7 +10,7 @@ There are no tagged releases yet, so everything sits under Unreleased, grouped b
 
 ### 2026-12-12
 
-- Asset Resaver no longer saves an open scene after Don't Save: when `.unity` is not skipped and an open scene in the resave list still has unsaved changes after Unity's save prompt (Unity returns true for both Save and Don't Save), that scene is skipped, left open and still unsaved, and the summary line counts it, for example `..., 0 scenes resaved, 1 scene skipped because its changes were not saved.` (`2 scenes skipped because their changes were not saved.` for two); open scenes without changes, scenes that are not open and Cancel behave as before (#TBD, issue #135).
+- Asset Resaver no longer saves an open scene after Don't Save: when `.unity` is not skipped and an open scene in the resave list still has unsaved changes after Unity's save prompt (Unity returns true for both Save and Don't Save), that scene is skipped, left open and still unsaved, and the summary line counts it, for example `..., 0 scenes resaved, 1 scene skipped because its changes were not saved.` (`2 scenes skipped because their changes were not saved.` for two); open scenes without changes, scenes that are not open and Cancel behave as before (#136, issue #135).
 
 ### 2026-12-11
 
