@@ -9,7 +9,7 @@ Measured from GitHub's issue list and `master` at `82c5064f`.
 | 1. Foundation | 6 of 6 | Done |
 | 2 to 5. Parity rounds 1 to 4 | 34 of 34 (GitHub milestones: 3, 16, 13, 2) | Done, checked on the ARM64 PC and the x64 VM (#88, closed 2026-12-07) |
 | 6. Follow-ups and final re-check | 10 of 12 | #64 and #66 to #74 closed; #65 (clean-project re-run) and the parent #12 open |
-| 7. Release 1.0 | list approved by the owner 2026-12-11, OpenUPM added | Install fix merged (#130, cd8f6e9b); #120 done (#131, 1f73a27c); #119 done (#132, 61d75920); #105 and #106 in pull requests #133 and #134, waiting for the owner's checks |
+| 7. Release 1.0 | list approved by the owner 2026-12-11, OpenUPM added | Install fix merged (#130, cd8f6e9b); #120 done (#131, 1f73a27c); #119 done (#132, 61d75920); #105 done (#133, 7b8b158f); #106 in pull request #134; #135 being built |
 
 **Every CoreUtils feature is rebuilt and merged.** What stands between master and a 1.0 release:
 
