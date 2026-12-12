@@ -38,13 +38,40 @@ namespace Toolbox.Tools.Tests.Editor
         }
 
         [Test]
-        public void TwoLongListsInANarrowWidthShrinkInProportionAndNeitherCollapses()
+        public void AShortLeftAndALongRightInANarrowWidthShrinkOnlyTheRight()
         {
-            float[] widths = AssetUsageColumnWidths.Compute(new float[] { 600, 300 }, 450);
+            float[] widths = AssetUsageColumnWidths.Compute(new float[] { 100, 800 }, 500);
 
-            Assert.AreEqual(300, widths[0], 0.001f);
-            Assert.AreEqual(150, widths[1], 0.001f);
-            Assert.AreEqual(450, widths[0] + widths[1], 0.001f);
+            Assert.AreEqual(100, widths[0], 0.001f);
+            Assert.AreEqual(400, widths[1], 0.001f);
+        }
+
+        [Test]
+        public void ALongLeftAndAShortRightInANarrowWidthShrinkOnlyTheLeft()
+        {
+            float[] widths = AssetUsageColumnWidths.Compute(new float[] { 800, 100 }, 500);
+
+            Assert.AreEqual(400, widths[0], 0.001f);
+            Assert.AreEqual(100, widths[1], 0.001f);
+        }
+
+        [Test]
+        public void TwoListsBothLongerThanHalfTheWidthEachGetExactlyHalf()
+        {
+            float[] widths = AssetUsageColumnWidths.Compute(new float[] { 600, 900 }, 800);
+
+            Assert.AreEqual(400, widths[0], 0.001f);
+            Assert.AreEqual(400, widths[1], 0.001f);
+        }
+
+        [Test]
+        public void ThreeColumnsShrinkTheLongestFirstAndKeepTheOneUnderTheCap()
+        {
+            float[] widths = AssetUsageColumnWidths.Compute(new float[] { 100, 500, 700 }, 700);
+
+            Assert.AreEqual(100, widths[0], 0.001f);
+            Assert.AreEqual(300, widths[1], 0.001f);
+            Assert.AreEqual(300, widths[2], 0.001f);
         }
 
         [Test]
@@ -121,7 +148,7 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.AreEqual(expected[1], usingColumn.resolvedStyle.width, 1f);
             Assert.Less(usedBy.resolvedStyle.width, available / 2 - 50, "the short list no longer takes half the window");
 
-            // Narrow window: both columns shrink by the same fraction, and neither collapses.
+            // Narrow window: the column with the longer names gives way first; the other keeps its need.
             _window.position = new Rect(100, 100, 300, 600);
             for (int i = 0; i < 5; i++)
             {
@@ -136,7 +163,8 @@ namespace Toolbox.Tools.Tests.Editor
             Assert.Greater(narrowUsedBy, 20);
             Assert.Greater(narrowUsing, 20);
             Assert.AreEqual(available, narrowUsedBy + narrowUsing, 1.5f);
-            Assert.AreEqual(needs[0] / needs[1], narrowUsedBy / narrowUsing, 0.05f);
+            Assert.AreEqual(needs[0], narrowUsedBy, 1f, "the shorter list keeps its full need");
+            Assert.Less(narrowUsing, needs[1]);
         }
     }
 }

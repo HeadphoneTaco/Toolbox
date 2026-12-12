@@ -8,8 +8,10 @@ namespace Toolbox.Tools.Editor.AssetUsages
     internal static class AssetUsageColumnWidths
     {
         /// <summary>
-        /// Gives each column the width it needs. When the available width cannot hold them all, every column shrinks
-        /// by the same fraction, so the shortfall is shared in proportion to need and none collapses to nothing.
+        /// Gives each column the width it needs. When the available width cannot hold them all, the column with the
+        /// largest need shrinks first, down to the next largest need, then those shrink together, and so on: each
+        /// column gets min(need, cap), where the cap is chosen so the widths add up to the available width. A column
+        /// at or below the cap keeps its full need.
         /// A column never gets more than it needs; when every column is satisfied, the leftover width stays unused
         /// (empty space after the last column).
         /// </summary>
@@ -31,10 +33,28 @@ namespace Toolbox.Tools.Editor.AssetUsages
                 return widths;
             }
 
-            float scale = room / total;
+            float[] sorted = (float[])widths.Clone();
+            System.Array.Sort(sorted);
+            float remaining = room;
+            float cap = 0;
+            for (int i = 0; i < sorted.Length; i++)
+            {
+                int left = sorted.Length - i;
+                if (sorted[i] * left >= remaining)
+                {
+                    cap = remaining / left;
+                    break;
+                }
+
+                remaining -= sorted[i];
+            }
+
             for (int i = 0; i < widths.Length; i++)
             {
-                widths[i] *= scale;
+                if (widths[i] > cap)
+                {
+                    widths[i] = cap;
+                }
             }
 
             return widths;
